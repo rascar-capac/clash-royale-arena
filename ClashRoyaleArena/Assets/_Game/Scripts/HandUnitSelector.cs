@@ -7,9 +7,8 @@ using UnityEngine.UI;
 public class HandUnitSelector : MonoBehaviour
 {
     [SerializeField] private Button _handUnit;
-    [SerializeField] private RenderTexture _shadowContent;
-    [SerializeField] private RawImage _shadowImage;
-    [SerializeField] private GameObject _previewUnitMeshPrefab;
+    [SerializeField] private GameObject _previewPrefab;
+    [SerializeField] private GameObject _shadowMeshPrefab;
     [SerializeField] private Unit _unitPrefab;
     [SerializeField] private NavMeshSurface _navMeshSurface;
     [SerializeField] private InputActionReference _placeSelectionUnitInput;
@@ -17,11 +16,14 @@ public class HandUnitSelector : MonoBehaviour
     [SerializeField] private TeamManager _playerTeam;
     [SerializeField] private Transform _unitsContainer;
     [SerializeField] private ParticleSystem _spawnParticles;
+    [SerializeField] private float _shadowYPosition;
+    [SerializeField] private Camera _mainCamera;
 
     private bool _isInPlacementMode;
-    private bool _mouseIsOnArena;
-    private Vector3 _mousePositionOnArena;
-    private GameObject _previewUnitMesh;
+    private bool _mouseIsAboveArena;
+    private Vector3 _mouseProjectionOnArena;
+    private GameObject _preview;
+    private GameObject _shadow;
 
     private void SetPlacementMode(bool isActive)
     {
@@ -35,51 +37,52 @@ public class HandUnitSelector : MonoBehaviour
         if (_isInPlacementMode)
         {
             //use disabled unit prefab instead
-            _previewUnitMesh = Instantiate(_previewUnitMeshPrefab);
-            _previewUnitMesh.GetComponentInChildren<SkinnedMeshRenderer>().material.color = Color.yellow;
+            _shadow = Instantiate(_shadowMeshPrefab);
+            _preview = Instantiate(_previewPrefab);
         }
         else
         {
-            Destroy(_previewUnitMesh);
+            Destroy(_shadow);
+            Destroy(_preview);
         }
     }
 
-    private void CheckArenaCollisions()
+    private void CheckIfMouseAboveArena()
     {
         if (!_isInPlacementMode)
         {
             return;
         }
 
-        _mouseIsOnArena = false;
+        _mouseIsAboveArena = false;
 
-        Plane plane = new(Vector3.up, _navMeshSurface.transform.position.y);
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Vector3 shadowProjection = _shadow.transform.position;
+        shadowProjection.y = _navMeshSurface.transform.position.y;
 
-        if (plane.Raycast(ray, out float distance))
+        if (NavMesh.SamplePosition(shadowProjection, out NavMeshHit hit, 1f, ~0))
         {
-            Vector3 hitPoint = ray.GetPoint(distance);
-
-            if (NavMesh.SamplePosition(hitPoint, out NavMeshHit hit, 5f, ~0))
-            {
-                _mouseIsOnArena = true;
-                _mousePositionOnArena = hit.position;
-            }
+            _mouseIsAboveArena = true;
+            _mouseProjectionOnArena = hit.position;
         }
     }
 
     private void RenderShadow()
     {
-        if (!_isInPlacementMode || _mouseIsOnArena)
+        if (!_isInPlacementMode)
         {
-            _shadowImage.enabled = false;
-
             return;
         }
 
-        _shadowImage.enabled = true;
-        _shadowImage.texture = _shadowContent;
-        _shadowImage.transform.position = Input.mousePosition;
+        Plane plane = new(Vector3.up, -_shadowYPosition);
+        Ray ray = _mainCamera.ScreenPointToRay(Input.mousePosition);
+
+        if (plane.Raycast(ray, out float distance))
+        {
+            Vector3 hitPoint = ray.GetPoint(distance);
+
+            //make a shadow class with a ref to the unit to be able to fetch its size
+            _shadow.transform.position = hitPoint - Vector3.up * 3f;
+        }
     }
 
     private void RenderPreview()
@@ -89,25 +92,25 @@ public class HandUnitSelector : MonoBehaviour
             return;
         }
 
-        if (!_mouseIsOnArena)
+        if (!_mouseIsAboveArena)
         {
-            _previewUnitMesh.SetActive(false);
+            _preview.SetActive(false);
 
             return;
         }
 
-        _previewUnitMesh.SetActive(true);
-        _previewUnitMesh.transform.position = _mousePositionOnArena;
+        _preview.SetActive(true);
+        _preview.transform.position = _mouseProjectionOnArena;
     }
 
     private void PlaceUnit()
     {
-        if (!_isInPlacementMode || !_mouseIsOnArena)
+        if (!_isInPlacementMode || !_mouseIsAboveArena)
         {
             return;
         }
 
-        Unit unit = Instantiate(_unitPrefab, _previewUnitMesh.transform.position, _previewUnitMesh.transform.rotation, _unitsContainer);
+        Unit unit = Instantiate(_unitPrefab, _preview.transform.position, _preview.transform.rotation, _unitsContainer);
         unit.Initialize(_playerTeam.EnemyTeam);
         Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
 
@@ -138,7 +141,7 @@ public class HandUnitSelector : MonoBehaviour
 
     private void Update()
     {
-        CheckArenaCollisions();
+        CheckIfMouseAboveArena();
         RenderShadow();
         RenderPreview();
     }
