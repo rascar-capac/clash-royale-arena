@@ -86,6 +86,11 @@ public class TargetAttacker : MonoBehaviour
         _animator.SetBool("attacking", true);
     }
 
+    private void Awake()
+    {
+        _animator.Play(0, -1, Random.value);
+    }
+
     private void Update()
     {
         AttackIfCloseEnough();
