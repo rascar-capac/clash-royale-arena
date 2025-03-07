@@ -9,6 +9,8 @@ public class TargetSelector : MonoBehaviour
     private TeamManager _enemyTeam;
     private Collider[] _colliders;
 
+    public float DetectionRadius => _detectionRadius;
+
     public void Initialize(TeamManager enemyTeam)
     {
         _enemyTeam = enemyTeam;
@@ -18,29 +20,22 @@ public class TargetSelector : MonoBehaviour
     {
         _colliders = new Collider[20];
 
-        Collider target = null;
-
         if (Physics.OverlapSphereNonAlloc(transform.position, _detectionRadius, _colliders) > 0)
         {
-            target = GetClosest(_colliders.Where(collider => collider != null && _enemyTeam.Units.Any(unit => unit.gameObject == collider.gameObject)));
+            return GetClosest(_colliders.Where(collider => collider != null && _enemyTeam.Units.Any(unit => unit.gameObject == collider.gameObject)), transform.position);
         }
 
-        if (target == null)
-        {
-            target = GetClosest(_enemyTeam.TowerList);
-        }
-
-        return target;
+        return null;
     }
 
-    public Collider GetClosest(IEnumerable<Collider> colliders)
+    public static Collider GetClosest(IEnumerable<Collider> colliders, Vector3 origin)
     {
         float minSqrDistance = float.MaxValue;
         Collider closest = null;
 
         foreach (Collider collider in colliders)
         {
-            float sqrDistance = (collider.transform.position - transform.position).sqrMagnitude;
+            float sqrDistance = (collider.transform.position - origin).sqrMagnitude;
 
             if (sqrDistance < minSqrDistance)
             {
@@ -50,11 +45,5 @@ public class TargetSelector : MonoBehaviour
         }
 
         return closest;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, _detectionRadius);
     }
 }

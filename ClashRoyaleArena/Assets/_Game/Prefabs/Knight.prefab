@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0bd5265fbfc53842b0a8e84a8bbea2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetSelector: {fileID: 4746575528368067361}
+  _targetAttacker: {fileID: 5193002191823359736}
 --- !u!114 &4746575528368067361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,6 +103,7 @@ MonoBehaviour:
   _destinationUpdatePeriod: 0.1
   _attackDistance: 0.5
   _tolerance: 0.1
+  _rotationCorrectionDuration: 0.5
 --- !u!136 &367737042512037444
 CapsuleCollider:
   m_ObjectHideFlags: 0

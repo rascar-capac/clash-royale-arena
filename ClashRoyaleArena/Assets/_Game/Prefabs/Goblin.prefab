@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0bd5265fbfc53842b0a8e84a8bbea2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetSelector: {fileID: 3920208048333758733}
+  _targetAttacker: {fileID: 3995893827510219025}
 --- !u!114 &3920208048333758733
 MonoBehaviour:
   m_ObjectHideFlags: 0
