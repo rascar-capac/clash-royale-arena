@@ -1,6 +1,7 @@
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class HandUnitSelector : MonoBehaviour
@@ -9,18 +10,29 @@ public class HandUnitSelector : MonoBehaviour
     [SerializeField] private RenderTexture _shadowContent;
     [SerializeField] private RawImage _shadowImage;
     [SerializeField] private GameObject _previewUnitMeshPrefab;
+    [SerializeField] private Unit _unitPrefab;
     [SerializeField] private NavMeshSurface _navMeshSurface;
+    [SerializeField] private InputActionReference _placeSelectionUnitInput;
+    [SerializeField] private InputActionReference _cancelPlacementInput;
+    [SerializeField] private TeamManager _playerTeam;
+    [SerializeField] private Transform _unitsContainer;
+    [SerializeField] private ParticleSystem _spawnParticles;
 
-    private bool _isInSelectMode;
+    private bool _isInPlacementMode;
     private bool _mouseIsOnArena;
     private Vector3 _mousePositionOnArena;
     private GameObject _previewUnitMesh;
 
-    private void SetSelectMode(bool isActive)
+    private void SetPlacementMode(bool isActive)
     {
-        _isInSelectMode = isActive;
+        if (isActive == _isInPlacementMode)
+        {
+            return;
+        }
 
-        if (_isInSelectMode)
+        _isInPlacementMode = isActive;
+
+        if (_isInPlacementMode)
         {
             //use disabled unit prefab instead
             _previewUnitMesh = Instantiate(_previewUnitMeshPrefab);
@@ -34,7 +46,7 @@ public class HandUnitSelector : MonoBehaviour
 
     private void CheckArenaCollisions()
     {
-        if (!_isInSelectMode)
+        if (!_isInPlacementMode)
         {
             return;
         }
@@ -56,15 +68,9 @@ public class HandUnitSelector : MonoBehaviour
         }
     }
 
-    private void HandleInputs()
-    {
-        //left click = place if hovering over arena and exit select mode
-        //right click = exit select mode
-    }
-
     private void RenderShadow()
     {
-        if (!_isInSelectMode || _mouseIsOnArena)
+        if (!_isInPlacementMode || _mouseIsOnArena)
         {
             _shadowImage.enabled = false;
 
@@ -78,7 +84,7 @@ public class HandUnitSelector : MonoBehaviour
 
     private void RenderPreview()
     {
-        if (!_isInSelectMode)
+        if (!_isInPlacementMode)
         {
             return;
         }
@@ -94,21 +100,45 @@ public class HandUnitSelector : MonoBehaviour
         _previewUnitMesh.transform.position = _mousePositionOnArena;
     }
 
+    private void PlaceUnit()
+    {
+        if (!_isInPlacementMode || !_mouseIsOnArena)
+        {
+            return;
+        }
+
+        Unit unit = Instantiate(_unitPrefab, _previewUnitMesh.transform.position, _previewUnitMesh.transform.rotation, _unitsContainer);
+        unit.Initialize(_playerTeam.EnemyTeam);
+        Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
+
+        SetPlacementMode(false);
+    }
+
     private void HandUnit_OnClicked()
     {
-        //exit select mode if already active
-        SetSelectMode(true);
+        SetPlacementMode(true);
+    }
+
+    private void PlaceSelectionUnitInput_Performed(InputAction.CallbackContext _)
+    {
+        PlaceUnit();
+    }
+
+    private void CancelPlacementInput_Performed(InputAction.CallbackContext _)
+    {
+        SetPlacementMode(false);
     }
 
     private void Awake()
     {
         _handUnit.onClick.AddListener(HandUnit_OnClicked);
+        _placeSelectionUnitInput.action.performed += PlaceSelectionUnitInput_Performed;
+        _cancelPlacementInput.action.performed += CancelPlacementInput_Performed;
     }
 
     private void Update()
     {
         CheckArenaCollisions();
-        HandleInputs();
         RenderShadow();
         RenderPreview();
     }
