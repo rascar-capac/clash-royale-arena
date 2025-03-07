@@ -11,8 +11,9 @@ public class TargetSelector : MonoBehaviour
 
     public float DetectionRadius => _detectionRadius;
 
-    public void Initialize(TeamManager enemyTeam)
+    public void Initialize(float detectionRadius, TeamManager enemyTeam)
     {
+        _detectionRadius = detectionRadius;
         _enemyTeam = enemyTeam;
     }
 

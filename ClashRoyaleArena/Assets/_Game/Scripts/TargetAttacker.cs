@@ -5,23 +5,25 @@ public class TargetAttacker : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private TargetSelector _targetSelector;
-    [SerializeField] private Animator _animator;
     [SerializeField] private float _destinationUpdatePeriod = 0.1f;
     [SerializeField] private float _attackDistance = 0.5f;
     [SerializeField] private float _tolerance = 0.1f;
     [SerializeField] private float _rotationCorrectionDuration = 0.5f;
 
     private TeamManager _enemyTeam;
+    private Animator _animator;
     private float _updateTimer;
     private Collider _target;
     private bool _targetIsUnit;
     private bool _isAttacking;
     private Quaternion _deriv = default;
 
-    public void Initialize(TeamManager enemyTeam)
+    public void Initialize(float attackDistance, TeamManager enemyTeam, Animator animator)
     {
+        _attackDistance = attackDistance;
         _enemyTeam = enemyTeam;
-        _targetSelector.Initialize(enemyTeam);
+        _animator = animator;
+        _animator.Play(0, -1, Random.value);
     }
 
     private void CheckDestinationUpdateTime()
@@ -100,11 +102,6 @@ public class TargetAttacker : MonoBehaviour
 
         _isAttacking = true;
         _animator.SetBool("attacking", true);
-    }
-
-    private void Awake()
-    {
-        _animator.Play(0, -1, Random.value);
     }
 
     private void Update()

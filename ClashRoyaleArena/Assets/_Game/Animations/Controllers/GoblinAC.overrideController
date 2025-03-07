@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GoblinAC
+  m_Controller: {fileID: 9100000, guid: 9c36e876ba17efd4f9c2ad95789de981, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 715c6b28281e0f140889f5eba6639524, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 544d13d5a23a32d4a84b868c3e2fb455, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 351dcebfec60cc840ba7f917cbe5d9ce, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 351dcebfec60cc840ba7f917cbe5d9ce, type: 2}

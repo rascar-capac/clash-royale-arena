@@ -10,6 +10,7 @@ public class HandUnitSelector : MonoBehaviour
     [SerializeField] private GameObject _previewPrefab;
     [SerializeField] private GameObject _shadowMeshPrefab;
     [SerializeField] private Unit _unitPrefab;
+    [SerializeField] private UnitData _unitData;
     [SerializeField] private NavMeshSurface _navMeshSurface;
     [SerializeField] private InputActionReference _placeSelectionUnitInput;
     [SerializeField] private InputActionReference _cancelPlacementInput;
@@ -111,7 +112,7 @@ public class HandUnitSelector : MonoBehaviour
         }
 
         Unit unit = Instantiate(_unitPrefab, _preview.transform.position, _preview.transform.rotation, _unitsContainer);
-        unit.Initialize(_playerTeam.EnemyTeam);
+        unit.Initialize(_unitData, _playerTeam.EnemyTeam);
         Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
 
         SetPlacementMode(false);
