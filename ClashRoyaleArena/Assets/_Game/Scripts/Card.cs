@@ -2,10 +2,10 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class HandUnit : MonoBehaviour
+public class Card : MonoBehaviour
 {
     [SerializeField] private Button _button;
-    [SerializeField] private Transform _handVisualAnchor;
+    [SerializeField] private Transform _visualsAnchor;
     [SerializeField] private Unit _unitPrefab;
     [SerializeField] private UnitData _data;
     [SerializeField] private TeamManager _playerTeam;
@@ -29,7 +29,7 @@ public class HandUnit : MonoBehaviour
 
     private void OnEnable()
     {
-        _unit.transform.SetParent(_handVisualAnchor, false);
+        _unit.transform.SetParent(_visualsAnchor, false);
         _unit.transform.localPosition = -_unit.NavMeshAgent.height * 0.5f * Vector3.up;
         _unit.SetAsDummy(true);
     }

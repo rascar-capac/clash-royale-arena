@@ -270,7 +270,7 @@ GameObject:
   - component: {fileID: 25588748}
   - component: {fileID: 25588749}
   m_Layer: 5
-  m_Name: HandUnitSelector
+  m_Name: CardSelector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -307,7 +307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8a9b266d2222e74b8e459bcfef57fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _handUnit: {fileID: 1789737403}
+  _card: {fileID: 1789737403}
   _previewPrefab: {fileID: 1598034248799334, guid: d27f2c7eff416ca4585c7bd3ff68c600, type: 3}
   _navMeshSurface: {fileID: 294653197}
   _placeSelectionUnitInput: {fileID: -3781530715949134012, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -8135,7 +8135,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1270020089}
   m_Layer: 0
-  m_Name: HandVisuals
+  m_Name: CardVisuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12009,7 +12009,7 @@ GameObject:
   - component: {fileID: 1700225874}
   - component: {fileID: 1700225872}
   m_Layer: 0
-  m_Name: HandCamera
+  m_Name: CardVisualsCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16412,7 +16412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5172873601306217806, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
       propertyPath: m_Name
-      value: HandUnit
+      value: Card
       objectReference: {fileID: 0}
     - target: {fileID: 6677257518981621363, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
       propertyPath: m_Texture
@@ -16426,6 +16426,10 @@ PrefabInstance:
       propertyPath: _playerTeam
       value: 
       objectReference: {fileID: 127396838}
+    - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
+      propertyPath: _visualsAnchor
+      value: 
+      objectReference: {fileID: 2063704524}
     - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
       propertyPath: _handVisualAnchor
       value: 

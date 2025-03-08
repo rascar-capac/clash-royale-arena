@@ -3,9 +3,9 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
-public class HandUnitSelector : MonoBehaviour
+public class CardSelector : MonoBehaviour
 {
-    [SerializeField] private HandUnit _handUnit;
+    [SerializeField] private Card _card;
     [SerializeField] private GameObject _previewPrefab;
     [SerializeField] private NavMeshSurface _navMeshSurface;
     [SerializeField] private InputActionReference _placeSelectionUnitInput;
@@ -47,25 +47,25 @@ public class HandUnitSelector : MonoBehaviour
         {
             _unit = unit;
             _unit.transform.SetParent(transform, false);
-            _handUnit.gameObject.SetActive(false);
+            _card.gameObject.SetActive(false);
             SetPlacementMode(true);
         }
         else
         {
             _unit = null;
-            RestoreHandUnit();
+            RestoreCard();
             SetPlacementMode(false);
         }
     }
 
-    private void RestoreHandUnit()
+    private void RestoreCard()
     {
         if (!_isInPlacementMode)
         {
             return;
         }
 
-        _handUnit.gameObject.SetActive(true);
+        _card.gameObject.SetActive(true);
     }
 
     private void CheckIfMouseAboveArena()
@@ -139,7 +139,7 @@ public class HandUnitSelector : MonoBehaviour
         SetPlacementMode(false);
     }
 
-    private void HandUnit_OnUnitClicked(Unit unit)
+    private void Card_OnUnitClicked(Unit unit)
     {
         SetUnitAsLinked(true, unit);
     }
@@ -156,7 +156,7 @@ public class HandUnitSelector : MonoBehaviour
 
     private void Awake()
     {
-        _handUnit.OnUnitClicked.AddListener(HandUnit_OnUnitClicked);
+        _card.OnUnitClicked.AddListener(Card_OnUnitClicked);
         _placeSelectionUnitInput.action.performed += PlaceSelectionUnitInput_Performed;
         _cancelPlacementInput.action.performed += CancelPlacementInput_Performed;
     }
