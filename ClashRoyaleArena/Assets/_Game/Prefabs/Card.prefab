@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -20, y: -20}
-  m_SizeDelta: {x: 400, y: 400}
+  m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &8517096696984985063
 MonoBehaviour:
@@ -52,8 +52,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _button: {fileID: 4116951387875973295}
-  _handVisualAnchor: {fileID: 0}
-  _unitPrefab: {fileID: 1322417750195131922, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
+  _visualsAnchor: {fileID: 0}
   _data: {fileID: 0}
   _playerTeam: {fileID: 0}
 --- !u!114 &4116951387875973295

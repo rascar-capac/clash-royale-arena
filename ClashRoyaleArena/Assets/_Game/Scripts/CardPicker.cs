@@ -1,83 +1,94 @@
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-public class CardSelector : MonoBehaviour
+public class CardPicker : MonoBehaviour
 {
-    [SerializeField] private Card _card;
     [SerializeField] private GameObject _previewPrefab;
     [SerializeField] private NavMeshSurface _navMeshSurface;
     [SerializeField] private InputActionReference _placeSelectionUnitInput;
     [SerializeField] private InputActionReference _cancelPlacementInput;
-    [SerializeField] private Transform _unitsContainer;
-    [SerializeField] private ParticleSystem _spawnParticles;
     [SerializeField] private Camera _mainCamera;
     [SerializeField] private float _mouseLinkYPosition = 5f;
     [SerializeField] private float _mouseLinkOffset = 1f;
 
-    private bool _isInPlacementMode;
     private bool _mouseIsAboveArena;
     private Vector3 _mouseProjectionOnArena;
     private GameObject _preview;
-    private Unit _unit;
+    private UICard _pickedCard;
 
-    private void SetPlacementMode(bool isActive)
+    public UnityEvent<Unit, int, Vector3> OnCardPlayed { get; } = new();
+
+    public void PickCard(UICard pickedCard)
     {
-        if (isActive == _isInPlacementMode)
+        if (_pickedCard != null)
+        {
+            _pickedCard.SetInteractable(true);
+        }
+
+        SetPickedCard(pickedCard);
+    }
+
+    private void PlayCard()
+    {
+        if (_pickedCard == null || !_mouseIsAboveArena)
         {
             return;
         }
 
-        _isInPlacementMode = isActive;
+        Unit unit = _pickedCard.Unit;
+        int index = _pickedCard.Index;
+        Vector3 position = _preview.transform.position;
 
-        if (_isInPlacementMode)
+        SetPickedCard(null);
+        OnCardPlayed.Invoke(unit, index, position);
+    }
+
+    private void CancelPicking()
+    {
+        if (_pickedCard == null)
         {
+            return;
+        }
+
+        SetPickedCard(null);
+    }
+
+    private void SetPickedCard(UICard pickedCard)
+    {
+        if (pickedCard == _pickedCard)
+        {
+            return;
+        }
+
+        UICard previousCard = _pickedCard;
+        _pickedCard = pickedCard;
+
+        if (_pickedCard != null)
+        {
+            _pickedCard.SetInteractable(false);
+            _pickedCard.Unit.transform.SetParent(transform, false);
             _preview = Instantiate(_previewPrefab);
         }
         else
         {
+            previousCard.SetInteractable(true);
             Destroy(_preview);
         }
     }
 
-    private void SetUnitAsLinked(bool isLinked, Unit unit = null)
-    {
-        if (isLinked)
-        {
-            _unit = unit;
-            _unit.transform.SetParent(transform, false);
-            _card.gameObject.SetActive(false);
-            SetPlacementMode(true);
-        }
-        else
-        {
-            _unit = null;
-            RestoreCard();
-            SetPlacementMode(false);
-        }
-    }
-
-    private void RestoreCard()
-    {
-        if (!_isInPlacementMode)
-        {
-            return;
-        }
-
-        _card.gameObject.SetActive(true);
-    }
-
     private void CheckIfMouseAboveArena()
     {
-        if (!_isInPlacementMode)
+        if (_pickedCard == null)
         {
             return;
         }
 
         _mouseIsAboveArena = false;
 
-        Vector3 unitProjection = _unit.transform.position;
+        Vector3 unitProjection = _pickedCard.Unit.transform.position;
         unitProjection.y = _navMeshSurface.transform.position.y;
 
         if (NavMesh.SamplePosition(unitProjection, out NavMeshHit hit, 1f, ~0))
@@ -89,7 +100,7 @@ public class CardSelector : MonoBehaviour
 
     private void MakeUnitFollowMouse()
     {
-        if (!_isInPlacementMode)
+        if (_pickedCard == null)
         {
             return;
         }
@@ -101,13 +112,13 @@ public class CardSelector : MonoBehaviour
         {
             Vector3 hitPoint = ray.GetPoint(distance);
 
-            _unit.transform.position = hitPoint - Vector3.up * (_unit.NavMeshAgent.height + _mouseLinkOffset);
+            _pickedCard.Unit.transform.position = hitPoint - Vector3.up * (_pickedCard.Unit.NavMeshAgent.height + _mouseLinkOffset);
         }
     }
 
     private void RenderPreview()
     {
-        if (!_isInPlacementMode)
+        if (_pickedCard == null)
         {
             return;
         }
@@ -123,40 +134,18 @@ public class CardSelector : MonoBehaviour
         _preview.transform.position = _mouseProjectionOnArena;
     }
 
-    private void PlaceUnit()
-    {
-        if (!_isInPlacementMode || !_mouseIsAboveArena)
-        {
-            return;
-        }
-
-        _unit.transform.position = _preview.transform.position;
-        _unit.transform.SetParent(_unitsContainer);
-        _unit.SetAsDummy(false);
-
-        Instantiate(_spawnParticles, _unit.transform.position, Quaternion.identity);
-
-        SetPlacementMode(false);
-    }
-
-    private void Card_OnUnitClicked(Unit unit)
-    {
-        SetUnitAsLinked(true, unit);
-    }
-
     private void PlaceSelectionUnitInput_Performed(InputAction.CallbackContext _)
     {
-        PlaceUnit();
+        PlayCard();
     }
 
     private void CancelPlacementInput_Performed(InputAction.CallbackContext _)
     {
-        SetUnitAsLinked(false);
+        CancelPicking();
     }
 
     private void Awake()
     {
-        _card.OnUnitClicked.AddListener(Card_OnUnitClicked);
         _placeSelectionUnitInput.action.performed += PlaceSelectionUnitInput_Performed;
         _cancelPlacementInput.action.performed += CancelPlacementInput_Performed;
     }
