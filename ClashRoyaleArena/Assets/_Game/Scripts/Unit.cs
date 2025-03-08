@@ -8,24 +8,37 @@ public class Unit : MonoBehaviour
     [SerializeField] private TargetAttacker _targetAttacker;
     [SerializeField] private CapsuleCollider _collider;
 
+    public UnitData Data { get; private set; }
+    public NavMeshAgent NavMeshAgent => _navMeshAgent;
+
     public void Initialize(UnitData data, TeamManager enemyTeam)
     {
-        Animator visuals = Instantiate(data.VisualsPrefab, transform);
+        Data = data;
 
-        _targetSelector.Initialize(data.DetectionRadius, enemyTeam);
+        Animator visuals = Instantiate(Data.VisualsPrefab, transform);
 
-        NavMeshBuildSettings navMeshSettings = NavMesh.GetSettingsByIndex(data.AgentTypeIndex);
+        _targetSelector.Initialize(Data.DetectionRadius, enemyTeam);
+
+        NavMeshBuildSettings navMeshSettings = NavMesh.GetSettingsByIndex(Data.AgentTypeIndex);
         _navMeshAgent.agentTypeID = navMeshSettings.agentTypeID;
-        _navMeshAgent.speed = data.MetersPerSecond;
+        _navMeshAgent.speed = Data.MetersPerSecond;
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(data.AttackDistance, enemyTeam, visuals);
+        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, visuals);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;
         _collider.center = _collider.height * 0.5f * Vector3.up;
 
-        gameObject.name = data.name;
+        gameObject.name = Data.name;
+    }
+
+    public void SetAsDummy(bool isDummy)
+    {
+        _targetSelector.enabled = !isDummy;
+        _navMeshAgent.enabled = !isDummy;
+        _targetAttacker.enabled = !isDummy;
+        _collider.enabled = !isDummy;
     }
 }
