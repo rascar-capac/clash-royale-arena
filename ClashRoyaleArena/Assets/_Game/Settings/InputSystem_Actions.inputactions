@@ -22,6 +22,33 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Debug_SpeedUp",
+                    "type": "Button",
+                    "id": "1453aef6-8b21-4a52-bb40-ebe8dcaf6b9d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Debug_SlowDown",
+                    "type": "Button",
+                    "id": "d1fa3346-6f82-4969-aebf-5e06c157727a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Debug_ResetSpeed",
+                    "type": "Button",
+                    "id": "1538b4da-e9e2-4e95-a398-8c6cea6d84fe",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -55,6 +82,39 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "CancelPlacement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "009a8289-7400-4fd7-b1f2-35e9c9e4d1bf",
+                    "path": "<Keyboard>/numpadPlus",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Debug_SpeedUp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "11d079ca-b307-4de0-a4c7-5913826eb9db",
+                    "path": "<Keyboard>/numpadMinus",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Debug_SlowDown",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7513f08c-9b03-430a-b51d-75365bd7f3d8",
+                    "path": "<Keyboard>/numpadEnter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Debug_ResetSpeed",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
