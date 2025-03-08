@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public class Deck
 {
@@ -7,6 +8,7 @@ public class Deck
     public Deck(List<UnitData> content)
     {
         Content = content;
+        Shuffle();
     }
 
     public UnitData Pop()
@@ -25,5 +27,14 @@ public class Deck
     public bool CanPop()
     {
         return Content.Count > 0;
+    }
+
+    private void Shuffle()
+    {
+        for (int dataIndex = 0; dataIndex < Content.Count; dataIndex++)
+        {
+            int index = Random.Range(dataIndex, Content.Count);
+            (Content[dataIndex], Content[index]) = (Content[index], Content[dataIndex]);
+        }
     }
 }
