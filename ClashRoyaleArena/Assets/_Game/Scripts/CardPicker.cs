@@ -1,20 +1,18 @@
-using Unity.AI.Navigation;
 using UnityEngine;
-using UnityEngine.AI;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class CardPicker : MonoBehaviour
 {
     [SerializeField] private GameObject _previewPrefab;
-    [SerializeField] private NavMeshSurface _navMeshSurface;
     [SerializeField] private InputActionReference _placeSelectionUnitInput;
     [SerializeField] private InputActionReference _cancelPlacementInput;
     [SerializeField] private Camera _mainCamera;
     [SerializeField] private float _mouseLinkYPosition = 5f;
     [SerializeField] private float _mouseLinkOffset = 1f;
+    [SerializeField] private TeamManager _playerTeam;
 
-    private bool _mouseIsAboveArena;
+    private bool _mouseIsAboveSpawnZone;
     private Vector3 _mouseProjectionOnArena;
     private GameObject _preview;
     private UICard _pickedCard;
@@ -33,7 +31,7 @@ public class CardPicker : MonoBehaviour
 
     private void PlayCard()
     {
-        if (_pickedCard == null || !_mouseIsAboveArena)
+        if (_pickedCard == null || !_mouseIsAboveSpawnZone)
         {
             return;
         }
@@ -79,22 +77,19 @@ public class CardPicker : MonoBehaviour
         }
     }
 
-    private void CheckIfMouseAboveArena()
+    private void CheckIfMouseAboveSpawnZone()
     {
         if (_pickedCard == null)
         {
             return;
         }
 
-        _mouseIsAboveArena = false;
+        _mouseIsAboveSpawnZone = false;
 
-        Vector3 unitProjection = _pickedCard.Unit.transform.position;
-        unitProjection.y = _navMeshSurface.transform.position.y;
-
-        if (NavMesh.SamplePosition(unitProjection, out NavMeshHit hit, 1f, ~0))
+        if (_playerTeam.TryGetClosestSpawnPosition(_pickedCard.Unit.transform.position, out Vector3 navMeshPosition))
         {
-            _mouseIsAboveArena = true;
-            _mouseProjectionOnArena = hit.position;
+            _mouseIsAboveSpawnZone = true;
+            _mouseProjectionOnArena = navMeshPosition;
         }
     }
 
@@ -123,7 +118,7 @@ public class CardPicker : MonoBehaviour
             return;
         }
 
-        if (!_mouseIsAboveArena)
+        if (!_mouseIsAboveSpawnZone)
         {
             _preview.SetActive(false);
 
@@ -152,7 +147,7 @@ public class CardPicker : MonoBehaviour
 
     private void Update()
     {
-        CheckIfMouseAboveArena();
+        CheckIfMouseAboveSpawnZone();
         MakeUnitFollowMouse();
         RenderPreview();
     }

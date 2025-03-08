@@ -31,7 +31,7 @@ public class CardsManager : MonoBehaviour
 
     private void CardPicker_OnCardPlayed(Unit unit, int index, Vector3 position)
     {
-        _playerTeam.PlaceUnit(unit, position);
+        _playerTeam.PlaceUnitInGame(unit, position);
         Hand.Remove(index);
     }
 

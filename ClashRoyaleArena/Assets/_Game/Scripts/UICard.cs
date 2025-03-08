@@ -27,7 +27,7 @@ public class UICard : MonoBehaviour
         if (data != null)
         {
             //not fan of spawning in UI
-            Unit = _playerTeam.SpawnUnit(data);
+            Unit = _playerTeam.CreateUnit(data);
             Unit.SetAsDummy(true);
             SetInteractable(true);
         }
