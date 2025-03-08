@@ -15,5 +15,6 @@ MonoBehaviour:
   _detectionRadius: 5
   _agentTypeIndex: 0
   _metersPerSecond: 1
+  _speedToAnimationRatio: 0.6666667
   _attackDistance: 0.5
   _visualsPrefab: {fileID: 4466131280463524656, guid: 2117606552f460b4290d93d90a501031, type: 3}

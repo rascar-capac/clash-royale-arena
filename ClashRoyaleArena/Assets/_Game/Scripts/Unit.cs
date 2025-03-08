@@ -16,6 +16,7 @@ public class Unit : MonoBehaviour
         Data = data;
 
         Animator visuals = Instantiate(Data.VisualsPrefab, transform);
+        visuals.SetFloat("walkingSpeed", Data.MetersPerSecond * Data.SpeedToAnimationRatio);
 
         _targetSelector.Initialize(Data.DetectionRadius, enemyTeam);
 
