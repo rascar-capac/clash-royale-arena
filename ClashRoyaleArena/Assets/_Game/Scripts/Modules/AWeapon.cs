@@ -10,7 +10,7 @@ public abstract class AWeapon : MonoBehaviour
     [SerializeField] private UnityEvent _onAttackStopped = new();
     [SerializeField] protected UnityEvent _onEffectTriggered = new();
 
-    private bool _isAttacking;
+    protected bool _isAttacking;
 
     public bool IsAttacking => _isAttacking;
 

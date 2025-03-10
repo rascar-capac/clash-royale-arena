@@ -9,6 +9,11 @@ public class RigidProjectileShooter : AWeapon
 
     public override void TriggerEffect()
     {
+        if (!_isAttacking)
+        {
+            return;
+        }
+
         if (_projectilePrefab == null)
         {
             return;
