@@ -109,7 +109,7 @@ public class TargetAttacker : MonoBehaviour
         Gizmos.color = _targetIsUnit ? Color.red : Color.blue;
         Gizmos.DrawWireSphere(transform.position, _targetSelector.DetectionRadius);
 
-        if (_weapon.IsAttacking)
+        if (_weapon != null && _weapon.IsAttacking)
         {
             Gizmos.color = Color.red;
             Gizmos.DrawCube(transform.position + Vector3.up * (_navMeshAgent.height + 1f), Vector3.one * 0.2f);
