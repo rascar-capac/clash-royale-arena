@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: _animator
       value: 
       objectReference: {fileID: 761993986588726953}
+    - target: {fileID: 180074404323960467, guid: ea190a77ff4d8954d84d90afb5399235, type: 3}
+      propertyPath: _animatorHandler
+      value: 
+      objectReference: {fileID: 4162582306733996628}
     - target: {fileID: 1577594066166734273, guid: ea190a77ff4d8954d84d90afb5399235, type: 3}
       propertyPath: m_Name
       value: Sword
@@ -142,8 +146,29 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 406878, guid: f9d38fed7b251cb4f9546516bfaa11c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6167404814027175346}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 185848, guid: f9d38fed7b251cb4f9546516bfaa11c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4162582306733996628}
   m_SourcePrefab: {fileID: 100100000, guid: f9d38fed7b251cb4f9546516bfaa11c3, type: 3}
+--- !u!1 &761993986579223551 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 185848, guid: f9d38fed7b251cb4f9546516bfaa11c3, type: 3}
+  m_PrefabInstance: {fileID: 761993986579301895}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4162582306733996628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761993986579223551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8dbf70c224e28a49925769a7c02772d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 761993986588726953}
 --- !u!4 &761993986579444569 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 406878, guid: f9d38fed7b251cb4f9546516bfaa11c3, type: 3}

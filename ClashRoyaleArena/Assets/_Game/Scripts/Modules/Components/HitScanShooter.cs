@@ -13,7 +13,7 @@ public class HitScanShooter : AWeapon
     [SerializeField] private Transform _fxContainer;
     [SerializeField] private DamageSource _damageSource;
 
-    protected override void DoAttack()
+    public override void TriggerEffect()
     {
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hitInfo))
         {

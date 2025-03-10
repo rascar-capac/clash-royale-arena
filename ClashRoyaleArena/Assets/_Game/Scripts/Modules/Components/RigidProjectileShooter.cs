@@ -7,7 +7,7 @@ public class RigidProjectileShooter : AWeapon
     [SerializeField] private float _intensity = 5f;
     [SerializeField] private Transform _projectileOrigin;
 
-    protected override void DoAttack()
+    public override void TriggerEffect()
     {
         if (_projectilePrefab == null)
         {

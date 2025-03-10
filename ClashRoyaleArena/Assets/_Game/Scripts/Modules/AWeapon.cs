@@ -5,12 +5,10 @@ public abstract class AWeapon : MonoBehaviour
 {
     [SerializeField] private bool _autoAttacks;
     [Tooltip("Put 0 here to only attack once when triggered.")]
-    [SerializeField] private float _attackPeriod = 0f;
-    [SerializeField] private Animator _animator;
+    [SerializeField] private UnitAnimatorHandler _animatorHandler;
 
     [SerializeField] protected UnityEvent _onAttack = new();
 
-    private float _attackTimer;
     private bool _isAttacking;
 
     public UnityEvent OnAttack => _onAttack;
@@ -18,58 +16,34 @@ public abstract class AWeapon : MonoBehaviour
 
     public void AttackOnce()
     {
-        DoAttack();
+        _animatorHandler.Animator.SetTrigger("attackOnce");
     }
 
-    public void Attack()
+    public void StartAttack()
     {
-        if (_attackPeriod == 0f)
-        {
-            DoAttack();
-        }
-        else
-        {
-            _animator.SetBool("attacking", true);
-            _isAttacking = true;
-        }
+        _animatorHandler.Animator.SetBool("attacking", true);
+        _isAttacking = true;
     }
 
-    public void Stop()
+    public void StopAttack()
     {
-        _animator.SetBool("attacking", false);
+        _animatorHandler.Animator.SetBool("attacking", false);
         _isAttacking = false;
     }
 
-    private void CheckPeriod()
+    public abstract void TriggerEffect();
+
+    private void AnimatorHandler_OnAttackEffectTriggered()
     {
-        _attackTimer -= Time.deltaTime;
-
-        if (!_isAttacking)
-        {
-            _attackTimer = Mathf.Max(0f, _attackTimer);
-
-            return;
-        }
-
-        while (_attackTimer < 0f)
-        {
-            DoAttack();
-            _attackTimer += _attackPeriod;
-        }
+        TriggerEffect();
     }
-
-    protected abstract void DoAttack();
 
     protected virtual void Awake()
     {
+        _animatorHandler.OnAttackEffectTriggered.AddListener(AnimatorHandler_OnAttackEffectTriggered);
         if (_autoAttacks)
         {
-            Attack();
+            StartAttack();
         }
-    }
-
-    private void Update()
-    {
-        CheckPeriod();
     }
 }

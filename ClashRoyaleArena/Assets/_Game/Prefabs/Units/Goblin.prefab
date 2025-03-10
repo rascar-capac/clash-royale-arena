@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: _animator
       value: 
       objectReference: {fileID: 8396707060549453245}
+    - target: {fileID: 1862098759491623074, guid: 7d3ac514ec94de847b785c4e4887b37e, type: 3}
+      propertyPath: _animatorHandler
+      value: 
+      objectReference: {fileID: 221909473152317975}
     - target: {fileID: 2715583387423142136, guid: 7d3ac514ec94de847b785c4e4887b37e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.500024
@@ -143,13 +147,34 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 456588, guid: 8cd752dc36d412b4bba2efd06775153a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1344242345511732019}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 112422, guid: 8cd752dc36d412b4bba2efd06775153a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 221909473152317975}
   m_SourcePrefab: {fileID: 100100000, guid: 8cd752dc36d412b4bba2efd06775153a, type: 3}
 --- !u!95 &8396707060549453245 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 9505110, guid: 8cd752dc36d412b4bba2efd06775153a, type: 3}
   m_PrefabInstance: {fileID: 8396707060556860651}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8396707060556774349 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 112422, guid: 8cd752dc36d412b4bba2efd06775153a, type: 3}
+  m_PrefabInstance: {fileID: 8396707060556860651}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &221909473152317975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8396707060556774349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8dbf70c224e28a49925769a7c02772d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 8396707060549453245}
 --- !u!4 &8396707060557249383 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 456588, guid: 8cd752dc36d412b4bba2efd06775153a, type: 3}

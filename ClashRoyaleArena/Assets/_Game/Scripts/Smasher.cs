@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Smasher : AWeapon
 {
-    protected override void DoAttack()
+    public override void TriggerEffect()
     {
 
         _onAttack.Invoke();
