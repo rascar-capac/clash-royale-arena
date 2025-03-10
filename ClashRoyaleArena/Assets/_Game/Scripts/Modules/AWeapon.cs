@@ -4,43 +4,42 @@ using UnityEngine.Events;
 public abstract class AWeapon : MonoBehaviour
 {
     [SerializeField] private bool _autoAttacks;
-    [Tooltip("Put 0 here to only attack once when triggered.")]
-    [SerializeField] private UnitAnimatorHandler _animatorHandler;
 
-    [SerializeField] protected UnityEvent _onAttack = new();
+    [SerializeField] private UnityEvent _onAttackOnce = new();
+    [SerializeField] private UnityEvent _onAttackStarted = new();
+    [SerializeField] private UnityEvent _onAttackStopped = new();
+    [SerializeField] protected UnityEvent _onEffectTriggered = new();
 
     private bool _isAttacking;
 
-    public UnityEvent OnAttack => _onAttack;
     public bool IsAttacking => _isAttacking;
+
+    public UnityEvent OnAttackOnce => _onAttackOnce;
+    public UnityEvent OnAttackStarted => _onAttackStarted;
+    public UnityEvent OnAttackStopped => _onAttackStopped;
+    public UnityEvent OnEffectTriggered => _onEffectTriggered;
 
     public void AttackOnce()
     {
-        _animatorHandler.Animator.SetTrigger("attackOnce");
+        _onAttackOnce.Invoke();
     }
 
     public void StartAttack()
     {
-        _animatorHandler.Animator.SetBool("attacking", true);
+        _onAttackStarted.Invoke();
         _isAttacking = true;
     }
 
     public void StopAttack()
     {
-        _animatorHandler.Animator.SetBool("attacking", false);
+        _onAttackStopped.Invoke();
         _isAttacking = false;
     }
 
     public abstract void TriggerEffect();
 
-    private void AnimatorHandler_OnAttackEffectTriggered()
-    {
-        TriggerEffect();
-    }
-
     protected virtual void Awake()
     {
-        _animatorHandler.OnAttackEffectTriggered.AddListener(AnimatorHandler_OnAttackEffectTriggered);
         if (_autoAttacks)
         {
             StartAttack();

@@ -1,16 +1,36 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class UnitAnimatorHandler : MonoBehaviour
 {
     [SerializeField] private Animator _animator;
+    [SerializeField] private AWeapon _weapon;
 
-    public Animator Animator => _animator;
-
-    public UnityEvent OnAttackEffectTriggered { get; } = new();
-
+    // called by AnimationEvent
     public void TriggerAttackEffect()
     {
-        OnAttackEffectTriggered.Invoke();
+        _weapon.TriggerEffect();
+    }
+
+    private void Weapon_OnAttackOnce()
+    {
+        _animator.SetTrigger("attackOnce");
+    }
+
+    private void Weapon_OnAttackStarted()
+    {
+        _animator.SetBool("attacking", true);
+    }
+
+    private void Weapon_OnAttackStopped()
+    {
+        _animator.SetBool("attacking", false);
+    }
+
+    private void Awake()
+    {
+        _weapon.OnAttackOnce.AddListener(Weapon_OnAttackOnce);
+        _weapon.OnAttackStarted.AddListener(Weapon_OnAttackStarted);
+        _weapon.OnAttackStopped.AddListener(Weapon_OnAttackStopped);
+
     }
 }

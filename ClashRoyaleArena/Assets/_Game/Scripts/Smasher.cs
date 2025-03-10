@@ -5,6 +5,6 @@ public class Smasher : AWeapon
     public override void TriggerEffect()
     {
 
-        _onAttack.Invoke();
+        _onEffectTriggered.Invoke();
     }
 }
