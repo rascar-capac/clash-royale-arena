@@ -8,8 +8,33 @@ public class CardsManager : MonoBehaviour
     [SerializeField] private TeamManager _playerTeam;
     [SerializeField] private int _handSize;
 
-    public Deck Deck { get; private set; }
-    public Hand Hand { get; private set; }
+    private Deck _deck;
+    private Hand _hand;
+
+    public Deck Deck
+    {
+        get
+        {
+            if (_deck == null)
+            {
+                _deck = new(_deckContent);
+            }
+
+            return _deck;
+        }
+    }
+    public Hand Hand
+    {
+        get
+        {
+            if (_hand == null)
+            {
+                _hand = new(_handSize);
+            }
+
+            return _hand;
+        }
+    }
     public CardPicker CardPicker => _cardPicker;
 
     public void Draw()
@@ -37,9 +62,6 @@ public class CardsManager : MonoBehaviour
 
     private void Awake()
     {
-        Deck = new(_deckContent);
-        Hand = new(_handSize);
-
         _cardPicker.OnCardPlayed.AddListener(CardPicker_OnCardPlayed);
     }
 }
