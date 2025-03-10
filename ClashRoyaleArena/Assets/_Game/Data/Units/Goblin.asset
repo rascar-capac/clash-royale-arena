@@ -17,4 +17,8 @@ MonoBehaviour:
   _agentTypeIndex: 0
   _metersPerSecond: 1
   _speedToAnimationRatio: 0.6666667
+  _healthAmount: 30
   _attackDistance: 0.5
+  _attackDamage: 15
+  _attackPeriod: 3
+  _attackAnimationDuration: 3.167

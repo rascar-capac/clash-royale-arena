@@ -19,6 +19,13 @@ public class Health : MonoBehaviour
     public UnityEvent<float> OnHealed => _onHealed;
     public UnityEvent OnMinReached => _onMinReached;
 
+    public void Initialize(float maxHealth, float minHealth = 0f, float initialHealth = -1)
+    {
+        _maxHealth = maxHealth;
+        _minHealth = minHealth;
+        _initialHealth = initialHealth == -1 ? maxHealth : initialHealth;
+    }
+
     public void Hurt(float damagePercentage)
     {
         ModifyHealth(-damagePercentage);

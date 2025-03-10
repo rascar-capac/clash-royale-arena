@@ -8,12 +8,20 @@ public class UnitData : ScriptableObject
     [SerializeField] private int _agentTypeIndex;
     [SerializeField] private float _metersPerSecond;
     [SerializeField] private float _speedToAnimationRatio;
+    [SerializeField] private float _healthAmount;
     [SerializeField] private float _attackDistance;
+    [SerializeField] private float _attackDamage;
+    [SerializeField] private float _attackPeriod;
+    // would be nice to fetch this automatically
+    [SerializeField] private float _attackAnimationDuration;
 
     public Unit UnitPrefab => _unitPrefab;
     public float DetectionRadius => _detectionRadius;
     public int AgentTypeIndex => _agentTypeIndex;
     public float MetersPerSecond => _metersPerSecond;
     public float SpeedToAnimationRatio => _speedToAnimationRatio;
+    public float HealthAmount => _healthAmount;
     public float AttackDistance => _attackDistance;
+    public float AttackDamage => _attackDamage;
+    public float AttackSpeedMultiplier => _attackPeriod / _attackAnimationDuration;
 }

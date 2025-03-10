@@ -8,6 +8,7 @@ public class Unit : MonoBehaviour
     [SerializeField] private TargetAttacker _targetAttacker;
     [SerializeField] private CapsuleCollider _collider;
     [SerializeField] private Animator _animator;
+    [SerializeField] private Health _health;
     [SerializeField] private AWeapon _weapon;
 
     public UnitData Data { get; private set; }
@@ -17,8 +18,9 @@ public class Unit : MonoBehaviour
     {
         Data = data;
 
-        _animator.SetFloat("walkingSpeed", Data.MetersPerSecond * Data.SpeedToAnimationRatio);
+        _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.SpeedToAnimationRatio);
         _animator.Play(0, -1, Random.value);
+        _animator.SetFloat("attackingSpeedMultiplier", Data.AttackSpeedMultiplier);
 
         _targetSelector.Initialize(Data.DetectionRadius, enemyTeam);
 
@@ -33,6 +35,10 @@ public class Unit : MonoBehaviour
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;
         _collider.center = _collider.height * 0.5f * Vector3.up;
+
+        _health.Initialize(Data.HealthAmount);
+
+        _weapon.Initialize(Data.AttackDamage);
 
         gameObject.name = Data.name;
     }

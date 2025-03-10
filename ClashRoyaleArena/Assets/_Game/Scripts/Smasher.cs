@@ -18,7 +18,7 @@ public class Smasher : AWeapon
             return;
         }
 
-        targetHealth.Hurt(10f);
+        targetHealth.Hurt(_attackDamage);
 
         _onEffectTriggered.Invoke();
     }

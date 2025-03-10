@@ -55,6 +55,7 @@ MonoBehaviour:
   _targetAttacker: {fileID: 5193002191823359736}
   _collider: {fileID: 367737042512037444}
   _animator: {fileID: 0}
+  _health: {fileID: 5745599576666623508}
   _weapon: {fileID: 0}
 --- !u!114 &4746575528368067361
 MonoBehaviour:
