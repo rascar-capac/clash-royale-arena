@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba6d87df2fbaf0745a9e7e49825b0415, type: 3}
   m_Name: Goblin
   m_EditorClassIdentifier: 
+  _unitPrefab: {fileID: 7892303356189059233, guid: 5bf092647388c904cb62f33ce254133c, type: 3}
   _detectionRadius: 5
   _agentTypeIndex: 0
   _metersPerSecond: 1
   _speedToAnimationRatio: 0.6666667
   _attackDistance: 0.5
-  _visualsPrefab: {fileID: 4466131280463524656, guid: 2117606552f460b4290d93d90a501031, type: 3}

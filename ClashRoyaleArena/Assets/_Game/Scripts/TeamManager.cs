@@ -7,7 +7,6 @@ public class TeamManager : MonoBehaviour
 {
     [SerializeField] private List<Collider> _towerList;
     [SerializeField] private TeamManager _enemyTeam;
-    [SerializeField] private Unit _unitPrefab;
     [SerializeField] private Transform _unitContainer;
     [SerializeField] private ParticleSystem _spawnParticles;
     [SerializeField] private NavMeshSurface _navMeshSurface;
@@ -20,7 +19,7 @@ public class TeamManager : MonoBehaviour
 
     public Unit CreateUnit(UnitData data, Transform container = null)
     {
-        Unit unit = Instantiate(_unitPrefab, container);
+        Unit unit = Instantiate(data.UnitPrefab, container);
         unit.Initialize(data, _enemyTeam);
 
         return unit;

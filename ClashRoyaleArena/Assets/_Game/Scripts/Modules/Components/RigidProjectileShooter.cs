@@ -1,25 +1,24 @@
 using UnityEngine;
 
-public class RigidProjectileShooter : AShooter
+public class RigidProjectileShooter : AWeapon
 {
     [SerializeField] private Bump _projectilePrefab;
     [SerializeField] private Transform _projectileContainer;
     [SerializeField] private float _intensity = 5f;
+    [SerializeField] private Transform _projectileOrigin;
 
-    protected override void Shoot()
+    protected override void DoAttack()
     {
-        base.Shoot();
-
         if (_projectilePrefab == null)
         {
             return;
         }
 
-        Vector3 origin = _muzzleFlash != null ? _muzzleFlash.transform.position : transform.position;
+        Vector3 origin = _projectileOrigin != null ? _projectileOrigin.transform.position : transform.position;
         Bump projectile = Instantiate(_projectilePrefab, origin, transform.rotation, _projectileContainer);
         projectile.Trigger(_intensity * transform.forward);
 
-        _onShot.Invoke();
+        _onAttack.Invoke();
     }
 
     protected override void Awake()

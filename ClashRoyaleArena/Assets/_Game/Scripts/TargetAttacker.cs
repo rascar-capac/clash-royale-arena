@@ -5,25 +5,22 @@ public class TargetAttacker : MonoBehaviour
 {
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private TargetSelector _targetSelector;
+    [SerializeField] private AWeapon _weapon;
     [SerializeField] private float _destinationUpdatePeriod = 0.1f;
     [SerializeField] private float _attackDistance = 0.5f;
     [SerializeField] private float _tolerance = 0.1f;
     [SerializeField] private float _rotationCorrectionDuration = 0.5f;
 
     private TeamManager _enemyTeam;
-    private Animator _animator;
     private float _updateTimer;
     private Collider _target;
     private bool _targetIsUnit;
-    private bool _isAttacking;
     private Quaternion _deriv = default;
 
-    public void Initialize(float attackDistance, TeamManager enemyTeam, Animator animator)
+    public void Initialize(float attackDistance, TeamManager enemyTeam)
     {
         _attackDistance = attackDistance;
         _enemyTeam = enemyTeam;
-        _animator = animator;
-        _animator.Play(0, -1, Random.value);
     }
 
     private void CheckDestinationUpdateTime()
@@ -40,7 +37,7 @@ public class TargetAttacker : MonoBehaviour
     {
         _updateTimer += _destinationUpdatePeriod;
 
-        if (_isAttacking)
+        if (_weapon.IsAttacking)
         {
             return;
         }
@@ -89,8 +86,7 @@ public class TargetAttacker : MonoBehaviour
         }
         else
         {
-            _isAttacking = false;
-            _animator.SetBool("attacking", false);
+            _weapon.Stop();
         }
     }
 
@@ -99,9 +95,7 @@ public class TargetAttacker : MonoBehaviour
         Vector3 direction = (_target.transform.position - transform.position).normalized;
         direction.y = 0;
         transform.rotation = SmoothDamp(transform.rotation, Quaternion.LookRotation(direction), ref _deriv, _rotationCorrectionDuration);
-
-        _isAttacking = true;
-        _animator.SetBool("attacking", true);
+        _weapon.Attack();
     }
 
     private void Update()
@@ -115,7 +109,7 @@ public class TargetAttacker : MonoBehaviour
         Gizmos.color = _targetIsUnit ? Color.red : Color.blue;
         Gizmos.DrawWireSphere(transform.position, _targetSelector.DetectionRadius);
 
-        if (_isAttacking)
+        if (_weapon.IsAttacking)
         {
             Gizmos.color = Color.red;
             Gizmos.DrawCube(transform.position + Vector3.up * (_navMeshAgent.height + 1f), Vector3.one * 0.2f);

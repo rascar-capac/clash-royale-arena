@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(DamageSource))]
-public class HitScanShooter : AShooter
+public class HitScanShooter : AWeapon
 {
     [Tooltip("Optional.")]
     [SerializeField] private TrailRenderer _bulletTrailPrefab;
@@ -13,10 +13,8 @@ public class HitScanShooter : AShooter
     [SerializeField] private Transform _fxContainer;
     [SerializeField] private DamageSource _damageSource;
 
-    protected override void Shoot()
+    protected override void DoAttack()
     {
-        base.Shoot();
-
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hitInfo))
         {
             GameObject hitObject = hitInfo.collider.gameObject;
@@ -26,7 +24,7 @@ public class HitScanShooter : AShooter
             SpawnBulletTrail(hitInfo.point);
             SpawnCollisionFx(hitInfo);
 
-            _onShot.Invoke();
+            _onAttack.Invoke();
         }
     }
 

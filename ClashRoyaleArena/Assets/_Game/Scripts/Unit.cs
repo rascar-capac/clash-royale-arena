@@ -7,6 +7,8 @@ public class Unit : MonoBehaviour
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private TargetAttacker _targetAttacker;
     [SerializeField] private CapsuleCollider _collider;
+    [SerializeField] private Animator _animator;
+    [SerializeField] private AWeapon _weapon;
 
     public UnitData Data { get; private set; }
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
@@ -15,8 +17,8 @@ public class Unit : MonoBehaviour
     {
         Data = data;
 
-        Animator visuals = Instantiate(Data.VisualsPrefab, transform);
-        visuals.SetFloat("walkingSpeed", Data.MetersPerSecond * Data.SpeedToAnimationRatio);
+        _animator.SetFloat("walkingSpeed", Data.MetersPerSecond * Data.SpeedToAnimationRatio);
+        _animator.Play(0, -1, Random.value);
 
         _targetSelector.Initialize(Data.DetectionRadius, enemyTeam);
 
@@ -26,7 +28,7 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, visuals);
+        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;
