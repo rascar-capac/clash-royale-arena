@@ -32,6 +32,8 @@ public class TeamManager : MonoBehaviour
         unit.SetAsDummy(false);
 
         Units.Add(unit);
+        //find better
+        unit.GetComponent<Death>().OnDead.AddListener(() => Units.Remove(unit));
 
         Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
     }
