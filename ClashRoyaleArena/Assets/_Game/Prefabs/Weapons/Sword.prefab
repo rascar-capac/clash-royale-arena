@@ -46,8 +46,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _autoAttacks: 0
-  _attackPeriod: 0
-  _onAttack:
+  _onAttackOnce:
+    m_PersistentCalls:
+      m_Calls: []
+  _onAttackStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  _onAttackStopped:
+    m_PersistentCalls:
+      m_Calls: []
+  _onEffectTriggered:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1001 &236058789283682691

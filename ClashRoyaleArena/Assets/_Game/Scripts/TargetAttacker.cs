@@ -95,7 +95,8 @@ public class TargetAttacker : MonoBehaviour
         Vector3 direction = (_target.transform.position - transform.position).normalized;
         direction.y = 0;
         transform.rotation = SmoothDamp(transform.rotation, Quaternion.LookRotation(direction), ref _deriv, _rotationCorrectionDuration);
-        _weapon.StartAttack();
+
+        _weapon.StartAttack(_target.gameObject);
     }
 
     private void Update()

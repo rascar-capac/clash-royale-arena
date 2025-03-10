@@ -11,6 +11,7 @@ public abstract class AWeapon : MonoBehaviour
     [SerializeField] protected UnityEvent _onEffectTriggered = new();
 
     protected bool _isAttacking;
+    protected GameObject _target;
 
     public bool IsAttacking => _isAttacking;
 
@@ -19,21 +20,23 @@ public abstract class AWeapon : MonoBehaviour
     public UnityEvent OnAttackStopped => _onAttackStopped;
     public UnityEvent OnEffectTriggered => _onEffectTriggered;
 
-    public void AttackOnce()
+    public void AttackOnce(GameObject target = null)
     {
+        _target = target;
         _onAttackOnce.Invoke();
     }
 
-    public void StartAttack()
+    public void StartAttack(GameObject target = null)
     {
-        _onAttackStarted.Invoke();
+        _target = target;
         _isAttacking = true;
+        _onAttackStarted.Invoke();
     }
 
     public void StopAttack()
     {
-        _onAttackStopped.Invoke();
         _isAttacking = false;
+        _onAttackStopped.Invoke();
     }
 
     public abstract void TriggerEffect();

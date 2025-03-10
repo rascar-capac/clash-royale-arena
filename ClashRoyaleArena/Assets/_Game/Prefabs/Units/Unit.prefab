@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 5175613196143369278}
   - component: {fileID: 5193002191823359736}
   - component: {fileID: 367737042512037444}
+  - component: {fileID: 5745599576666623508}
+  - component: {fileID: 3478359117136498965}
   m_Layer: 6
   m_Name: Unit
   m_TagString: Untagged
@@ -52,6 +54,8 @@ MonoBehaviour:
   _navMeshAgent: {fileID: 5175613196143369278}
   _targetAttacker: {fileID: 5193002191823359736}
   _collider: {fileID: 367737042512037444}
+  _animator: {fileID: 0}
+  _weapon: {fileID: 0}
 --- !u!114 &4746575528368067361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101,6 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _navMeshAgent: {fileID: 5175613196143369278}
   _targetSelector: {fileID: 4746575528368067361}
+  _weapon: {fileID: 0}
   _destinationUpdatePeriod: 0.1
   _attackDistance: 0
   _tolerance: 0.1
@@ -128,3 +133,57 @@ CapsuleCollider:
   m_Height: 0
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5745599576666623508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585198796277986005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ce227213d86884587e72a16c9d6d39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _healthAsset: {fileID: 0}
+  _initialHealth: 20
+  _minHealth: 0
+  _maxHealth: 20
+  _onHurt:
+    m_PersistentCalls:
+      m_Calls: []
+  _onHealed:
+    m_PersistentCalls:
+      m_Calls: []
+  _onMinReached:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3478359117136498965}
+        m_TargetAssemblyTypeName: Death, Assembly-CSharp
+        m_MethodName: Trigger
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3478359117136498965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585198796277986005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0e21ba45855e1f4d832285ba2907958, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _delayInSeconds: 0
+  _triggersOnAwake: 0
+  _onDead:
+    m_PersistentCalls:
+      m_Calls: []
