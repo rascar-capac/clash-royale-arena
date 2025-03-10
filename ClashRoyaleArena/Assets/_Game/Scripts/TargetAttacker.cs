@@ -71,14 +71,9 @@ public class TargetAttacker : MonoBehaviour
         return targetPivotToClosestPoint;
     }
 
-    private void AttackIfCloseEnough()
+    private void AttackTargetIfCloseEnough()
     {
-        if (_target == null)
-        {
-            return;
-        }
-
-        bool target_is_close_enough = (_target.transform.position - transform.position).magnitude - _navMeshAgent.radius - GetTargetPivotToClosestPoint().magnitude < _attackDistance + _tolerance;
+        bool target_is_close_enough = _target != null && (_target.transform.position - transform.position).magnitude - _navMeshAgent.radius - GetTargetPivotToClosestPoint().magnitude < _attackDistance + _tolerance;
 
         if (target_is_close_enough)
         {
@@ -101,7 +96,7 @@ public class TargetAttacker : MonoBehaviour
 
     private void Update()
     {
-        AttackIfCloseEnough();
+        AttackTargetIfCloseEnough();
         CheckDestinationUpdateTime();
     }
 

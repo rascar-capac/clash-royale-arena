@@ -28,6 +28,11 @@ public abstract class AWeapon : MonoBehaviour
 
     public void StartAttack(GameObject target = null)
     {
+        if (_isAttacking && target == _target)
+        {
+            return;
+        }
+
         _target = target;
         _isAttacking = true;
         _onAttackStarted.Invoke();
@@ -35,6 +40,11 @@ public abstract class AWeapon : MonoBehaviour
 
     public void StopAttack()
     {
+        if (!_isAttacking)
+        {
+            return;
+        }
+
         _isAttacking = false;
         _onAttackStopped.Invoke();
     }
