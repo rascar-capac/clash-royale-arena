@@ -50,8 +50,11 @@ public class TargetAttacker : MonoBehaviour
             _target = TargetSelector.GetClosest(_enemyTeam.TowerList, transform.position);
         }
 
-        Vector3 destination = FindNearestAttackSpot();
-        _navMeshAgent.SetDestination(destination);
+        if (_target != null)
+        {
+            Vector3 destination = FindNearestAttackSpot();
+            _navMeshAgent.SetDestination(destination);
+        }
     }
 
     private Vector3 FindNearestAttackSpot()

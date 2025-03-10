@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 4686411780831293891}
   - component: {fileID: 8628864186513874218}
   - component: {fileID: 9043175299517356637}
+  - component: {fileID: 8920116066023791383}
+  - component: {fileID: 3340470673434417302}
   m_Layer: 0
   m_Name: Tower
   m_TagString: Untagged
@@ -75,6 +77,60 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
+--- !u!114 &8920116066023791383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4028401484283489142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ce227213d86884587e72a16c9d6d39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _healthAsset: {fileID: 0}
+  _initialHealth: 100
+  _minHealth: 0
+  _maxHealth: 100
+  _onHurt:
+    m_PersistentCalls:
+      m_Calls: []
+  _onHealed:
+    m_PersistentCalls:
+      m_Calls: []
+  _onMinReached:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3340470673434417302}
+        m_TargetAssemblyTypeName: Death, Assembly-CSharp
+        m_MethodName: Trigger
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3340470673434417302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4028401484283489142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0e21ba45855e1f4d832285ba2907958, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _delayInSeconds: 0
+  _triggersOnAwake: 0
+  _onDead:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &7187234959678150766
 PrefabInstance:
   m_ObjectHideFlags: 0

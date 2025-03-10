@@ -87,5 +87,11 @@ public class TeamManager : MonoBehaviour
             _spawnZoneBounds.size.z * _spawnZone.transform.localScale.z,
             _spawnZoneBounds.size.y * _spawnZone.transform.localScale.y
         );
+
+        foreach (Collider tower in _towerList)
+        {
+            //find better
+            tower.GetComponent<Death>().OnDead.AddListener(() => _towerList.Remove(tower));
+        }
     }
 }
