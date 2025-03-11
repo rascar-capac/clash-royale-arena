@@ -914,7 +914,6 @@ MonoBehaviour:
   - {fileID: 6916598842809755453}
   - {fileID: 1227629251}
   _enemyTeam: {fileID: 1907762232}
-  _unitPrefab: {fileID: 1322417750195131922, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
   _unitContainer: {fileID: 943171820}
   _spawnParticles: {fileID: 19824050, guid: d21b50120912ba14d8427a6e30f3fcd3, type: 3}
   _navMeshSurface: {fileID: 294653197}
@@ -14491,7 +14490,6 @@ MonoBehaviour:
   - {fileID: 56467962}
   - {fileID: 2066694933}
   _enemyTeam: {fileID: 127396838}
-  _unitPrefab: {fileID: 1322417750195131922, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
   _unitContainer: {fileID: 183373118}
   _spawnParticles: {fileID: 19824050, guid: d21b50120912ba14d8427a6e30f3fcd3, type: 3}
   _navMeshSurface: {fileID: 294653197}

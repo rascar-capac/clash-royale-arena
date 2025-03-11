@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 5745599576666623508}
   - component: {fileID: 3478359117136498965}
   - component: {fileID: 8070316164280401848}
+  - component: {fileID: 7768338685659184812}
   m_Layer: 6
   m_Name: Unit
   m_TagString: Untagged
@@ -196,11 +197,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0e21ba45855e1f4d832285ba2907958, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _delayInSeconds: 0
+  _delayInSeconds: 0.05
   _triggersOnAwake: 0
   _onDead:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7768338685659184812}
+        m_TargetAssemblyTypeName: Instantiate, Assembly-CSharp
+        m_MethodName: Trigger
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &8070316164280401848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,3 +229,19 @@ MonoBehaviour:
   _renderer: {fileID: 0}
   _color: {r: 1, g: 0.5137255, b: 0.5137255, a: 1}
   _duration: 0.2
+--- !u!114 &7768338685659184812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585198796277986005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c5795275d4193148a9c2b60ab5eed0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _prefab: {fileID: 1804206099813350, guid: 6c344460c70d5b84f92f72293fe569c3, type: 3}
+  _container: {fileID: 0}
+  _positionAnchor: {fileID: 4876736659436222082}
+  _offset: {x: 0, y: 1, z: 0}
