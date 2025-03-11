@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 367737042512037444}
   - component: {fileID: 5745599576666623508}
   - component: {fileID: 3478359117136498965}
+  - component: {fileID: 8070316164280401848}
   m_Layer: 6
   m_Name: Unit
   m_TagString: Untagged
@@ -152,7 +153,19 @@ MonoBehaviour:
   _maxHealth: 20
   _onHurt:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8070316164280401848}
+        m_TargetAssemblyTypeName: MaterialFlash, Assembly-CSharp
+        m_MethodName: Flash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   _onHealed:
     m_PersistentCalls:
       m_Calls: []
@@ -188,3 +201,18 @@ MonoBehaviour:
   _onDead:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8070316164280401848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585198796277986005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfb17a4742b262946ac75bf3b2fcc501, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _renderer: {fileID: 0}
+  _color: {r: 1, g: 0.5137255, b: 0.5137255, a: 1}
+  _duration: 0.2

@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(Renderer))]
 public class MaterialFlash : MonoBehaviour
 {
     [SerializeField] private Renderer _renderer;
