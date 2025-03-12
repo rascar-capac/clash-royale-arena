@@ -39,7 +39,7 @@ public class Unit : MonoBehaviour
 
         _health.Initialize(Data.HealthAmount);
 
-        _weapon.Initialize(Data.AttackDamage);
+        _weapon.Initialize(Data.AttackDamage, Data.FriendlyAttack);
 
         gameObject.name = Data.name;
     }

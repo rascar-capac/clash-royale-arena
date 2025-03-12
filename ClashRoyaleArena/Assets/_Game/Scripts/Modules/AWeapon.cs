@@ -13,6 +13,7 @@ public abstract class AWeapon : MonoBehaviour
     protected bool _isAttacking;
     protected GameObject _target;
     protected float _attackDamage;
+    protected bool _friendlyAttack;
 
     public bool IsAttacking => _isAttacking;
 
@@ -21,9 +22,10 @@ public abstract class AWeapon : MonoBehaviour
     public UnityEvent OnAttackStopped => _onAttackStopped;
     public UnityEvent OnEffectTriggered => _onEffectTriggered;
 
-    public void Initialize(float attackDamage)
+    public void Initialize(float attackDamage, bool friendlyAttack)
     {
         _attackDamage = attackDamage;
+        _friendlyAttack = friendlyAttack;
     }
 
     public void AttackOnce(GameObject target = null)
