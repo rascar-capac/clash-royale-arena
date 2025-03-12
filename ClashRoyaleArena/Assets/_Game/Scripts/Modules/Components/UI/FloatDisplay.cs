@@ -4,14 +4,19 @@ using UnityEngine;
 public class FloatDisplay : MonoBehaviour
 {
     [SerializeField] private TMP_Text _text;
-    [SerializeField] private Float _value;
+    [SerializeField] private Float _data;
 
     public void RefreshText()
     {
-        if (_text != null && _value != null)
+        if (_text != null && _data != null)
         {
-            _text.text = _value.Value.ToString();
+            _text.text = _data.Value.ToString();
         }
+    }
+
+    private void Data_OnValueChanged(float newValue)
+    {
+        RefreshText();
     }
 
     private void Awake()
@@ -21,9 +26,15 @@ public class FloatDisplay : MonoBehaviour
             Debug.LogWarning("No text provided", this);
         }
 
-        if (_value == null)
+        if (_data == null)
         {
             Debug.LogWarning("No value provided", this);
         }
+        else
+        {
+            _data.OnValueChanged.AddListener(Data_OnValueChanged);
+        }
+
+        RefreshText();
     }
 }

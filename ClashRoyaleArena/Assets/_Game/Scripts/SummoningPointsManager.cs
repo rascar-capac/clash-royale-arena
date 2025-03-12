@@ -1,57 +1,37 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class SummoningPointsManager : MonoBehaviour
 {
-    [SerializeField] private int _initialCount;
-    [SerializeField] private float _regenerationPeriod;
-    [SerializeField] private int _maxCount;
-
-    private int _currentCount;
-    private float _regenerationTimer;
-
-    public UnityEvent<int> OnPointRegenerated { get; } = new();
+    [SerializeField] private FloatInRange _regenerationAsset;
+    [SerializeField] private FloatInRange _pointsAsset;
 
     public bool HasEnough(int cost)
     {
-        return cost <= _currentCount;
+        return cost <= _pointsAsset.Value;
     }
 
     public void Spend(int cost)
     {
-        if (!HasEnough(cost))
-        {
-            return;
-        }
-
-        _currentCount -= cost;
-    }
-
-    public float GetRegenerationRatio()
-    {
-        return Mathf.Clamp01(_regenerationTimer / _regenerationPeriod);
+        _pointsAsset.Value -= cost;
     }
 
     private void CheckRegenerationTime()
     {
-        _regenerationTimer -= Time.deltaTime;
+        float timer = _regenerationAsset.MaxValue - _regenerationAsset.Value;
+        timer -= Time.deltaTime;
 
-        while (_regenerationTimer <= 0f)
+        while (timer <= 0f)
         {
             RegeneratePoint();
-            _regenerationTimer += _regenerationPeriod;
+            timer += _regenerationAsset.MaxValue;
         }
+
+        _regenerationAsset.Value = _regenerationAsset.MaxValue - timer;
     }
 
     private void RegeneratePoint()
     {
-        int oldCount = _currentCount;
-        _currentCount = (int)Mathf.Max(0f, _currentCount + 1);
-
-        if (_currentCount != oldCount)
-        {
-            OnPointRegenerated.Invoke(_currentCount);
-        }
+        _pointsAsset.Value++;
     }
 
     private void Update()

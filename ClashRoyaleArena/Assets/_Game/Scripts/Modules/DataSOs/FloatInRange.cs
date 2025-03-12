@@ -10,8 +10,8 @@ public class FloatInRange : ScriptableObject
 
     [SerializeField] private UnityEvent<float, float> _onValueChanged = new();
 
-    public float MinValue => _minValue;
-    public float MaxValue => _maxValue;
+    public float MinValue { get => _minValue; set => _minValue = value; }
+    public float MaxValue { get => _maxValue; set => _maxValue = value; }
     public float Value
     {
         get

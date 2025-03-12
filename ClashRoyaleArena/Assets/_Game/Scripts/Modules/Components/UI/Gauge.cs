@@ -5,6 +5,7 @@ public class Gauge : MonoBehaviour
 {
     [SerializeField] private Image _fill;
     [SerializeField] private RectTransform _transform;
+    [SerializeField] private bool _horizontal = true;
     [SerializeField] private FloatInRange _data;
 
     public void SetFill(float amount)
@@ -16,7 +17,16 @@ public class Gauge : MonoBehaviour
         else if (_transform != null)
         {
             Vector2 anchorMax = _transform.anchorMax;
-            anchorMax.x = amount;
+
+            if (_horizontal)
+            {
+                anchorMax.x = amount;
+            }
+            else
+            {
+                anchorMax.y = amount;
+            }
+
             _transform.anchorMax = anchorMax;
         }
     }
