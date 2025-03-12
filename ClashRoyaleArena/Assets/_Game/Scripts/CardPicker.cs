@@ -17,7 +17,7 @@ public class CardPicker : MonoBehaviour
     private GameObject _preview;
     private UICard _pickedCard;
 
-    public UnityEvent<Unit, int, Vector3> OnCardPlayed { get; } = new();
+    public UnityEvent<UnitData, int, Vector3> OnCardPlayed { get; } = new();
 
     public void PickCard(UICard pickedCard)
     {
@@ -36,12 +36,12 @@ public class CardPicker : MonoBehaviour
             return;
         }
 
-        Unit unit = _pickedCard.Unit;
+        UnitData data = _pickedCard.Unit.Data;
         int index = _pickedCard.Index;
         Vector3 position = _preview.transform.position;
 
         SetPickedCard(null);
-        OnCardPlayed.Invoke(unit, index, position);
+        OnCardPlayed.Invoke(data, index, position);
     }
 
     private void CancelPicking()

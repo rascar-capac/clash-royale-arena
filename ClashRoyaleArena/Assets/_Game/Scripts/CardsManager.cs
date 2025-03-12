@@ -54,9 +54,9 @@ public class CardsManager : MonoBehaviour
         return false;
     }
 
-    private void CardPicker_OnCardPlayed(Unit unit, int index, Vector3 position)
+    private void CardPicker_OnCardPlayed(UnitData data, int index, Vector3 position)
     {
-        _playerTeam.PlaceUnitInGame(unit, position);
+        _playerTeam.SpawnUnitInArena(data, position);
         Hand.Remove(index);
     }
 

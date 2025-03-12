@@ -26,14 +26,12 @@ public class UICard : MonoBehaviour
     {
         if (data != null)
         {
-            //not fan of spawning in UI
-            Unit = _playerTeam.CreateUnit(data);
-            Unit.SetAsDummy(true);
+            Unit = _playerTeam.CreateDummyUnit(data);
             SetInteractable(true);
         }
         else
         {
-            //use fake unit and destroy it here
+            Destroy(Unit.gameObject);
             SetInteractable(false);
         }
     }

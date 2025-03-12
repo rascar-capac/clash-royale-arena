@@ -43,7 +43,6 @@ public class Unit : MonoBehaviour
         gameObject.name = Data.name;
     }
 
-    // maybe only instantiating the visuals would be better
     public void SetAsDummy(bool isDummy)
     {
         _targetSelector.enabled = !isDummy;

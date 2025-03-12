@@ -11,34 +11,29 @@ public class TeamManager : MonoBehaviour
     [SerializeField] private ParticleSystem _spawnParticles;
     [SerializeField] private NavMeshSurface _navMeshSurface;
     [SerializeField] private MeshFilter _spawnZone;
+    [SerializeField] private float _zForward;
 
     private Bounds _spawnZoneBounds;
 
     public List<Unit> Units { get; } = new();
     public List<Collider> TowerList => _towerList;
 
-    public Unit CreateUnit(UnitData data, Transform container = null)
+    public Unit SpawnUnitInArena(UnitData data, Vector3 position)
     {
-        Unit unit = Instantiate(data.UnitPrefab, container);
+        Quaternion rotation = Quaternion.LookRotation(Vector3.forward * _zForward);
+        Unit unit = Instantiate(data.UnitPrefab, position, rotation, _unitContainer);
         unit.Initialize(data, _enemyTeam);
-
-        return unit;
-    }
-
-    public void PlaceUnitInGame(Unit unit, Vector3 position)
-    {
-        unit.transform.SetParent(_unitContainer, false);
-        unit.transform.position = position;
-        unit.SetAsDummy(false);
 
         Units.Add(unit);
         //find better
         unit.GetComponent<Death>().OnDead.AddListener(() => Units.Remove(unit));
 
         Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
+
+        return unit;
     }
 
-    public void PlaceUnitInGameRandomly(Unit unit)
+    public void SpawnUnitInArenaRandomly(UnitData data)
     {
         Vector3 randomPosition = new(
             Random.Range(_spawnZoneBounds.min.x, _spawnZoneBounds.max.x),
@@ -48,11 +43,11 @@ public class TeamManager : MonoBehaviour
 
         if (TryGetClosestSpawnPosition(randomPosition, out Vector3 navMeshPosition))
         {
-            PlaceUnitInGame(unit, navMeshPosition);
+            SpawnUnitInArena(data, navMeshPosition);
         }
         else
         {
-            PlaceUnitInGame(unit, randomPosition);
+            SpawnUnitInArena(data, randomPosition);
         }
     }
 
@@ -76,6 +71,15 @@ public class TeamManager : MonoBehaviour
         navMeshPosition = Vector3.zero;
 
         return false;
+    }
+
+    public Unit CreateDummyUnit(UnitData data)
+    {
+        Unit unit = Instantiate(data.UnitPrefab, _unitContainer);
+        unit.Initialize(data, _enemyTeam);
+        unit.SetAsDummy(true);
+
+        return unit;
     }
 
     private void Awake()

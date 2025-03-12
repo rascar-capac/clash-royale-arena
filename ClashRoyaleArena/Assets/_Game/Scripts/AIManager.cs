@@ -25,8 +25,7 @@ public class AIManager : MonoBehaviour
     private void PlayCard()
     {
         UnitData randomData = _deckContent[Random.Range(0, _deckContent.Count)];
-        Unit unit = _aiTeam.CreateUnit(randomData);
-        _aiTeam.PlaceUnitInGameRandomly(unit);
+        _aiTeam.SpawnUnitInArenaRandomly(randomData);
     }
 
     private void Update()
