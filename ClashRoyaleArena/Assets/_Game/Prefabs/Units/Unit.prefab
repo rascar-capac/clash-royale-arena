@@ -273,6 +273,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 7210370559772617865}
+        m_TargetAssemblyTypeName: ImageFlash, Assembly-CSharp
+        m_MethodName: Flash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   _onHealed:
     m_PersistentCalls:
       m_Calls: []
@@ -362,6 +374,7 @@ GameObject:
   - component: {fileID: 7211924719180503856}
   - component: {fileID: 6392597873282773635}
   - component: {fileID: 6441035552842065389}
+  - component: {fileID: 7210370559772617865}
   m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
@@ -426,6 +439,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1.57
+--- !u!114 &7210370559772617865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157771725066828875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a4bbfc9a06cf3845830db912649df94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _image: {fileID: 6441035552842065389}
+  _color: {r: 1, g: 0.57254905, b: 0.57254905, a: 1}
+  _duration: 0.2
 --- !u!1 &5378024007309356455
 GameObject:
   m_ObjectHideFlags: 0
