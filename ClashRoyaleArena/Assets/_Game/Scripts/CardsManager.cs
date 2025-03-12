@@ -7,6 +7,7 @@ public class CardsManager : MonoBehaviour
     [SerializeField] private CardPicker _cardPicker;
     [SerializeField] private TeamManager _playerTeam;
     [SerializeField] private int _handSize;
+    [SerializeField] private SummoningPointsManager _summoningPointsManager;
 
     private Deck _deck;
     private Hand _hand;
