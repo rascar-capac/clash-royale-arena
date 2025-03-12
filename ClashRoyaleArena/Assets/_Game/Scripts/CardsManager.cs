@@ -37,9 +37,17 @@ public class CardsManager : MonoBehaviour
     }
     public CardPicker CardPicker => _cardPicker;
 
-    public void Draw()
+    public bool TryDraw(int count)
     {
-        TryDraw();
+        for (int drawIndex = 0; drawIndex < count; drawIndex++)
+        {
+            if (!TryDraw())
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public bool TryDraw()
@@ -63,5 +71,7 @@ public class CardsManager : MonoBehaviour
     private void Awake()
     {
         _cardPicker.OnCardPlayed.AddListener(CardPicker_OnCardPlayed);
+
+        TryDraw(_handSize);
     }
 }
