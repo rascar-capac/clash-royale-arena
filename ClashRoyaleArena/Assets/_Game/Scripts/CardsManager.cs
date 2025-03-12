@@ -66,6 +66,7 @@ public class CardsManager : MonoBehaviour
     {
         _playerTeam.SpawnUnitInArena(data, position);
         Hand.Remove(index);
+        TryDraw();
     }
 
     private void Awake()
