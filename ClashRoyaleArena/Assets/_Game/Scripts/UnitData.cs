@@ -4,6 +4,7 @@ using UnityEngine;
 public class UnitData : ScriptableObject
 {
     [SerializeField] private Unit _unitPrefab;
+    [SerializeField] private int _summoningCost;
     [SerializeField] private float _detectionRadius;
     [SerializeField] private int _agentTypeIndex;
     [SerializeField] private float _metersPerSecond;
@@ -17,6 +18,7 @@ public class UnitData : ScriptableObject
     [SerializeField] private bool _friendlyAttack;
 
     public Unit UnitPrefab => _unitPrefab;
+    public int SummoningCost => _summoningCost;
     public float DetectionRadius => _detectionRadius;
     public int AgentTypeIndex => _agentTypeIndex;
     public float MetersPerSecond => _metersPerSecond;

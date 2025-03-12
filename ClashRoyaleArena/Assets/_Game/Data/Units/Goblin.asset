@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Goblin
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 7892303356189059233, guid: 5bf092647388c904cb62f33ce254133c, type: 3}
+  _summoningCost: 2
   _detectionRadius: 5
   _agentTypeIndex: 0
   _metersPerSecond: 1
@@ -22,3 +23,4 @@ MonoBehaviour:
   _attackDamage: 15
   _attackPeriod: 3
   _attackAnimationDuration: 3.167
+  _friendlyAttack: 0

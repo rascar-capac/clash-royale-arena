@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Knight
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 6388195643548685973, guid: 3a43c9185116d1d4cbd8353cb3c6f136, type: 3}
+  _summoningCost: 3
   _detectionRadius: 5
   _agentTypeIndex: 0
   _metersPerSecond: 1.5
@@ -22,3 +23,4 @@ MonoBehaviour:
   _attackDamage: 10
   _attackPeriod: 2
   _attackAnimationDuration: 1.5
+  _friendlyAttack: 0

@@ -1,9 +1,11 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UICard : MonoBehaviour
 {
     [SerializeField] private Button _button;
+    [SerializeField] private TMP_Text _summoningCost;
     [SerializeField] private Transform _visualsAnchor;
     [SerializeField] private TeamManager _playerTeam;
     [SerializeField] private CardsManager _cardsManager;
@@ -28,11 +30,13 @@ public class UICard : MonoBehaviour
         {
             Unit = _playerTeam.CreateDummyUnit(data);
             SetInteractable(true);
+            _summoningCost.text = data.SummoningCost.ToString();
         }
         else
         {
             Destroy(Unit.gameObject);
             SetInteractable(false);
+            _summoningCost.text = string.Empty;
         }
     }
 
