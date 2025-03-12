@@ -4,11 +4,21 @@ using UnityEngine.UI;
 public class Gauge : MonoBehaviour
 {
     [SerializeField] private Image _fill;
+    [SerializeField] private RectTransform _transform;
     [SerializeField] private FloatInRange _data;
 
-    private void SetFill(float amount)
+    public void SetFill(float amount)
     {
-        _fill.fillAmount = amount;
+        if (_fill != null)
+        {
+            _fill.fillAmount = amount;
+        }
+        else if (_transform != null)
+        {
+            Vector2 anchorMax = _transform.anchorMax;
+            anchorMax.x = amount;
+            _transform.anchorMax = anchorMax;
+        }
     }
 
     private void Data_OnValueChanged(float newValue, float ratio)
@@ -18,13 +28,11 @@ public class Gauge : MonoBehaviour
 
     private void Awake()
     {
-        _data.OnValueChanged.AddListener(Data_OnValueChanged);
+        if (_data != null)
+        {
+            _data.OnValueChanged.AddListener(Data_OnValueChanged);
 
-        SetFill(_data.CurrentRatio);
-    }
-
-    private void OnDestroy()
-    {
-        _data.OnValueChanged.RemoveListener(Data_OnValueChanged);
+            SetFill(_data.CurrentRatio);
+        }
     }
 }

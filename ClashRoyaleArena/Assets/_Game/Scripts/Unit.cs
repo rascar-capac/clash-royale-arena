@@ -10,6 +10,7 @@ public class Unit : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private Health _health;
     [SerializeField] private AWeapon _weapon;
+    [SerializeField] private Canvas _canvas;
 
     public UnitData Data { get; private set; }
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
@@ -49,5 +50,6 @@ public class Unit : MonoBehaviour
         _navMeshAgent.enabled = !isDummy;
         _targetAttacker.enabled = !isDummy;
         _collider.enabled = !isDummy;
+        _canvas.gameObject.SetActive(!isDummy);
     }
 }

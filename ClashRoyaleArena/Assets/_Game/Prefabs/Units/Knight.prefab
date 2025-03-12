@@ -333,10 +333,6 @@ PrefabInstance:
       propertyPath: _weapon
       value: 
       objectReference: {fileID: 337859231316572138}
-    - target: {fileID: 5193002191823359736, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
-      propertyPath: _animator
-      value: 
-      objectReference: {fileID: 761993986588726953}
     - target: {fileID: 8070316164280401848, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
       propertyPath: _renderer
       value: 
