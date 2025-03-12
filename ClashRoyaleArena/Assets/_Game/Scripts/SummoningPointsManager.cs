@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class SummoningPointsManager : MonoBehaviour
 {
     [SerializeField] private FloatInRange _regenerationAsset;
     [SerializeField] private FloatInRange _pointsAsset;
+
+    public UnityEvent<int> OnPointsCountChanged { get; } = new();
 
     public bool HasEnough(int cost)
     {
@@ -34,6 +37,10 @@ public class SummoningPointsManager : MonoBehaviour
         _pointsAsset.Value++;
     }
 
+    private void Awake()
+    {
+        _pointsAsset.OnValueChanged.AddListener((oldValue, newValue) => OnPointsCountChanged.Invoke((int)newValue));
+    }
     private void Update()
     {
         CheckRegenerationTime();

@@ -6,9 +6,12 @@ public class UICard : MonoBehaviour
 {
     [SerializeField] private Button _button;
     [SerializeField] private TMP_Text _summoningCost;
+    [SerializeField] private Color _notSummonableColor;
     [SerializeField] private Transform _visualsAnchor;
     [SerializeField] private TeamManager _playerTeam;
     [SerializeField] private CardsManager _cardsManager;
+
+    private Color _initialSummoningCostColor;
 
     public Unit Unit { get; private set; }
     public int Index { get; private set; }
@@ -29,8 +32,8 @@ public class UICard : MonoBehaviour
         if (data != null)
         {
             Unit = _playerTeam.CreateDummyUnit(data);
-            SetInteractable(true);
             _summoningCost.text = data.SummoningCost.ToString();
+            CheckSummoningCost();
         }
         else
         {
@@ -38,6 +41,13 @@ public class UICard : MonoBehaviour
             SetInteractable(false);
             _summoningCost.text = string.Empty;
         }
+    }
+
+    private void CheckSummoningCost()
+    {
+        bool is_playable = _cardsManager.SummoningPointsManager.HasEnough(Unit.Data.SummoningCost);
+        SetInteractable(is_playable);
+        _summoningCost.color = is_playable ? _initialSummoningCostColor : _notSummonableColor;
     }
 
     private void Hand_OnCardAdded(UnitData data, int cardIndex)
@@ -61,6 +71,11 @@ public class UICard : MonoBehaviour
         _cardsManager.CardPicker.PickCard(this);
     }
 
+    private void SummoningPointsManager_OnPointsCountChanged(int newCount)
+    {
+        CheckSummoningCost();
+    }
+
     private void Awake()
     {
         Index = transform.GetSiblingIndex();
@@ -70,5 +85,8 @@ public class UICard : MonoBehaviour
         _cardsManager.Hand.OnCardRemoved.AddListener(Hand_OnCardRemoved);
 
         _button.onClick.AddListener(Button_OnClicked);
+
+        _initialSummoningCostColor = _summoningCost.color;
+        _cardsManager.SummoningPointsManager.OnPointsCountChanged.AddListener(SummoningPointsManager_OnPointsCountChanged);
     }
 }

@@ -37,6 +37,7 @@ public class CardsManager : MonoBehaviour
         }
     }
     public CardPicker CardPicker => _cardPicker;
+    public SummoningPointsManager SummoningPointsManager => _summoningPointsManager;
 
     public bool TryDraw(int count)
     {

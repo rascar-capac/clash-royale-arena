@@ -190,6 +190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _button: {fileID: 4116951387875973295}
   _summoningCost: {fileID: 626609419424273612}
+  _notSummonableColor: {r: 0.5372549, g: 0.5372549, b: 0.5372549, a: 1}
   _visualsAnchor: {fileID: 0}
   _playerTeam: {fileID: 0}
   _cardsManager: {fileID: 0}
