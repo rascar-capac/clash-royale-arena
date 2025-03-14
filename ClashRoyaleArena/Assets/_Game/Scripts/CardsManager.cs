@@ -66,6 +66,7 @@ public class CardsManager : MonoBehaviour
 
     private void CardPicker_OnCardPlayed(UnitData data, int index, Vector3 position)
     {
+        _summoningPointsManager.Spend(data.SummoningCost);
         _playerTeam.SpawnUnitInArena(data, position);
         Hand.Remove(index);
         TryDraw();
