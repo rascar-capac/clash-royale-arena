@@ -55,13 +55,25 @@ public class TeamManager : MonoBehaviour
         return unit;
     }
 
-    public bool PositionIsInXZSpawnArea(Vector3 position)
+    public bool TryGetProjectedPositionInSpawnArea(Vector3 position, out Vector3 projectedPosition)
     {
-        return
+        bool positionIsInXZSpawnArea =
             position.x > _spawnZoneBounds.min.x
             && position.x < _spawnZoneBounds.max.x
             && position.z > _spawnZoneBounds.min.z
             && position.z < _spawnZoneBounds.max.z;
+
+        if (positionIsInXZSpawnArea)
+        {
+            position.y = _navMeshSurface.transform.position.y;
+            projectedPosition = position;
+
+            return true;
+        }
+
+        projectedPosition = Vector3.zero;
+
+        return false;
     }
 
     private Unit SpawnUnitInArena(UnitData data, Vector3 groupCenter)
@@ -83,16 +95,12 @@ public class TeamManager : MonoBehaviour
 
     private bool TryGetClosestSpawnPosition(Vector3 sourcePosition, out Vector3 navMeshPosition)
     {
-        sourcePosition.y = _navMeshSurface.transform.position.y;
-
-        if (PositionIsInXZSpawnArea(sourcePosition) && NavMesh.SamplePosition(sourcePosition, out NavMeshHit hit, 5f, ~0))
+        if (TryGetProjectedPositionInSpawnArea(sourcePosition, out navMeshPosition) && NavMesh.SamplePosition(navMeshPosition, out NavMeshHit hit, 5f, ~0))
         {
             navMeshPosition = hit.position;
 
             return true;
         }
-
-        navMeshPosition = Vector3.zero;
 
         return false;
     }

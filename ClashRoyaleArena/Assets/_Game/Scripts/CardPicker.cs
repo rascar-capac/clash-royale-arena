@@ -88,10 +88,10 @@ public class CardPicker : MonoBehaviour
 
         _mouseIsAboveSpawnZone = false;
 
-        if (_playerTeam.PositionIsInXZSpawnArea(_pickedUnit.transform.position))
+        if (_playerTeam.TryGetProjectedPositionInSpawnArea(_pickedUnit.transform.position, out Vector3 projectedPosition))
         {
             _mouseIsAboveSpawnZone = true;
-            _mouseProjectionOnArena = _pickedUnit.transform.position;
+            _mouseProjectionOnArena = projectedPosition;
         }
     }
 
