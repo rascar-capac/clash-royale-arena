@@ -23,6 +23,7 @@ public class TeamManager : MonoBehaviour
         Quaternion rotation = Quaternion.LookRotation(Vector3.forward * _zForward);
         Unit unit = Instantiate(data.UnitPrefab, position, rotation, _unitContainer);
         unit.Initialize(data, _enemyTeam);
+        unit.SetAsDummy(false);
 
         Units.Add(unit);
         //find better
