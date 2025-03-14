@@ -16,6 +16,7 @@ public class CardPicker : MonoBehaviour
     private Vector3 _mouseProjectionOnArena;
     private GameObject _preview;
     private UICard _pickedCard;
+    private Unit _pickedUnit;
 
     public UnityEvent<UnitData, int, Vector3> OnCardPlayed { get; } = new();
 
@@ -23,7 +24,7 @@ public class CardPicker : MonoBehaviour
     {
         if (_pickedCard != null)
         {
-            _pickedCard.SetInteractable(true);
+            _pickedCard.PutUnitBack();
         }
 
         SetPickedCard(pickedCard);
@@ -36,7 +37,7 @@ public class CardPicker : MonoBehaviour
             return;
         }
 
-        UnitData data = _pickedCard.Unit.Data;
+        UnitData data = _pickedUnit.Data;
         int index = _pickedCard.Index;
         Vector3 position = _preview.transform.position;
 
@@ -66,13 +67,13 @@ public class CardPicker : MonoBehaviour
 
         if (_pickedCard != null)
         {
-            _pickedCard.SetInteractable(false);
-            _pickedCard.Unit.transform.SetParent(transform, false);
+            _pickedUnit = _pickedCard.DetachUnit(newContainer: transform);
             _preview = Instantiate(_previewPrefab);
         }
         else
         {
-            previousCard.SetInteractable(true);
+            previousCard.PutUnitBack();
+            _pickedUnit = null;
             Destroy(_preview);
         }
     }
@@ -86,7 +87,7 @@ public class CardPicker : MonoBehaviour
 
         _mouseIsAboveSpawnZone = false;
 
-        if (_playerTeam.TryGetClosestSpawnPosition(_pickedCard.Unit.transform.position, out Vector3 navMeshPosition))
+        if (_playerTeam.TryGetClosestSpawnPosition(_pickedUnit.transform.position, out Vector3 navMeshPosition))
         {
             _mouseIsAboveSpawnZone = true;
             _mouseProjectionOnArena = navMeshPosition;
@@ -107,7 +108,7 @@ public class CardPicker : MonoBehaviour
         {
             Vector3 hitPoint = ray.GetPoint(distance);
 
-            _pickedCard.Unit.transform.position = hitPoint - Vector3.up * (_pickedCard.Unit.NavMeshAgent.height + _mouseLinkOffset);
+            _pickedUnit.transform.position = hitPoint - Vector3.up * (_pickedUnit.NavMeshAgent.height + _mouseLinkOffset);
         }
     }
 

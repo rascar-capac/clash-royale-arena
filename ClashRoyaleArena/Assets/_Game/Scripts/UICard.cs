@@ -12,49 +12,74 @@ public class UICard : MonoBehaviour
     [SerializeField] private CardsManager _cardsManager;
 
     private Color _initialSummoningCostColor;
+    private Unit _unit;
+    private bool _unitIsInCard;
 
-    public Unit Unit { get; private set; }
     public int Index { get; private set; }
 
-    public void SetInteractable(bool isInteractable)
+    public Unit DetachUnit(Transform newContainer)
     {
-        _button.interactable = isInteractable;
+        _unit.transform.SetParent(newContainer, false);
+        _unitIsInCard = false;
+        SetInteractable(false);
 
-        if (isInteractable)
-        {
-            Unit.transform.SetParent(_visualsAnchor, false);
-            Unit.transform.localPosition = -Unit.NavMeshAgent.height * 0.5f * Vector3.up;
-        }
+        return _unit;
     }
 
-    private void SetUnit(UnitData data)
+    public void PutUnitBack()
+    {
+        PlaceUnitAtCardVisualsAnchor();
+        _unitIsInCard = true;
+        CheckIfSummonable();
+    }
+
+    private void AssignUnitData(UnitData data)
     {
         if (data != null)
         {
-            Unit = _playerTeam.CreateDummyUnit(data);
+            _unit = _playerTeam.CreateDummyUnit(data);
+            PlaceUnitAtCardVisualsAnchor();
+            _unitIsInCard = true;
             _summoningCost.text = data.SummoningCost.ToString();
-            CheckSummoningCost();
+            CheckIfSummonable();
         }
         else
         {
-            Destroy(Unit.gameObject);
-            SetInteractable(false);
+            Destroy(_unit.gameObject);
+            _unitIsInCard = false;
             _summoningCost.text = string.Empty;
+            SetInteractable(false);
         }
     }
 
-    private void CheckSummoningCost()
+    private void CheckIfSummonable()
     {
-        bool is_playable = _cardsManager.SummoningPointsManager.HasEnough(Unit.Data.SummoningCost);
+        if (!_unitIsInCard)
+        {
+            return;
+        }
+
+        bool is_playable = _cardsManager.SummoningPointsManager.HasEnough(_unit.Data.SummoningCost);
         SetInteractable(is_playable);
         _summoningCost.color = is_playable ? _initialSummoningCostColor : _notSummonableColor;
+    }
+
+    private void SetInteractable(bool isInteractable)
+    {
+        _button.interactable = isInteractable;
+    }
+
+    private void PlaceUnitAtCardVisualsAnchor()
+    {
+        _unit.transform.SetParent(_visualsAnchor, false);
+        _unit.transform.localPosition = -_unit.NavMeshAgent.height * 0.5f * Vector3.up;
     }
 
     private void Hand_OnCardAdded(UnitData data, int cardIndex)
     {
         if (cardIndex == Index)
         {
-            SetUnit(data);
+            AssignUnitData(data);
         }
     }
 
@@ -62,7 +87,7 @@ public class UICard : MonoBehaviour
     {
         if (cardIndex == Index)
         {
-            SetUnit(null);
+            AssignUnitData(null);
         }
     }
 
@@ -73,7 +98,7 @@ public class UICard : MonoBehaviour
 
     private void SummoningPointsManager_OnPointsCountChanged(int newCount)
     {
-        CheckSummoningCost();
+        CheckIfSummonable();
     }
 
     private void Awake()
