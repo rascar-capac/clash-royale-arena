@@ -69,6 +69,7 @@ public class CardPicker : MonoBehaviour
         {
             _pickedUnit = _pickedCard.DetachUnit(newContainer: transform);
             _preview = Instantiate(_previewPrefab);
+            _preview.transform.localScale = new Vector3(_pickedUnit.Data.SpawnSpreadRadius, 1f, _pickedUnit.Data.SpawnSpreadRadius);
         }
         else
         {
