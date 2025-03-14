@@ -20,6 +20,13 @@ public class SummoningPointsManager : MonoBehaviour
 
     private void CheckRegenerationTime()
     {
+        if (_pointsAsset.Value == _pointsAsset.MaxValue)
+        {
+            _regenerationAsset.Value = _regenerationAsset.MaxValue;
+
+            return;
+        }
+
         float timer = _regenerationAsset.MaxValue - _regenerationAsset.Value;
         timer -= Time.deltaTime;
 
