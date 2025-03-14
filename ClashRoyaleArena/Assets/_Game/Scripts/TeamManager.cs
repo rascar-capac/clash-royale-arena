@@ -55,7 +55,7 @@ public class TeamManager : MonoBehaviour
         return unit;
     }
 
-    public bool TryGetProjectedPositionInSpawnArea(Vector3 position, out Vector3 projectedPosition)
+    public bool TryGetProjectedPositionInSpawnArea(Vector3 position, out Vector3 projectedPosition, bool forcesProjection = false)
     {
         bool positionIsInXZSpawnArea =
             position.x > _spawnZoneBounds.min.x
@@ -71,6 +71,14 @@ public class TeamManager : MonoBehaviour
             return true;
         }
 
+        if (forcesProjection)
+        {
+            projectedPosition = _spawnZoneBounds.ClosestPoint(position);
+            projectedPosition.y = _navMeshSurface.transform.position.y;
+
+            return true;
+        }
+
         projectedPosition = Vector3.zero;
 
         return false;
@@ -81,7 +89,7 @@ public class TeamManager : MonoBehaviour
         Vector2 randomPosition2D = Random.insideUnitCircle * data.SpawnSpreadRadius;
         Vector3 randomPosition = groupCenter + new Vector3(randomPosition2D.x, 0f, randomPosition2D.y);
 
-        Vector3 spawnPosition = TryGetClosestSpawnPosition(randomPosition, out Vector3 navMeshPosition) ? navMeshPosition : randomPosition;
+        Vector3 spawnPosition = GetClosestSpawnPosition(randomPosition);
         Quaternion rotation = Quaternion.LookRotation(Vector3.forward * _zForward);
 
         Unit unit = Instantiate(data.UnitPrefab, spawnPosition, rotation, _unitContainer);
@@ -93,16 +101,12 @@ public class TeamManager : MonoBehaviour
         return unit;
     }
 
-    private bool TryGetClosestSpawnPosition(Vector3 sourcePosition, out Vector3 navMeshPosition)
+    private Vector3 GetClosestSpawnPosition(Vector3 sourcePosition)
     {
-        if (TryGetProjectedPositionInSpawnArea(sourcePosition, out navMeshPosition) && NavMesh.SamplePosition(navMeshPosition, out NavMeshHit hit, 5f, ~0))
-        {
-            navMeshPosition = hit.position;
+        TryGetProjectedPositionInSpawnArea(sourcePosition, out Vector3 spawnPosition, forcesProjection: true);
+        NavMesh.SamplePosition(spawnPosition, out NavMeshHit hit, 5f, ~0);
 
-            return true;
-        }
-
-        return false;
+        return hit.position;
     }
 
     private void UnitGroup_OnEmptied(UnitGroup group)
