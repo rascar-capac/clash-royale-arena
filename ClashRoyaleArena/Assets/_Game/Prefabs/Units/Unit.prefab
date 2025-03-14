@@ -91,6 +91,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _fill: {fileID: 6441035552842065389}
   _transform: {fileID: 0}
+  _horizontal: 1
   _data: {fileID: 0}
 --- !u!1 &1585198796277986005
 GameObject:
@@ -467,7 +468,7 @@ GameObject:
   - component: {fileID: 732007700454461312}
   - component: {fileID: 2702240965805276797}
   - component: {fileID: 1233164560655972977}
-  - component: {fileID: 3344657453653045943}
+  - component: {fileID: 6579446261055109082}
   m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
@@ -573,9 +574,9 @@ MonoBehaviour:
   _camera: {fileID: 0}
   _axesToAlign:
     x: 1
-    y: 0
+    y: 1
     z: 0
---- !u!114 &3344657453653045943
+--- !u!114 &6579446261055109082
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -584,10 +585,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5378024007309356455}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bda88b4634d33a7428de4c34fbc4bc35, type: 3}
+  m_Script: {fileID: 11500000, guid: 45360244c0a7aa344881832f38aa18f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _axesToFreeze:
-    x: 0
-    y: 1
-    z: 1
+  _compensatesAllParents: 1
