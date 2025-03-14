@@ -15244,7 +15244,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 65c9271ec9c7b964a8de921525a63160, type: 2}
   - {fileID: 11400000, guid: 02a2745bf42914b4082bc54adad7792e, type: 2}
   _aiTeam: {fileID: 1907762232}
-  _cardPlayedPeriod: 1
+  _cardPlayedPeriod: 10
 --- !u!4 &1932064877
 Transform:
   m_ObjectHideFlags: 0

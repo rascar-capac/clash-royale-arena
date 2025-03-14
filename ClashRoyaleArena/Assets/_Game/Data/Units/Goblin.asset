@@ -24,3 +24,5 @@ MonoBehaviour:
   _attackPeriod: 3
   _attackAnimationDuration: 3.167
   _friendlyAttack: 0
+  _unitCount: 3
+  _spawnSpreadRadius: 3

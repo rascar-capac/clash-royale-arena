@@ -87,10 +87,10 @@ public class CardPicker : MonoBehaviour
 
         _mouseIsAboveSpawnZone = false;
 
-        if (_playerTeam.TryGetClosestSpawnPosition(_pickedUnit.transform.position, out Vector3 navMeshPosition))
+        if (_playerTeam.PositionIsInXZSpawnArea(_pickedUnit.transform.position))
         {
             _mouseIsAboveSpawnZone = true;
-            _mouseProjectionOnArena = navMeshPosition;
+            _mouseProjectionOnArena = _pickedUnit.transform.position;
         }
     }
 

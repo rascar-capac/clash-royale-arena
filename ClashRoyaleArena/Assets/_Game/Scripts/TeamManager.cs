@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -13,28 +14,28 @@ public class TeamManager : MonoBehaviour
     [SerializeField] private MeshFilter _spawnZone;
     [SerializeField] private float _zForward;
 
+    private List<UnitGroup> _unitGroupList = new();
     private Bounds _spawnZoneBounds;
 
-    public List<Unit> Units { get; } = new();
-    public List<Collider> TowerList => _towerList;
+    public IEnumerable<UnitGroup> UnitGroups => _unitGroupList;
+    public IEnumerable<Unit> Units => UnitGroups.SelectMany(group => group.UnitList);
+    public IEnumerable<Collider> TowerList => _towerList;
 
-    public Unit SpawnUnitInArena(UnitData data, Vector3 position)
+    public void SpawnUnitGroupInArena(UnitData data, Vector3 position)
     {
-        Quaternion rotation = Quaternion.LookRotation(Vector3.forward * _zForward);
-        Unit unit = Instantiate(data.UnitPrefab, position, rotation, _unitContainer);
-        unit.Initialize(data, _enemyTeam);
-        unit.SetAsDummy(false);
+        UnitGroup group = new();
 
-        Units.Add(unit);
-        //find better
-        unit.GetComponent<Death>().OnDead.AddListener(() => Units.Remove(unit));
+        for (int unitIndex = 0; unitIndex < data.UnitCount; unitIndex++)
+        {
+            Unit unit = SpawnUnitInArena(data, position);
+            group.Add(unit);
+        }
 
-        Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
-
-        return unit;
+        _unitGroupList.Add(group);
+        group.OnEmptied.AddListener(UnitGroup_OnEmptied);
     }
 
-    public void SpawnUnitInArenaRandomly(UnitData data)
+    public void SpawnUnitGroupAtRandomPosition(UnitData data)
     {
         Vector3 randomPosition = new(
             Random.Range(_spawnZoneBounds.min.x, _spawnZoneBounds.max.x),
@@ -42,27 +43,49 @@ public class TeamManager : MonoBehaviour
             Random.Range(_spawnZoneBounds.min.z, _spawnZoneBounds.max.z)
         );
 
-        if (TryGetClosestSpawnPosition(randomPosition, out Vector3 navMeshPosition))
-        {
-            SpawnUnitInArena(data, navMeshPosition);
-        }
-        else
-        {
-            SpawnUnitInArena(data, randomPosition);
-        }
+        SpawnUnitGroupInArena(data, randomPosition);
     }
 
-    public bool TryGetClosestSpawnPosition(Vector3 sourcePosition, out Vector3 navMeshPosition)
+    public Unit CreateDummyUnit(UnitData data)
     {
-        bool positionIsInXZSpawnArea =
-            sourcePosition.x > _spawnZoneBounds.min.x
-            && sourcePosition.x < _spawnZoneBounds.max.x
-            && sourcePosition.z > _spawnZoneBounds.min.z
-            && sourcePosition.z < _spawnZoneBounds.max.z;
+        Unit unit = Instantiate(data.UnitPrefab, _unitContainer);
+        unit.Initialize(data, _enemyTeam);
+        unit.SetAsDummy(true);
 
+        return unit;
+    }
+
+    public bool PositionIsInXZSpawnArea(Vector3 position)
+    {
+        return
+            position.x > _spawnZoneBounds.min.x
+            && position.x < _spawnZoneBounds.max.x
+            && position.z > _spawnZoneBounds.min.z
+            && position.z < _spawnZoneBounds.max.z;
+    }
+
+    private Unit SpawnUnitInArena(UnitData data, Vector3 groupCenter)
+    {
+        Vector2 randomPosition2D = Random.insideUnitCircle * data.SpawnSpreadRadius;
+        Vector3 randomPosition = groupCenter + new Vector3(randomPosition2D.x, 0f, randomPosition2D.y);
+
+        Vector3 spawnPosition = TryGetClosestSpawnPosition(randomPosition, out Vector3 navMeshPosition) ? navMeshPosition : randomPosition;
+        Quaternion rotation = Quaternion.LookRotation(Vector3.forward * _zForward);
+
+        Unit unit = Instantiate(data.UnitPrefab, spawnPosition, rotation, _unitContainer);
+        unit.Initialize(data, _enemyTeam);
+        unit.SetAsDummy(false);
+
+        Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
+
+        return unit;
+    }
+
+    private bool TryGetClosestSpawnPosition(Vector3 sourcePosition, out Vector3 navMeshPosition)
+    {
         sourcePosition.y = _navMeshSurface.transform.position.y;
 
-        if (positionIsInXZSpawnArea && NavMesh.SamplePosition(sourcePosition, out NavMeshHit hit, 5f, ~0))
+        if (PositionIsInXZSpawnArea(sourcePosition) && NavMesh.SamplePosition(sourcePosition, out NavMeshHit hit, 5f, ~0))
         {
             navMeshPosition = hit.position;
 
@@ -74,13 +97,9 @@ public class TeamManager : MonoBehaviour
         return false;
     }
 
-    public Unit CreateDummyUnit(UnitData data)
+    private void UnitGroup_OnEmptied(UnitGroup group)
     {
-        Unit unit = Instantiate(data.UnitPrefab, _unitContainer);
-        unit.Initialize(data, _enemyTeam);
-        unit.SetAsDummy(true);
-
-        return unit;
+        _unitGroupList.Remove(group);
     }
 
     private void Awake()

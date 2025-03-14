@@ -16,6 +16,8 @@ public class UnitData : ScriptableObject
     // would be nice to fetch this automatically
     [SerializeField] private float _attackAnimationDuration;
     [SerializeField] private bool _friendlyAttack;
+    [SerializeField] private int _unitCount;
+    [SerializeField] private float _spawnSpreadRadius;
 
     public Unit UnitPrefab => _unitPrefab;
     public int SummoningCost => _summoningCost;
@@ -28,4 +30,6 @@ public class UnitData : ScriptableObject
     public float AttackDamage => _attackDamage;
     public float AttackSpeedMultiplier => _attackPeriod / _attackAnimationDuration;
     public bool FriendlyAttack => _friendlyAttack;
+    public int UnitCount => _unitCount;
+    public float SpawnSpreadRadius => _spawnSpreadRadius;
 }

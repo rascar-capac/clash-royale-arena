@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 
 public class Unit : MonoBehaviour
 {
@@ -9,11 +10,14 @@ public class Unit : MonoBehaviour
     [SerializeField] private CapsuleCollider _collider;
     [SerializeField] private Animator _animator;
     [SerializeField] private Health _health;
+    [SerializeField] private Death _death;
     [SerializeField] private AWeapon _weapon;
     [SerializeField] private Canvas _canvas;
 
     public UnitData Data { get; private set; }
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
+
+    public UnityEvent<Unit> OnDead { get; } = new();
 
     public void Initialize(UnitData data, TeamManager enemyTeam)
     {
@@ -51,5 +55,15 @@ public class Unit : MonoBehaviour
         _targetAttacker.enabled = !isDummy;
         _collider.enabled = !isDummy;
         _canvas.gameObject.SetActive(!isDummy);
+    }
+
+    private void Death_OnDead()
+    {
+        OnDead.Invoke(this);
+    }
+
+    private void Awake()
+    {
+        _death.OnDead.AddListener(Death_OnDead);
     }
 }

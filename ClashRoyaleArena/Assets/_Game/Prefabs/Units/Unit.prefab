@@ -152,6 +152,7 @@ MonoBehaviour:
   _collider: {fileID: 367737042512037444}
   _animator: {fileID: 0}
   _health: {fileID: 5745599576666623508}
+  _death: {fileID: 3478359117136498965}
   _weapon: {fileID: 0}
   _canvas: {fileID: 7240086454280446520}
 --- !u!114 &4746575528368067361
@@ -572,10 +573,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _camera: {fileID: 0}
-  _axesToAlign:
-    x: 1
-    y: 1
-    z: 0
 --- !u!114 &6579446261055109082
 MonoBehaviour:
   m_ObjectHideFlags: 0
