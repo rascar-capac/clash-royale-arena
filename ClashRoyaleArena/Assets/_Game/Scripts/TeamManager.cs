@@ -13,6 +13,7 @@ public class TeamManager : MonoBehaviour
     [SerializeField] private NavMeshSurface _navMeshSurface;
     [SerializeField] private MeshFilter _spawnZone;
     [SerializeField] private float _zForward;
+    [SerializeField] private Color _teamColor;
 
     private List<UnitGroup> _unitGroupList = new();
     private Bounds _spawnZoneBounds;
@@ -20,6 +21,7 @@ public class TeamManager : MonoBehaviour
     public IEnumerable<UnitGroup> UnitGroups => _unitGroupList;
     public IEnumerable<Unit> Units => UnitGroups.SelectMany(group => group.UnitList);
     public IEnumerable<Collider> TowerList => _towerList;
+    public Color TeamColor => _teamColor;
 
     public void SpawnUnitGroupInArena(UnitData data, Vector3 position)
     {
@@ -49,7 +51,7 @@ public class TeamManager : MonoBehaviour
     public Unit CreateDummyUnit(UnitData data)
     {
         Unit unit = Instantiate(data.UnitPrefab, _unitContainer);
-        unit.Initialize(data, _enemyTeam);
+        unit.Initialize(data, this, _enemyTeam);
         unit.SetAsDummy(true);
 
         return unit;
@@ -93,7 +95,7 @@ public class TeamManager : MonoBehaviour
         Quaternion rotation = Quaternion.LookRotation(Vector3.forward * _zForward);
 
         Unit unit = Instantiate(data.UnitPrefab, spawnPosition, rotation, _unitContainer);
-        unit.Initialize(data, _enemyTeam);
+        unit.Initialize(data, this, _enemyTeam);
         unit.SetAsDummy(false);
 
         Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);

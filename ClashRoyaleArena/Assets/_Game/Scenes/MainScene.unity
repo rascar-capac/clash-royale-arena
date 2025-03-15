@@ -439,6 +439,7 @@ MonoBehaviour:
   _transform: {fileID: 1430944761}
   _horizontal: 0
   _data: {fileID: 11400000, guid: d0cb5e0f789e7334fb78400864aa5af1, type: 2}
+  _hidesWhenFull: 0
 --- !u!114 &42604732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1012,6 +1013,7 @@ MonoBehaviour:
   _navMeshSurface: {fileID: 294653197}
   _spawnZone: {fileID: 1517941712}
   _zForward: 1
+  _teamColor: {r: 0, g: 0.51442814, b: 1, a: 1}
 --- !u!4 &127396839
 Transform:
   m_ObjectHideFlags: 0
@@ -14924,6 +14926,7 @@ MonoBehaviour:
   _navMeshSurface: {fileID: 294653197}
   _spawnZone: {fileID: 1946075911}
   _zForward: -1
+  _teamColor: {r: 0.8396226, g: 0, b: 0, a: 1}
 --- !u!4 &1907762233
 Transform:
   m_ObjectHideFlags: 0

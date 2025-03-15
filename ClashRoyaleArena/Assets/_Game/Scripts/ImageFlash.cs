@@ -12,6 +12,11 @@ public class ImageFlash : MonoBehaviour
     private Color _initialColor;
     private Coroutine _flashRoutine;
 
+    public void SetInitialColor()
+    {
+        _initialColor = _image.color;
+    }
+
     public void Flash()
     {
         if (_flashRoutine != null)
@@ -41,10 +46,6 @@ public class ImageFlash : MonoBehaviour
         if (_image == null)
         {
             Debug.LogWarning("No image provided.", this);
-        }
-        else
-        {
-            _initialColor = _image.color;
         }
 
         _wait = new WaitForSeconds(_duration);

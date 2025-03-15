@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class Unit : MonoBehaviour
 {
@@ -13,13 +14,17 @@ public class Unit : MonoBehaviour
     [SerializeField] private Death _death;
     [SerializeField] private AWeapon _weapon;
     [SerializeField] private Canvas _canvas;
+    [SerializeField] private Image _gaugeImage;
+
+    [SerializeField] private UnityEvent _onInitialized = new();
 
     public UnitData Data { get; private set; }
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
 
+    public UnityEvent OnInitialized => _onInitialized;
     public UnityEvent<Unit> OnDead { get; } = new();
 
-    public void Initialize(UnitData data, TeamManager enemyTeam)
+    public void Initialize(UnitData data, TeamManager owningTeam, TeamManager enemyTeam)
     {
         Data = data;
 
@@ -45,7 +50,11 @@ public class Unit : MonoBehaviour
 
         _weapon.Initialize(Data.AttackDamage, Data.FriendlyAttack);
 
+        _gaugeImage.color = owningTeam.TeamColor;
+
         gameObject.name = Data.name;
+
+        _onInitialized.Invoke();
     }
 
     public void SetAsDummy(bool isDummy)
