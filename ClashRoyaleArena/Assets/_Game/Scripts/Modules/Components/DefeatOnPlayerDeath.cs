@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DefeatOnPlayerDeath : GameEndCondition
+public class DefeatOnPlayerDeath : AGameEndCondition
 {
     [SerializeField] private Float _playerHealth;
 

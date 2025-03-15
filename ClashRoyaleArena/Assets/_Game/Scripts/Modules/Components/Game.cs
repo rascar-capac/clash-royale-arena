@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class Game : MonoBehaviour
 {
-    [SerializeField] private List<GameEndCondition> _gameEndConditionList;
+    [SerializeField] private List<AGameEndCondition> _gameEndConditionList;
 
     [SerializeField] private UnityEvent _onGameStarted = new();
     [SerializeField] private UnityEvent<bool> _onGameEnded = new();
@@ -33,7 +33,7 @@ public class Game : MonoBehaviour
 
     private void Awake()
     {
-        foreach (GameEndCondition condition in _gameEndConditionList)
+        foreach (AGameEndCondition condition in _gameEndConditionList)
         {
             condition.OnTrue.AddListener(GameEndCondition_OnTrue);
         }

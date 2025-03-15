@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public abstract class GameEndCondition : MonoBehaviour
+public abstract class AGameEndCondition : MonoBehaviour
 {
     [SerializeField] protected UnityEvent<bool> _onTrue = new();
 

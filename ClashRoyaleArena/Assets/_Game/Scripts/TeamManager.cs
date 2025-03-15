@@ -3,6 +3,7 @@ using System.Linq;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 
 public class TeamManager : MonoBehaviour
 {
@@ -22,6 +23,8 @@ public class TeamManager : MonoBehaviour
     public IEnumerable<Unit> Units => UnitGroups.SelectMany(group => group.UnitList);
     public IEnumerable<Collider> TowerList => _towerList;
     public Color TeamColor => _teamColor;
+
+    public UnityEvent OnAllTowersDestroyed { get; } = new();
 
     public void SpawnUnitGroupInArena(UnitData data, Vector3 position)
     {
@@ -129,7 +132,15 @@ public class TeamManager : MonoBehaviour
         foreach (Collider tower in _towerList)
         {
             //find better
-            tower.GetComponent<Death>().OnDead.AddListener(() => _towerList.Remove(tower));
+            tower.GetComponent<Death>().OnDead.AddListener(() =>
+            {
+                _towerList.Remove(tower);
+
+                if (_towerList.Count == 0)
+                {
+                    OnAllTowersDestroyed.Invoke();
+                }
+            });
         }
     }
 }

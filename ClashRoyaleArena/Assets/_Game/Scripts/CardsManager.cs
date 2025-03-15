@@ -75,7 +75,10 @@ public class CardsManager : MonoBehaviour
     private void Awake()
     {
         _cardPicker.OnCardPlayed.AddListener(CardPicker_OnCardPlayed);
+    }
 
+    private void Start()
+    {
         TryDraw(_handSize);
     }
 }
