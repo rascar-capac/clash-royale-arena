@@ -6154,6 +6154,7 @@ MonoBehaviour:
   _speedUpInput: {fileID: 4415881961298333375, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _slowDownInput: {fileID: 5063471377762738189, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _resetInput: {fileID: -7744295890826821346, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _multiplier: 2
 --- !u!4 &838322916
 Transform:
   m_ObjectHideFlags: 0
