@@ -7,9 +7,19 @@ public class Gauge : MonoBehaviour
     [SerializeField] private RectTransform _transform;
     [SerializeField] private bool _horizontal = true;
     [SerializeField] private FloatInRange _data;
+    [SerializeField] private bool _hidesWhenFull;
 
     public void SetFill(float amount)
     {
+        if (_hidesWhenFull && amount == 1f)
+        {
+            gameObject.SetActive(false);
+
+            return;
+        }
+
+        gameObject.SetActive(true);
+
         if (_fill != null)
         {
             _fill.fillAmount = amount;

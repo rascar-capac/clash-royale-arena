@@ -48,6 +48,7 @@ public class SummoningPointsManager : MonoBehaviour
     {
         _pointsAsset.OnValueChanged.AddListener((oldValue, newValue) => OnPointsCountChanged.Invoke((int)newValue));
     }
+
     private void Update()
     {
         CheckRegenerationTime();

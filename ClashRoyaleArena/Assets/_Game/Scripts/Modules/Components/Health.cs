@@ -9,12 +9,14 @@ public class Health : MonoBehaviour
     [SerializeField] private float _minHealth;
     [SerializeField] private float _maxHealth;
 
+    [SerializeField] private UnityEvent<float> _onInitialized = new();
     [SerializeField] private UnityEvent<float> _onHurt = new();
     [SerializeField] private UnityEvent<float> _onHealed = new();
     [SerializeField] private UnityEvent _onMinReached = new();
 
     private float _health;
 
+    public UnityEvent<float> OnInitialized => _onInitialized;
     public UnityEvent<float> OnHurt => _onHurt;
     public UnityEvent<float> OnHealed => _onHealed;
     public UnityEvent OnMinReached => _onMinReached;
@@ -24,6 +26,9 @@ public class Health : MonoBehaviour
         _maxHealth = maxHealth;
         _minHealth = minHealth;
         _initialHealth = initialHealth == -1 ? maxHealth : initialHealth;
+        _health = _initialHealth;
+
+        _onInitialized.Invoke(GetRatio());
     }
 
     public void Hurt(float damagePercentage)
