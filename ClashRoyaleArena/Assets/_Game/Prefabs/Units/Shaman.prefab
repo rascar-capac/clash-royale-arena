@@ -279,7 +279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _animator: {fileID: 5259574961345109503}
-  _weapon: {fileID: 0}
+  _weapon: {fileID: 1446151441495239512}
 --- !u!4 &5259574961337819941 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 456588, guid: 8cd752dc36d412b4bba2efd06775153a, type: 3}

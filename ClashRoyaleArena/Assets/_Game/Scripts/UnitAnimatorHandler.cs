@@ -5,24 +5,35 @@ public class UnitAnimatorHandler : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private AWeapon _weapon;
 
+    private int _attackEffectTriggerCount;
+
     // called by AnimationEvent
-    public void TriggerAttackEffect()
+    public void TriggerAttackEffect(int maxTriggerCount)
     {
+        if (_attackEffectTriggerCount == maxTriggerCount)
+        {
+            return;
+        }
+
+        _attackEffectTriggerCount++;
         _weapon.TriggerEffect();
     }
 
     private void Weapon_OnAttackOnce()
     {
+        _attackEffectTriggerCount = 0;
         _animator.SetTrigger("attackOnce");
     }
 
     private void Weapon_OnAttackStarted()
     {
+        _attackEffectTriggerCount = 0;
         _animator.SetBool("attacking", true);
     }
 
     private void Weapon_OnAttackStopped()
     {
+        _attackEffectTriggerCount = 0;
         _animator.SetBool("attacking", false);
     }
 
