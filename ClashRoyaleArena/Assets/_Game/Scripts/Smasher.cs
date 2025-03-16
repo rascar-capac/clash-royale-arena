@@ -1,5 +1,16 @@
+using UnityEngine;
+
 public class Smasher : AWeapon
 {
+    [SerializeField] private DamageSource _damageSource;
+
+    public override void Initialize(float attackDamage, bool friendlyAttack)
+    {
+        base.Initialize(attackDamage, friendlyAttack);
+
+        _damageSource.DamageAmount = attackDamage;
+    }
+
     public override void TriggerEffect()
     {
         if (!_isAttacking)
@@ -8,18 +19,9 @@ public class Smasher : AWeapon
         }
 
         //plan alternative with collider for AOEs
-        if (_target == null)
+        if (_damageSource.TryDealDamageInstant(_target))
         {
-            return;
+            _onEffectTriggered.Invoke();
         }
-
-        if (!_target.TryGetComponent(out Health targetHealth))
-        {
-            return;
-        }
-
-        targetHealth.Hurt(_attackDamage);
-
-        _onEffectTriggered.Invoke();
     }
 }

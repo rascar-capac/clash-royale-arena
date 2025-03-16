@@ -17,6 +17,8 @@ public class DamageSource : MonoBehaviour
     private Dictionary<Health, float> _proximityDamageTimerMap = new();
     private bool _damageWereAlreadyDealtOnce;
 
+    public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
+
     public bool TryDealDamageInstant(GameObject gameObject)
     {
         if (gameObject == null)

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6005716789612569803}
   - component: {fileID: 180074404323960467}
+  - component: {fileID: 2173085971085866087}
   m_Layer: 0
   m_Name: Sword
   m_TagString: Untagged
@@ -58,6 +59,24 @@ MonoBehaviour:
   _onEffectTriggered:
     m_PersistentCalls:
       m_Calls: []
+  _damageSource: {fileID: 2173085971085866087}
+--- !u!114 &2173085971085866087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577594066166734273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a855f1112dff884ea8db8aa976d9e70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageAmount: 1
+  _damageableTags: []
+  _dealsProximityDamage: 0
+  _damagePeriod: 0
+  _damageRadius: 0
 --- !u!1001 &236058789283682691
 PrefabInstance:
   m_ObjectHideFlags: 0

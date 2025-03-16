@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2715583387423142136}
   - component: {fileID: 1862098759491623074}
+  - component: {fileID: 3277646264482236503}
   m_Layer: 0
   m_Name: BoneAxe
   m_TagString: Untagged
@@ -46,10 +47,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _autoAttacks: 0
-  _attackPeriod: 0
-  _onAttack:
+  _onAttackOnce:
     m_PersistentCalls:
       m_Calls: []
+  _onAttackStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  _onAttackStopped:
+    m_PersistentCalls:
+      m_Calls: []
+  _onEffectTriggered:
+    m_PersistentCalls:
+      m_Calls: []
+  _damageSource: {fileID: 3277646264482236503}
+--- !u!114 &3277646264482236503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5661339385260138706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a855f1112dff884ea8db8aa976d9e70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageAmount: 1
+  _damageableTags: []
+  _dealsProximityDamage: 0
+  _damagePeriod: 0
+  _damageRadius: 0
 --- !u!1001 &2078041038251354826
 PrefabInstance:
   m_ObjectHideFlags: 0

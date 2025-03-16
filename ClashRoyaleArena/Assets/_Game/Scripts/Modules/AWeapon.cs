@@ -22,7 +22,7 @@ public abstract class AWeapon : MonoBehaviour
     public UnityEvent OnAttackStopped => _onAttackStopped;
     public UnityEvent OnEffectTriggered => _onEffectTriggered;
 
-    public void Initialize(float attackDamage, bool friendlyAttack)
+    public virtual void Initialize(float attackDamage, bool friendlyAttack)
     {
         _attackDamage = attackDamage;
         _friendlyAttack = friendlyAttack;
