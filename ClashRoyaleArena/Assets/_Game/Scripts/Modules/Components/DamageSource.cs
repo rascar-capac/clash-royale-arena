@@ -9,7 +9,7 @@ public class DamageSource : MonoBehaviour
     [Space]
     [Tooltip("Enable to deal damage to object in the specified radius with the specified period.")]
     [SerializeField] private bool _dealsProximityDamage;
-    [Tooltip("Put 0 here to only deal damage once when triggered.")]
+    [Tooltip("Put 0 here to only deal proximity damage once when triggered.")]
     [SerializeField] private float _damagePeriod = 0f;
     [SerializeField] private float _damageRadius = 0f;
 
@@ -18,6 +18,7 @@ public class DamageSource : MonoBehaviour
     private bool _damageWereAlreadyDealtOnce;
 
     public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
+    public float DamagePeriod { get => _damagePeriod; set => _damagePeriod = value; }
 
     public bool TryDealDamageInstant(GameObject gameObject)
     {

@@ -27,9 +27,9 @@ public class Unit : MonoBehaviour
     {
         Data = data;
 
-        _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.SpeedToAnimationRatio);
+        _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.MovingSpeedToAnimationRatio);
         _animator.Play(0, -1, Random.value);
-        _animator.SetFloat("attackingSpeedMultiplier", Data.AttackSpeedMultiplier);
+        _animator.SetFloat("attackingSpeedMultiplier", Data.AttackAnimationSpeedMultiplier);
 
         _targetSelector.Initialize(Data.DetectionRadius, enemyTeam);
 
@@ -39,7 +39,7 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, Data.AttackDamage, Data.FriendlyAttack);
+        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, Data.AttackDamage, Data.AttackEffectPeriod, Data.FriendlyAttack);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;

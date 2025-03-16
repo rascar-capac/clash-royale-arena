@@ -17,7 +17,7 @@ MonoBehaviour:
   _detectionRadius: 5
   _agentTypeIndex: 0
   _metersPerSecond: 1.5
-  _speedToAnimationRatio: 0.6666667
+  _movingSpeedToAnimationRatio: 0.6666667
   _healthAmount: 35
   _attackDistance: 0.5
   _attackDamage: 10
