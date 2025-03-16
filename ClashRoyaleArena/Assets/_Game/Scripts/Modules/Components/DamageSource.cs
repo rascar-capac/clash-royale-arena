@@ -98,7 +98,9 @@ public class DamageSource : MonoBehaviour
 
     private void DealDamageOverTime()
     {
-        foreach (Health health in _damageTimerMap.Keys)
+        List<Health> targets = _damageTimerMap.Keys.ToList();
+
+        foreach (Health health in targets)
         {
             _damageTimerMap[health] -= Time.deltaTime;
 
