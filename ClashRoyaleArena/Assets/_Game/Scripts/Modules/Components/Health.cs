@@ -8,6 +8,7 @@ public class Health : MonoBehaviour
     [SerializeField] private float _initialHealth;
     [SerializeField] private float _minHealth;
     [SerializeField] private float _maxHealth;
+    [SerializeField] private EffectsHandler _effectsHandler;
 
     [SerializeField] private UnityEvent<float> _onInitialized = new();
     [SerializeField] private UnityEvent<float> _onHurt = new();
@@ -15,6 +16,8 @@ public class Health : MonoBehaviour
     [SerializeField] private UnityEvent _onMinReached = new();
 
     private float _health;
+
+    public bool IsAtMin => _healthAsset != null ? _healthAsset.Value == _healthAsset.MinValue : _health == _minHealth;
 
     public UnityEvent<float> OnInitialized => _onInitialized;
     public UnityEvent<float> OnHurt => _onHurt;
@@ -43,25 +46,28 @@ public class Health : MonoBehaviour
         _onHealed.Invoke(GetRatio());
     }
 
+    public void AddEffect(EEffectType type, float duration)
+    {
+        if (!IsAtMin)
+        {
+            _effectsHandler.Add(type, duration);
+        }
+    }
+
     private void ModifyHealth(float healthToAdd)
     {
         if (_healthAsset != null)
         {
             _healthAsset.Value += healthToAdd;
-
-            if (_healthAsset.Value == _healthAsset.MinValue)
-            {
-                _onMinReached.Invoke();
-            }
         }
         else
         {
             _health = Mathf.Clamp(_health + healthToAdd, _minHealth, _maxHealth);
+        }
 
-            if (_health == _minHealth)
-            {
-                _onMinReached.Invoke();
-            }
+        if (IsAtMin)
+        {
+            _onMinReached.Invoke();
         }
     }
 

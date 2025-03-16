@@ -23,7 +23,7 @@ public class RigidProjectileShooter : AWeapon
         Bump projectile = Instantiate(_projectilePrefab, origin, transform.rotation, _projectileContainer);
         projectile.Trigger(_intensity * transform.forward);
 
-        _onEffectTriggered.Invoke();
+        _onEffectTriggered.Invoke(_target);
     }
 
     protected override void Awake()

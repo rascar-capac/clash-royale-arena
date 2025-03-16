@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [CreateAssetMenu]
@@ -17,8 +20,11 @@ public class UnitData : ScriptableObject
     [Tooltip("Put 0 here if the attack period shouldn't be driven by the animation.")]
     [SerializeField] private float _attackAnimationDuration;
     [SerializeField] private bool _friendlyAttack;
+    [SerializeField] private List<EffectInfo> _effectList;
     [SerializeField] private int _unitCount;
     [SerializeField] private float _spawnSpreadRadius;
+
+    private Dictionary<EEffectType, float> _effectToDurationMap;
 
     public Unit UnitPrefab => _unitPrefab;
     public int SummoningCost => _summoningCost;
@@ -32,6 +38,19 @@ public class UnitData : ScriptableObject
     public float AttackEffectPeriod => _attackAnimationDuration == 0f ? _attackPeriod : 0f;
     public float AttackAnimationSpeedMultiplier => _attackAnimationDuration == 0f ? 1f : _attackPeriod / _attackAnimationDuration;
     public bool FriendlyAttack => _friendlyAttack;
+    public Dictionary<EEffectType, float> EffectToDurationMap => _effectToDurationMap;
     public int UnitCount => _unitCount;
     public float SpawnSpreadRadius => _spawnSpreadRadius;
+
+    private void OnValidate()
+    {
+        _effectToDurationMap = _effectList.ToDictionary(effectInfo => effectInfo.type, effectInfo => effectInfo.duration);
+    }
+}
+
+[Serializable]
+public struct EffectInfo
+{
+    public EEffectType type;
+    public float duration;
 }

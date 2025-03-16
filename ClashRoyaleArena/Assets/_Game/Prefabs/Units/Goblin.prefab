@@ -271,6 +271,10 @@ PrefabInstance:
       propertyPath: _animator
       value: 
       objectReference: {fileID: 8396707060549453245}
+    - target: {fileID: 6325321976209933585, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8070316164280401848, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
       propertyPath: _renderer
       value: 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -17,11 +18,11 @@ public class TargetAttacker : MonoBehaviour
     private bool _targetIsUnit;
     private Quaternion _deriv = default;
 
-    public void Initialize(float attackDistance, TeamManager enemyTeam, float attackDamage, float attackEffectPeriod, bool friendlyAttack)
+    public void Initialize(float attackDistance, TeamManager enemyTeam, float attackDamage, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
     {
         _attackDistance = attackDistance;
         _enemyTeam = enemyTeam;
-        _weapon.Initialize(attackDamage, attackEffectPeriod, friendlyAttack);
+        _weapon.Initialize(attackDamage, attackEffectPeriod, friendlyAttack, effectToDurationMap);
     }
 
     private void CheckDestinationUpdateTime()

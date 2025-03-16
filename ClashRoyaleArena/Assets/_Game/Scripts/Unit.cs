@@ -39,7 +39,7 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, Data.AttackDamage, Data.AttackEffectPeriod, Data.FriendlyAttack);
+        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, Data.AttackDamage, Data.AttackEffectPeriod, Data.FriendlyAttack, Data.EffectToDurationMap);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;

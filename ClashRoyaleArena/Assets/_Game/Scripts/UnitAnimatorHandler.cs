@@ -19,19 +19,19 @@ public class UnitAnimatorHandler : MonoBehaviour
         _weapon.TriggerEffect();
     }
 
-    private void Weapon_OnAttackOnce()
+    private void Weapon_OnAttackOnce(GameObject _)
     {
         _attackEffectTriggerCount = 0;
         _animator.SetTrigger("attackOnce");
     }
 
-    private void Weapon_OnAttackStarted()
+    private void Weapon_OnAttackStarted(GameObject _)
     {
         _attackEffectTriggerCount = 0;
         _animator.SetBool("attacking", true);
     }
 
-    private void Weapon_OnAttackStopped()
+    private void Weapon_OnAttackStopped(GameObject _)
     {
         _attackEffectTriggerCount = 0;
         _animator.SetBool("attacking", false);
@@ -42,6 +42,5 @@ public class UnitAnimatorHandler : MonoBehaviour
         _weapon.OnAttackOnce.AddListener(Weapon_OnAttackOnce);
         _weapon.OnAttackStarted.AddListener(Weapon_OnAttackStarted);
         _weapon.OnAttackStopped.AddListener(Weapon_OnAttackStopped);
-
     }
 }

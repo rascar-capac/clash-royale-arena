@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -5,10 +6,10 @@ public abstract class AWeapon : MonoBehaviour
 {
     [SerializeField] private bool _autoAttacks;
 
-    [SerializeField] private UnityEvent _onAttackOnce = new();
-    [SerializeField] private UnityEvent _onAttackStarted = new();
-    [SerializeField] private UnityEvent _onAttackStopped = new();
-    [SerializeField] protected UnityEvent _onEffectTriggered = new();
+    [SerializeField] private UnityEvent<GameObject> _onAttackOnce = new();
+    [SerializeField] private UnityEvent<GameObject> _onAttackStarted = new();
+    [SerializeField] private UnityEvent<GameObject> _onAttackStopped = new();
+    [SerializeField] protected UnityEvent<GameObject> _onEffectTriggered = new();
 
     protected bool _isAttacking;
     protected GameObject _target;
@@ -16,12 +17,12 @@ public abstract class AWeapon : MonoBehaviour
 
     public bool IsAttacking => _isAttacking;
 
-    public UnityEvent OnAttackOnce => _onAttackOnce;
-    public UnityEvent OnAttackStarted => _onAttackStarted;
-    public UnityEvent OnAttackStopped => _onAttackStopped;
-    public UnityEvent OnEffectTriggered => _onEffectTriggered;
+    public UnityEvent<GameObject> OnAttackOnce => _onAttackOnce;
+    public UnityEvent<GameObject> OnAttackStarted => _onAttackStarted;
+    public UnityEvent<GameObject> OnAttackStopped => _onAttackStopped;
+    public UnityEvent<GameObject> OnEffectTriggered => _onEffectTriggered;
 
-    public virtual void Initialize(float attackDamage, float attackEffectPeriod, bool friendlyAttack)
+    public virtual void Initialize(float attackDamage, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
     {
         _friendlyAttack = friendlyAttack;
     }
@@ -29,7 +30,7 @@ public abstract class AWeapon : MonoBehaviour
     public void AttackOnce(GameObject target = null)
     {
         _target = target;
-        _onAttackOnce.Invoke();
+        _onAttackOnce.Invoke(_target);
     }
 
     public void StartAttack(GameObject target = null)
@@ -41,10 +42,10 @@ public abstract class AWeapon : MonoBehaviour
 
         _target = target;
         _isAttacking = true;
-        _onAttackStarted.Invoke();
+        _onAttackStarted.Invoke(_target);
     }
 
-    public void StopAttack()
+    public virtual void StopAttack()
     {
         if (!_isAttacking)
         {
@@ -52,7 +53,8 @@ public abstract class AWeapon : MonoBehaviour
         }
 
         _isAttacking = false;
-        _onAttackStopped.Invoke();
+        _onAttackStopped.Invoke(_target);
+        _target = null;
     }
 
     public abstract void TriggerEffect();

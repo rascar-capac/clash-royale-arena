@@ -12,13 +12,17 @@ public class DamageSource : MonoBehaviour
     [Tooltip("Put 0 here to only deal proximity damage once when triggered.")]
     [SerializeField] private float _damagePeriod = 0f;
     [SerializeField] private float _damageRadius = 0f;
+    [SerializeField] private List<EffectInfo> _effectList;
 
     private Dictionary<Health, float> _damageTimerMap = new();
     private Dictionary<Health, float> _proximityDamageTimerMap = new();
     private bool _damageWereAlreadyDealtOnce;
+    private Dictionary<EEffectType, float> _effectToDurationMap;
+
 
     public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
     public float DamagePeriod { get => _damagePeriod; set => _damagePeriod = value; }
+    public Dictionary<EEffectType, float> EffectToDurationMap { get => _effectToDurationMap; set => _effectToDurationMap = value; }
 
     public bool TryDealDamageInstant(GameObject gameObject)
     {
@@ -94,6 +98,11 @@ public class DamageSource : MonoBehaviour
         else
         {
             health.Heal(-_damageAmount);
+        }
+
+        foreach ((EEffectType effectType, float duration) in _effectToDurationMap)
+        {
+            health.AddEffect(effectType, duration);
         }
     }
 
@@ -175,6 +184,11 @@ public class DamageSource : MonoBehaviour
     {
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position, _damageRadius);
+    }
+
+    private void OnValidate()
+    {
+        _effectToDurationMap = _effectList.ToDictionary(effectInfo => effectInfo.type, effectInfo => effectInfo.duration);
     }
 
     private void Update()

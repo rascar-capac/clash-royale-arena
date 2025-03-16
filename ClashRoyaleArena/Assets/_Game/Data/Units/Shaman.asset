@@ -20,9 +20,12 @@ MonoBehaviour:
   _movingSpeedToAnimationRatio: 0.6666667
   _healthAmount: 30
   _attackDistance: 10
-  _attackDamage: 3
-  _attackPeriod: 0.5
+  _attackDamage: 1
+  _attackPeriod: 1
   _attackAnimationDuration: 0
   _friendlyAttack: 0
+  _effectList:
+  - type: 1
+    duration: 1
   _unitCount: 3
   _spawnSpreadRadius: 3

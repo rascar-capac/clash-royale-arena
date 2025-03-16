@@ -24,7 +24,7 @@ public class HitScanShooter : AWeapon
             SpawnBulletTrail(hitInfo.point);
             SpawnCollisionFx(hitInfo);
 
-            _onEffectTriggered.Invoke();
+            _onEffectTriggered.Invoke(_target);
         }
     }
 
