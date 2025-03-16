@@ -17,10 +17,11 @@ public class TargetAttacker : MonoBehaviour
     private bool _targetIsUnit;
     private Quaternion _deriv = default;
 
-    public void Initialize(float attackDistance, TeamManager enemyTeam)
+    public void Initialize(float attackDistance, TeamManager enemyTeam, float attackDamage, bool friendlyAttack)
     {
         _attackDistance = attackDistance;
         _enemyTeam = enemyTeam;
+        _weapon.Initialize(attackDamage, friendlyAttack);
     }
 
     private void CheckDestinationUpdateTime()

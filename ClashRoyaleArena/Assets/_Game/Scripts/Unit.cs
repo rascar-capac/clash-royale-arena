@@ -12,7 +12,6 @@ public class Unit : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private Health _health;
     [SerializeField] private Death _death;
-    [SerializeField] private AWeapon _weapon;
     [SerializeField] private Canvas _canvas;
     [SerializeField] private Image _gaugeImage;
 
@@ -40,15 +39,13 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam);
+        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, Data.AttackDamage, Data.FriendlyAttack);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;
         _collider.center = _collider.height * 0.5f * Vector3.up;
 
         _health.Initialize(Data.HealthAmount);
-
-        _weapon.Initialize(Data.AttackDamage, Data.FriendlyAttack);
 
         _gaugeImage.color = owningTeam.TeamColor;
 
