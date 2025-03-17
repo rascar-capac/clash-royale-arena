@@ -24,6 +24,7 @@ public class DamageSource : MonoBehaviour
     public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
     public float DamagePeriod { get => _damagePeriod; set => _damagePeriod = value; }
     public float DamageRadius { get => _damageRadius; set => _damageRadius = value; }
+    public TeamManager TeamToAvoid { get; set; }
     public Dictionary<EEffectType, float> EffectToDurationMap { get => _effectToDurationMap; set => _effectToDurationMap = value; }
 
     public bool TryDealDamageInstant(GameObject gameObject = null)
@@ -94,7 +95,8 @@ public class DamageSource : MonoBehaviour
     {
         health = null;
 
-        return (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health);
+        // use scriptable objects to have a modular system for conditions
+        return (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health) && (!gameObject.TryGetComponent(out Unit unit) || unit.OwningTeam != TeamToAvoid);
     }
 
     private void DealDamage(Health health)

@@ -5,13 +5,14 @@ public class Smasher : AWeapon
 {
     [SerializeField] private DamageSource _damageSource;
 
-    public override void Initialize(float attackDistance, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
+    public override void Initialize(float attackDistance, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, TeamManager ownerTeam, Dictionary<EEffectType, float> effectToDurationMap)
     {
-        base.Initialize(attackDistance, attackDamage, attackIsAOE, attackEffectPeriod, friendlyAttack, effectToDurationMap);
+        base.Initialize(attackDistance, attackDamage, attackIsAOE, attackEffectPeriod, friendlyAttack, ownerTeam, effectToDurationMap);
 
         _damageSource.DamageAmount = attackDamage;
         _damageSource.DamagePeriod = attackEffectPeriod;
         _damageSource.DamageRadius = attackDistance;
+        _damageSource.TeamToAvoid = friendlyAttack ? null : ownerTeam;
         _damageSource.EffectToDurationMap = effectToDurationMap;
     }
 

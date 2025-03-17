@@ -14,7 +14,6 @@ public abstract class AWeapon : MonoBehaviour
 
     protected bool _isAttacking;
     protected GameObject _target;
-    protected bool _friendlyAttack;
 
     public bool IsAttacking => _isAttacking;
 
@@ -23,9 +22,8 @@ public abstract class AWeapon : MonoBehaviour
     public UnityEvent<GameObject> OnAttackStopped => _onAttackStopped;
     public UnityEvent<GameObject> OnEffectTriggered => _onEffectTriggered;
 
-    public virtual void Initialize(float attackDistance, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
+    public virtual void Initialize(float attackDistance, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, TeamManager ownerTeam, Dictionary<EEffectType, float> effectToDurationMap)
     {
-        _friendlyAttack = friendlyAttack;
         _attackIsAOE = attackIsAOE;
     }
 

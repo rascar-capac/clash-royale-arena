@@ -19,6 +19,7 @@ public class Unit : MonoBehaviour
 
     public UnitData Data { get; private set; }
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
+    public TeamManager OwningTeam { get; private set; }
 
     public UnityEvent OnInitialized => _onInitialized;
     public UnityEvent<Unit> OnDead { get; } = new();
@@ -26,6 +27,7 @@ public class Unit : MonoBehaviour
     public void Initialize(UnitData data, TeamManager owningTeam, TeamManager enemyTeam)
     {
         Data = data;
+        OwningTeam = owningTeam;
 
         _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.MovingSpeedToAnimationRatio);
         _animator.Play(0, -1, Random.value);
@@ -39,7 +41,7 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(Data.AttackDistance, enemyTeam, Data.AttackDamage, Data.AttackIsAOE, Data.AttackEffectPeriod, Data.FriendlyAttack, Data.EffectToDurationMap);
+        _targetAttacker.Initialize(Data.AttackDistance, owningTeam, enemyTeam, Data.AttackDamage, Data.AttackIsAOE, Data.AttackEffectPeriod, Data.FriendlyAttack, Data.EffectToDurationMap);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;
