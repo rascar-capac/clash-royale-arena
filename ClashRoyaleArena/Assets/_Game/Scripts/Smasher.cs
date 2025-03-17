@@ -5,12 +5,13 @@ public class Smasher : AWeapon
 {
     [SerializeField] private DamageSource _damageSource;
 
-    public override void Initialize(float attackDamage, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
+    public override void Initialize(float attackDistance, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
     {
-        base.Initialize(attackDamage, attackEffectPeriod, friendlyAttack, effectToDurationMap);
+        base.Initialize(attackDistance, attackDamage, attackIsAOE, attackEffectPeriod, friendlyAttack, effectToDurationMap);
 
         _damageSource.DamageAmount = attackDamage;
         _damageSource.DamagePeriod = attackEffectPeriod;
+        _damageSource.DamageRadius = attackDistance;
         _damageSource.EffectToDurationMap = effectToDurationMap;
     }
 
@@ -21,8 +22,7 @@ public class Smasher : AWeapon
             return;
         }
 
-        //plan alternative with collider for AOEs
-        if (_damageSource.TryStartDealingDamage(_target))
+        if (_damageSource.TryStartDealingDamage(_attackIsAOE ? null : _target))
         {
             _onEffectTriggered.Invoke(_target);
         }
@@ -35,7 +35,7 @@ public class Smasher : AWeapon
             return;
         }
 
-        _damageSource.TryStopDealingDamage(_target);
+        _damageSource.TryStopDealingDamage(_attackIsAOE ? null : _target);
 
         base.StopAttack();
     }

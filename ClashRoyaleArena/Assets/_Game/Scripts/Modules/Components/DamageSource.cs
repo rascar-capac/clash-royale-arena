@@ -7,28 +7,32 @@ public class DamageSource : MonoBehaviour
     [SerializeField] private float _damageAmount = 1f;
     [SerializeField] private List<string> _damageableTags;
     [Space]
-    [Tooltip("Enable to deal damage to object in the specified radius with the specified period.")]
-    [SerializeField] private bool _dealsProximityDamage;
-    [Tooltip("Put 0 here to only deal proximity damage once when triggered.")]
+    [Tooltip("Enable to deal damage from the start to objects in the specified radius with the specified period.")]
+    [SerializeField] private bool _startsOnAwake;
+    [Tooltip("Put 0 here to only deal proximity damage once, when triggered.")]
     [SerializeField] private float _damagePeriod = 0f;
     [SerializeField] private float _damageRadius = 0f;
     [SerializeField] private List<EffectInfo> _effectList;
 
+    private bool _proximityDamageIsActive;
     private Dictionary<Health, float> _damageTimerMap = new();
     private Dictionary<Health, float> _proximityDamageTimerMap = new();
-    private bool _damageWereAlreadyDealtOnce;
+    private bool _damageWasAlreadyDealtOnce;
     private Dictionary<EEffectType, float> _effectToDurationMap;
 
 
     public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
     public float DamagePeriod { get => _damagePeriod; set => _damagePeriod = value; }
+    public float DamageRadius { get => _damageRadius; set => _damageRadius = value; }
     public Dictionary<EEffectType, float> EffectToDurationMap { get => _effectToDurationMap; set => _effectToDurationMap = value; }
 
-    public bool TryDealDamageInstant(GameObject gameObject)
+    public bool TryDealDamageInstant(GameObject gameObject = null)
     {
         if (gameObject == null)
         {
-            return false;
+            DealDamageInArea();
+
+            return true;
         }
 
         if (GameObjectHasDamageableHealth(gameObject, out Health health))
@@ -41,11 +45,13 @@ public class DamageSource : MonoBehaviour
         return false;
     }
 
-    public bool TryStartDealingDamage(GameObject gameObject)
+    public bool TryStartDealingDamage(GameObject gameObject = null)
     {
         if (gameObject == null)
         {
-            return false;
+            _proximityDamageIsActive = true;
+
+            return true;
         }
 
         if (GameObjectHasDamageableHealth(gameObject, out Health health))
@@ -65,11 +71,13 @@ public class DamageSource : MonoBehaviour
         return false;
     }
 
-    public bool TryStopDealingDamage(GameObject gameObject)
+    public bool TryStopDealingDamage(GameObject gameObject = null)
     {
         if (gameObject == null)
         {
-            return false;
+            _proximityDamageIsActive = false;
+
+            return true;
         }
 
         if (GameObjectHasDamageableHealth(gameObject, out Health health))
@@ -106,6 +114,27 @@ public class DamageSource : MonoBehaviour
         }
     }
 
+    private void DealDamageInArea()
+    {
+        Collider[] colliders = new Collider[1000];
+        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, layerMask: ~0, QueryTriggerInteraction.Collide);
+
+        foreach (Collider collider in colliders)
+        {
+            if (collider == null)
+            {
+                continue;
+            }
+
+            if (!GameObjectHasDamageableHealth(collider.gameObject, out Health health))
+            {
+                continue;
+            }
+
+            DealDamage(health);
+        }
+    }
+
     private void DealDamageOverTime()
     {
         List<Health> targets = _damageTimerMap.Keys.ToList();
@@ -125,12 +154,12 @@ public class DamageSource : MonoBehaviour
 
     private void CheckProximityDamage()
     {
-        if (!_dealsProximityDamage)
+        if (!_proximityDamageIsActive)
         {
             return;
         }
 
-        if (_damagePeriod == 0f && _damageWereAlreadyDealtOnce)
+        if (_damagePeriod == 0f && _damageWasAlreadyDealtOnce)
         {
             return;
         }
@@ -177,7 +206,7 @@ public class DamageSource : MonoBehaviour
             }
         }
 
-        _damageWereAlreadyDealtOnce = true;
+        _damageWasAlreadyDealtOnce = true;
     }
 
     private void OnDrawGizmosSelected()
@@ -189,6 +218,14 @@ public class DamageSource : MonoBehaviour
     private void OnValidate()
     {
         _effectToDurationMap = _effectList.ToDictionary(effectInfo => effectInfo.type, effectInfo => effectInfo.duration);
+    }
+
+    private void Awake()
+    {
+        if (_startsOnAwake)
+        {
+            _proximityDamageIsActive = true;
+        }
     }
 
     private void Update()

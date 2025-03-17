@@ -18,11 +18,11 @@ public class TargetAttacker : MonoBehaviour
     private bool _targetIsUnit;
     private Quaternion _deriv = default;
 
-    public void Initialize(float attackDistance, TeamManager enemyTeam, float attackDamage, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
+    public void Initialize(float attackDistance, TeamManager enemyTeam, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, Dictionary<EEffectType, float> effectToDurationMap)
     {
         _attackDistance = attackDistance;
         _enemyTeam = enemyTeam;
-        _weapon.Initialize(attackDamage, attackEffectPeriod, friendlyAttack, effectToDurationMap);
+        _weapon.Initialize(attackDistance, attackDamage, attackIsAOE, attackEffectPeriod, friendlyAttack, effectToDurationMap);
     }
 
     private void CheckDestinationUpdateTime()
