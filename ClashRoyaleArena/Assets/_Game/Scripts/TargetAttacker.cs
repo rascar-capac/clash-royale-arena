@@ -83,6 +83,7 @@ public class TargetAttacker : MonoBehaviour
         if (target_is_close_enough)
         {
             Attack();
+            _navMeshAgent.ResetPath();
         }
         else
         {
