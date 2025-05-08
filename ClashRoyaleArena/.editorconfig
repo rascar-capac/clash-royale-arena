@@ -1,0 +1,96 @@
+# How can we enforce no underscore in camel case?
+# How to control whether parameters can be on new lines?
+# How to control empty lines count, empty lines on start/end of blocks, etc?
+# How to enforce case blocks with braces?
+# How to enforce conditional/loop blocks with braces?
+# How to enforce empty line before break; return; etc?
+# How to make rules with the suggestion severity visible in the scrollbar or in the problems tab?
+# How to control the placement of the parentheses when the content is written on multiple lines?
+# How to manage (and format along) unity rules, and other rulesets such as FxCop?
+
+[*.cs]
+
+# Naming rules
+
+dotnet_naming_rule.locals_should_be_camel_case.severity = warning
+dotnet_naming_rule.locals_should_be_camel_case.symbols = locals
+dotnet_naming_rule.locals_should_be_camel_case.style = camel_case
+
+dotnet_naming_rule.fields_should_be_underscored_camel_case.severity = warning
+dotnet_naming_rule.fields_should_be_underscored_camel_case.symbols = fields
+dotnet_naming_rule.fields_should_be_underscored_camel_case.style = underscored_camel_case
+
+dotnet_naming_rule.constants_should_be_all_upper.severity = warning
+dotnet_naming_rule.constants_should_be_all_upper.symbols = constants
+dotnet_naming_rule.constants_should_be_all_upper.style = all_upper
+
+dotnet_naming_rule.static_readonly_should_be_all_upper.severity = warning
+dotnet_naming_rule.static_readonly_should_be_all_upper.symbols = static_readonly_fields
+dotnet_naming_rule.static_readonly_should_be_all_upper.style = all_upper
+
+dotnet_naming_rule.non_field_members_should_be_pascal_case.severity = warning
+dotnet_naming_rule.non_field_members_should_be_pascal_case.symbols = non_field_members
+dotnet_naming_rule.non_field_members_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.types_should_be_pascal_case.severity = warning
+dotnet_naming_rule.types_should_be_pascal_case.symbols = types
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.interfaces_should_start_with_i.severity = warning
+dotnet_naming_rule.interfaces_should_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_should_start_with_i.style = starting_with_i
+
+dotnet_naming_rule.enums_should_start_with_e.severity = warning
+dotnet_naming_rule.enums_should_start_with_e.symbols = enums
+dotnet_naming_rule.enums_should_start_with_e.style = starting_with_e
+
+## Symbol specifications
+
+dotnet_naming_symbols.locals.applicable_kinds = parameter, local
+dotnet_naming_symbols.locals.applicable_accessibilities = local
+
+dotnet_naming_symbols.fields.applicable_kinds = field
+
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_symbols.static_readonly_fields.applicable_kinds = field
+dotnet_naming_symbols.static_readonly_fields.required_modifiers = static, readonly
+
+
+dotnet_naming_symbols.non_field_members.applicable_kinds = property, event, method
+
+dotnet_naming_symbols.types.applicable_kinds = class, struct, interface, enum
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+
+dotnet_naming_symbols.enums.applicable_kinds = enum
+
+## Naming styles
+
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+dotnet_naming_style.underscored_camel_case.capitalization = camel_case
+dotnet_naming_style.underscored_camel_case.required_prefix = _
+
+dotnet_naming_style.all_upper.capitalization = all_upper
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.starting_with_i.required_prefix = I
+dotnet_naming_style.starting_with_i.capitalization = pascal_case
+
+dotnet_naming_style.starting_with_e.required_prefix = E
+dotnet_naming_style.starting_with_e.capitalization = pascal_case
+
+# Formatting rules
+
+dotnet_diagnostic.IDE0055.severity = suggestion
+
+csharp_indent_case_contents_when_block = false
+
+# Other rules
+
+csharp_prefer_braces = true
+dotnet_style_namespace_match_folder = false
+dotnet_diagnostic.IDE0008.severity = warning
