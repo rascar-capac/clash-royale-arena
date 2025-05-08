@@ -159,6 +159,13 @@
         "com.unity.modules.imgui": "1.0.0"
       }
     },
+    "me.rascar.toolbox": {
+      "version": "https://github.com/rascar-capac/Toolbox.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "5349bccc0d59e519cc1609e0a26df2a5e6ddfb9e"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
