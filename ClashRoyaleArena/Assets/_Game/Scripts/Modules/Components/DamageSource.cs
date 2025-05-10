@@ -143,8 +143,8 @@ public class DamageSource : MonoBehaviour
 
     private void DealDamageInArea()
     {
-        Collider[] colliders = new Collider[1000];
-        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, layerMask: ~0, QueryTriggerInteraction.Collide);
+        Collider[] colliders = new Collider[100];
+        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, LayerMask.GetMask("Unit", "Tower"), QueryTriggerInteraction.Collide);
 
         foreach (Collider collider in colliders)
         {
@@ -191,8 +191,8 @@ public class DamageSource : MonoBehaviour
             return;
         }
 
-        Collider[] colliders = new Collider[1000];
-        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, layerMask: ~0, QueryTriggerInteraction.Collide);
+        Collider[] colliders = new Collider[100];
+        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, LayerMask.GetMask("Unit", "Tower"), QueryTriggerInteraction.Collide);
 
         //LINQ request that returns the intersection between the current map and the colliders array,
         //so only the elements whose key is also in the colliders

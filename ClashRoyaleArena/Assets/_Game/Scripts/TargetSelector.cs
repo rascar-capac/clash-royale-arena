@@ -21,7 +21,7 @@ public class TargetSelector : MonoBehaviour
     {
         _colliders = new Collider[100];
 
-        if (Physics.OverlapSphereNonAlloc(transform.position, _detectionRadius, _colliders) > 0)
+        if (Physics.OverlapSphereNonAlloc(transform.position, _detectionRadius, _colliders, LayerMask.GetMask("Unit", "Tower")) > 0)
         {
             return GetClosest(_colliders.Where(collider => collider != null && _enemyTeam.Units.Any(unit => unit.gameObject == collider.gameObject)), transform.position);
         }
