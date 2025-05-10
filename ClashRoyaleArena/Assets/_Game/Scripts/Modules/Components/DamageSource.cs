@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Rascar.Toolbox.Collections;
 using UnityEngine;
 
 public class DamageSource : MonoBehaviour
@@ -10,22 +11,20 @@ public class DamageSource : MonoBehaviour
     [Tooltip("Enable to deal damage from the start to objects in the specified radius with the specified period.")]
     [SerializeField] private bool _startsOnAwake;
     [Tooltip("Put 0 here to only deal proximity damage once, when triggered.")]
-    [SerializeField] private float _damagePeriod = 0f;
-    [SerializeField] private float _damageRadius = 0f;
-    [SerializeField] private List<EffectInfo> _effectList;
+    [SerializeField] private float _damagePeriod;
+    [SerializeField] private float _damageRadius;
+    [SerializeField] private SerializableDictionary<EEffectType, float> _effectToDurationMap;
 
     private bool _proximityDamageIsActive;
-    private Dictionary<Health, float> _damageTimerMap = new();
+    private readonly Dictionary<Health, float> _damageTimerMap = new();
     private Dictionary<Health, float> _proximityDamageTimerMap = new();
     private bool _damageWasAlreadyDealtOnce;
-    private Dictionary<EEffectType, float> _effectToDurationMap;
-
 
     public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
     public float DamagePeriod { get => _damagePeriod; set => _damagePeriod = value; }
     public float DamageRadius { get => _damageRadius; set => _damageRadius = value; }
     public TeamManager TeamToAvoid { get; set; }
-    public Dictionary<EEffectType, float> EffectToDurationMap { get => _effectToDurationMap; set => _effectToDurationMap = value; }
+    public SerializableDictionary<EEffectType, float> EffectToDurationMap { get => _effectToDurationMap; set => _effectToDurationMap = value; }
 
     public bool TryDealDamageInstant(GameObject gameObject = null)
     {
@@ -215,11 +214,6 @@ public class DamageSource : MonoBehaviour
     {
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position, _damageRadius);
-    }
-
-    private void OnValidate()
-    {
-        _effectToDurationMap = _effectList.ToDictionary(effectInfo => effectInfo.type, effectInfo => effectInfo.duration);
     }
 
     private void Awake()

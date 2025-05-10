@@ -8,14 +8,14 @@ public class EffectsHandler : MonoBehaviour
     [SerializeField] private Instantiate _instantiate;
     [SerializeField] private Transform _container;
 
-    private Dictionary<EEffectType, EffectInfo> _effectMap = new();
+    private readonly Dictionary<EEffectType, EffectInfo> _effectMap = new();
 
     public void Add(EEffectType type, float duration)
     {
         if (_effectMap.ContainsKey(type))
         {
             EffectInfo info = _effectMap[type];
-            info.endTime = Time.time + duration;
+            info._endTime = Time.time + duration;
             _effectMap[type] = info;
 
             return;
@@ -31,25 +31,25 @@ public class EffectsHandler : MonoBehaviour
             _ => null,
         };
 
-        _effectMap.Add(type, new EffectInfo { visuals = visuals, endTime = Time.time + duration });
+        _effectMap.Add(type, new EffectInfo { _visuals = visuals, _endTime = Time.time + duration });
         StartCoroutine(RemoveEffectAfterDuration(type));
     }
 
     private IEnumerator RemoveEffectAfterDuration(EEffectType type)
     {
-        while (Time.time < _effectMap[type].endTime)
+        while (Time.time < _effectMap[type]._endTime)
         {
             yield return null;
         }
 
-        Destroy(_effectMap[type].visuals);
+        Destroy(_effectMap[type]._visuals);
         _effectMap.Remove(type);
     }
 
     private struct EffectInfo
     {
-        public GameObject visuals;
-        public float endTime;
+        public GameObject _visuals;
+        public float _endTime;
     }
 }
 
