@@ -2,18 +2,23 @@ using System.Collections.Generic;
 using System.Linq;
 using Rascar.Toolbox.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
+// divide in multiple components for each way of inflicting damage
 public class DamageSource : MonoBehaviour
 {
     [SerializeField] private float _damageAmount = 1f;
+    [SerializeField] private List<GameObject> _damageableTargets;
     [SerializeField] private List<string> _damageableTags;
     [Space]
-    [Tooltip("Enable to deal damage from the start to objects in the specified radius with the specified period.")]
+    [Tooltip("Enable to deal proximity damage from the start to objects in the specified radius with the specified period.")]
     [SerializeField] private bool _startsOnAwake;
     [Tooltip("Put 0 here to only deal proximity damage once, when triggered.")]
     [SerializeField] private float _damagePeriod;
     [SerializeField] private float _damageRadius;
     [SerializeField] private SerializableDictionary<EEffectType, float> _effectToDurationMap;
+
+    [SerializeField] private UnityEvent _onDamageDealt = new();
 
     private bool _proximityDamageIsActive;
     private readonly Dictionary<Health, float> _damageTimerMap = new();
@@ -25,6 +30,8 @@ public class DamageSource : MonoBehaviour
     public float DamageRadius { get => _damageRadius; set => _damageRadius = value; }
     public TeamManager TeamToAvoid { get; set; }
     public SerializableDictionary<EEffectType, float> EffectToDurationMap { get => _effectToDurationMap; set => _effectToDurationMap = value; }
+
+    public UnityEvent OnDamageDealt => _onDamageDealt;
 
     public bool TryDealDamageInstant(GameObject gameObject = null)
     {
@@ -90,12 +97,29 @@ public class DamageSource : MonoBehaviour
         return false;
     }
 
+    public void SetDamageableTargets(List<GameObject> targets)
+    {
+        _damageableTargets.Clear();
+        _damageableTargets.AddRange(targets);
+    }
+
+    public void SetDamageableTarget(GameObject target)
+    {
+        _damageableTargets.Clear();
+        _damageableTargets.Add(target);
+    }
+
+    public void AddDamageableTarget(GameObject target)
+    {
+        _damageableTargets.Add(target);
+    }
+
     private bool GameObjectHasDamageableHealth(GameObject gameObject, out Health health)
     {
         health = null;
 
         // use scriptable objects to have a modular system for conditions
-        return (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health) && (!gameObject.TryGetComponent(out Unit unit) || unit.OwningTeam != TeamToAvoid);
+        return (_damageableTargets.Count == 0 || _damageableTargets.Contains(gameObject)) && (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health) && (!gameObject.TryGetComponent(out Unit unit) || unit.OwningTeam != TeamToAvoid);
     }
 
     private void DealDamage(Health health)
@@ -113,6 +137,8 @@ public class DamageSource : MonoBehaviour
         {
             health.AddEffect(effectType, duration);
         }
+
+        _onDamageDealt.Invoke();
     }
 
     private void DealDamageInArea()

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -22,9 +21,9 @@ public abstract class AWeapon : MonoBehaviour
     public UnityEvent<GameObject> OnAttackStopped => _onAttackStopped;
     public UnityEvent<GameObject> OnEffectTriggered => _onEffectTriggered;
 
-    public virtual void Initialize(float attackDistance, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, TeamManager ownerTeam, Dictionary<EEffectType, float> effectToDurationMap)
+    public virtual void Initialize(UnitData data, TeamManager ownerTeam)
     {
-        _attackIsAOE = attackIsAOE;
+        _attackIsAOE = data.AttackIsAOE;
     }
 
     public void AttackOnce(GameObject target = null)

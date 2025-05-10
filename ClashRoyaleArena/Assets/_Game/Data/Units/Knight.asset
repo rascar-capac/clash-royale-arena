@@ -21,8 +21,14 @@ MonoBehaviour:
   _healthAmount: 35
   _attackDistance: 0.5
   _attackDamage: 10
-  _attackPeriod: 2
-  _attackAnimationDuration: 1.5
+  _attackIsAOE: 0
   _friendlyAttack: 0
+  _attackIsAnimationDriven: 1
+  _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
+  _attackPeriod: 2
+  _effectToDurationMap:
+    _keyValueList: []
+  _projectileMetersPerSecond: 0
+  _projectileIsMagnetic: 0
   _unitCount: 5
   _spawnSpreadRadius: 5

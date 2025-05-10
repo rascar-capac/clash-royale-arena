@@ -6,37 +6,57 @@ public class UnitData : ScriptableObject
 {
     [SerializeField] private Unit _unitPrefab;
     [SerializeField] private int _summoningCost;
-    [SerializeField] private float _detectionRadius;
+    [SerializeField] private int _unitCount;
+    [SerializeField] private float _spawnSpreadRadius;
+    [SerializeField] private float _healthAmount;
+    [Space]
+    [Header("Mobility")]
     [SerializeField] private int _agentTypeIndex;
     [SerializeField] private float _metersPerSecond;
     [SerializeField] private float _movingSpeedToAnimationRatio;
-    [SerializeField] private float _healthAmount;
+    [Space]
+    [Header("Attack")]
+    [SerializeField] private float _detectionRadius;
     [SerializeField] private float _attackDistance;
     [SerializeField] private float _attackDamage;
     [SerializeField] private bool _attackIsAOE;
     [SerializeField] private bool _friendlyAttack;
+    [SerializeField] private bool _attackIsAnimationDriven;
+    [SerializeField] private AnimatorOverrideController _animatorController;
     [SerializeField] private float _attackPeriod;
-    // would be nice to fetch this automatically
-    [Tooltip("Put 0 here if the attack period shouldn't be driven by the animation.")]
-    [SerializeField] private float _attackAnimationDuration;
     [SerializeField] private SerializableDictionary<EEffectType, float> _effectToDurationMap;
-    [SerializeField] private int _unitCount;
-    [SerializeField] private float _spawnSpreadRadius;
+    [Header("Projectiles")]
+    [SerializeField] private float _projectilesMetersPerSecond;
+    [SerializeField] private float _projectilesDamage;
+    [SerializeField] private float _projectilesDamageRadius;
+    [SerializeField] private bool _projectilesAreAOE;
+    [SerializeField] private float _projectilesDamagePeriod;
+    [SerializeField] private bool _projectilesAreMagnetic;
 
     public Unit UnitPrefab => _unitPrefab;
     public int SummoningCost => _summoningCost;
-    public float DetectionRadius => _detectionRadius;
+    public int UnitCount => _unitCount;
+    public float SpawnSpreadRadius => _spawnSpreadRadius;
+    public float HealthAmount => _healthAmount;
+
     public int AgentTypeIndex => _agentTypeIndex;
     public float MetersPerSecond => _metersPerSecond;
     public float MovingSpeedToAnimationRatio => _movingSpeedToAnimationRatio;
-    public float HealthAmount => _healthAmount;
+
+    public float DetectionRadius => _detectionRadius;
     public float AttackDistance => _attackDistance;
     public float AttackDamage => _attackDamage;
     public bool AttackIsAOE => _attackIsAOE;
     public bool FriendlyAttack => _friendlyAttack;
-    public float AttackEffectPeriod => _attackAnimationDuration == 0f ? _attackPeriod : 0f;
-    public float AttackAnimationSpeedMultiplier => _attackAnimationDuration == 0f ? 1f : _attackPeriod / _attackAnimationDuration;
+    public bool AttackIsAnimationDriven => _attackIsAnimationDriven;
+    public AnimatorOverrideController AnimatorController => _animatorController;
+    public float AttackPeriod => _attackPeriod;
     public SerializableDictionary<EEffectType, float> EffectToDurationMap => _effectToDurationMap;
-    public int UnitCount => _unitCount;
-    public float SpawnSpreadRadius => _spawnSpreadRadius;
+
+    public float ProjectilesMetersPerSecond => _projectilesMetersPerSecond;
+    public float ProjectilesDamage => _projectilesDamage;
+    public float ProjectilesDamageRadius => _projectilesDamageRadius;
+    public bool ProjectilesAreAOE => _projectilesAreAOE;
+    public float ProjectilesDamagePeriod => _projectilesDamagePeriod;
+    public bool ProjectilesAreMagnetic => _projectilesAreMagnetic;
 }

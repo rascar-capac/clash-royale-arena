@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -29,9 +30,10 @@ public class Unit : MonoBehaviour
         Data = data;
         OwningTeam = owningTeam;
 
-        _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.MovingSpeedToAnimationRatio);
+        _animator.runtimeAnimatorController = Data.AnimatorController;
         _animator.Play(0, -1, Random.value);
-        _animator.SetFloat("attackingSpeedMultiplier", Data.AttackAnimationSpeedMultiplier);
+        _animator.SetFloat("attackingSpeedMultiplier", GetAttackingSpeedMultiplier(Data.AttackIsAnimationDriven, Data.AnimatorController, Data.AttackPeriod));
+        _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.MovingSpeedToAnimationRatio);
 
         _targetSelector.Initialize(Data.DetectionRadius, enemyTeam);
 
@@ -41,7 +43,7 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(Data.AttackDistance, owningTeam, enemyTeam, Data.AttackDamage, Data.AttackIsAOE, Data.AttackEffectPeriod, Data.FriendlyAttack, Data.EffectToDurationMap);
+        _targetAttacker.Initialize(Data, owningTeam, enemyTeam);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;
@@ -63,6 +65,25 @@ public class Unit : MonoBehaviour
         _targetAttacker.enabled = !isDummy;
         _collider.enabled = !isDummy;
         _canvas.gameObject.SetActive(!isDummy);
+    }
+
+    private float GetAttackingSpeedMultiplier(bool attackIsAnimationDriven, AnimatorOverrideController animatorController, float attackPeriod)
+    {
+        if (attackIsAnimationDriven)
+        {
+            List<KeyValuePair<AnimationClip, AnimationClip>> overrides = new();
+            animatorController.GetOverrides(overrides);
+
+            foreach ((AnimationClip original, AnimationClip @override) in overrides)
+            {
+                if (original.name == "sword_slash")
+                {
+                    return @override.length / attackPeriod;
+                }
+            }
+        }
+
+        return 1f;
     }
 
     private void Death_OnDead()

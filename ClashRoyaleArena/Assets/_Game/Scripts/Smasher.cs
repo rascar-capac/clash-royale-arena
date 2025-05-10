@@ -1,19 +1,18 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Smasher : AWeapon
 {
     [SerializeField] private DamageSource _damageSource;
 
-    public override void Initialize(float attackDistance, float attackDamage, bool attackIsAOE, float attackEffectPeriod, bool friendlyAttack, TeamManager ownerTeam, Dictionary<EEffectType, float> effectToDurationMap)
+    public override void Initialize(UnitData data, TeamManager ownerTeam)
     {
-        base.Initialize(attackDistance, attackDamage, attackIsAOE, attackEffectPeriod, friendlyAttack, ownerTeam, effectToDurationMap);
+        base.Initialize(data, ownerTeam);
 
-        _damageSource.DamageAmount = attackDamage;
-        _damageSource.DamagePeriod = attackEffectPeriod;
-        _damageSource.DamageRadius = attackDistance;
-        _damageSource.TeamToAvoid = friendlyAttack ? null : ownerTeam;
-        _damageSource.EffectToDurationMap = effectToDurationMap;
+        _damageSource.DamageAmount = data.AttackDamage;
+        _damageSource.DamagePeriod = data.AttackIsAnimationDriven ? 0f : data.AttackPeriod;
+        _damageSource.DamageRadius = data.AttackDistance;
+        _damageSource.TeamToAvoid = data.FriendlyAttack ? null : ownerTeam;
+        _damageSource.EffectToDurationMap = data.EffectToDurationMap;
     }
 
     public override void TriggerEffect()
