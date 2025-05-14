@@ -4,7 +4,6 @@ using UnityEngine.Events;
 public abstract class AWeapon : MonoBehaviour
 {
     [SerializeField] private bool _autoAttacks;
-    [SerializeField] protected bool _attackIsAOE;
 
     [SerializeField] private UnityEvent<GameObject> _onAttackOnce = new();
     [SerializeField] private UnityEvent<GameObject> _onAttackStarted = new();
@@ -21,10 +20,7 @@ public abstract class AWeapon : MonoBehaviour
     public UnityEvent<GameObject> OnAttackStopped => _onAttackStopped;
     public UnityEvent<GameObject> OnEffectTriggered => _onEffectTriggered;
 
-    public virtual void Initialize(UnitData data, TeamManager ownerTeam)
-    {
-        _attackIsAOE = data.AttackIsAOE;
-    }
+    public virtual void Initialize(UnitData data, TeamManager ownerTeam) { }
 
     public void AttackOnce(GameObject target = null)
     {

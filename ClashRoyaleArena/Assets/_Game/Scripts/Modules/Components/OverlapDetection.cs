@@ -2,10 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+[RequireComponent(typeof(Collider))]
 public class OverlapDetection : MonoBehaviour
 {
-    [Tooltip("This component will only detect overlaps if either this collider or the ones it will collide with are triggers.")]
-    [SerializeField] private Collider _collider;
     [Tooltip("Leave empty to apply no filter.")]
     [SerializeField] private List<string> _detectedTagList;
 

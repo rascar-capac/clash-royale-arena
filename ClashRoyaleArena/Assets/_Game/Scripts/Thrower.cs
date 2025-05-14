@@ -1,5 +1,4 @@
 using System.Collections;
-using DG.Tweening;
 using Rascar.Toolbox.Collections;
 using Rascar.Toolbox.Extensions;
 using UnityEngine;
@@ -7,13 +6,14 @@ using UnityEngine;
 public class Thrower : AWeapon
 {
     [SerializeField] private DamageSource _damageSourcePrefab;
+    [SerializeField] private ParticleSystem _dustFxPrefab;
 
     private float _projectilesDamageRadius;
     private float _projectilesDamage;
     private float _projectilesDamagePeriod;
     private bool _projectilesAreAOE;
     private float _projectilesMetersPerSecond;
-    private bool _projectilesAreMagnetic;
+    private float _projectilesCurveIntensity;
     private TeamManager _teamToAvoid;
     private SerializableDictionary<EEffectType, float> _effectToDurationMap;
 
@@ -26,14 +26,13 @@ public class Thrower : AWeapon
         _projectilesDamagePeriod = data.ProjectilesDamagePeriod;
         _projectilesAreAOE = data.ProjectilesAreAOE;
         _projectilesMetersPerSecond = data.ProjectilesMetersPerSecond;
-        _projectilesAreMagnetic = data.ProjectilesAreMagnetic;
+        _projectilesCurveIntensity = data.ProjectilesCurveIntensity;
         _teamToAvoid = data.FriendlyAttack ? null : ownerTeam;
         _effectToDurationMap = data.EffectToDurationMap;
     }
 
     public override void TriggerEffect()
     {
-        // necessary?
         if (!_isAttacking)
         {
             return;
@@ -44,48 +43,59 @@ public class Thrower : AWeapon
 
     private void SpawnProjectile()
     {
-        // the starting position should be the same as the dummy one in the thrower's hand
         DamageSource projectile = Instantiate(_damageSourcePrefab, transform.position, Quaternion.identity);
         projectile.DamageRadius = _projectilesDamageRadius;
         projectile.DamageAmount = _projectilesDamage;
         projectile.DamagePeriod = _projectilesDamagePeriod;
         projectile.TeamToAvoid = _teamToAvoid;
         projectile.EffectToDurationMap = _effectToDurationMap;
-        projectile.SetDamageableTarget(_target);
 
-        projectile.TryStartDealingDamage();
+        if (!_projectilesAreAOE)
+        {
+            projectile.SetDamageableTarget(_target);
+        }
+
         StartCoroutine(MoveProjectileRoutine(projectile, _target.transform));
-
-        projectile.GetComponent<Animator>().enabled = true;
     }
 
     private IEnumerator MoveProjectileRoutine(DamageSource projectile, Transform target)
     {
-        Vector3 direction = (target.position.SetY(projectile.transform.position.y) - projectile.transform.position).normalized;
+        Vector3 initialPosition = projectile.transform.position;
+        Vector3 targetPosition = target.position.SetY(initialPosition.y);
+        Vector3 direction = (targetPosition - projectile.transform.position).normalized;
+        float distance = Vector3.Distance(initialPosition, targetPosition);
+        float trajectoryDuration = distance / _projectilesMetersPerSecond;
+        Vector3 splineControlPoint = initialPosition + Vector3.up * _projectilesCurveIntensity + direction * distance / 2f;
 
         float elapsedTime = 0f;
 
-        while (elapsedTime < 5f)
+        while (elapsedTime < trajectoryDuration)
         {
-            projectile.transform.position += Time.deltaTime * _projectilesMetersPerSecond * direction;
+            if (projectile == null)
+            {
+                break;
+            }
+
+            if (target == null)
+            {
+                break;
+            }
+
+            targetPosition = target.position.SetY(initialPosition.y);
+            direction = (targetPosition - projectile.transform.position).normalized;
+
+            projectile.transform.position = Vector3.Lerp(Vector3.Lerp(initialPosition, splineControlPoint, elapsedTime / trajectoryDuration), targetPosition, elapsedTime / trajectoryDuration);
             projectile.transform.forward = direction;
 
             yield return null;
 
-            if (projectile == null)
-            {
-                yield break;
-            }
-
-            if (_projectilesAreMagnetic && target != null)
-            {
-                direction = (target.position.SetY(projectile.transform.position.y) - projectile.transform.position).normalized;
-            }
-
             elapsedTime += Time.deltaTime;
         }
 
-        // ideally it would be when leaving the arena
-        Destroy(projectile.gameObject);
+        if (projectile != null)
+        {
+            Instantiate(_dustFxPrefab, projectile.transform.position, Quaternion.identity);
+            Destroy(projectile.gameObject);
+        }
     }
 }

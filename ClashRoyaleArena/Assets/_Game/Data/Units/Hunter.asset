@@ -35,4 +35,4 @@ MonoBehaviour:
   _projectilesDamageRadius: 1
   _projectilesAreAOE: 0
   _projectilesDamagePeriod: 1
-  _projectilesAreMagnetic: 1
+  _projectilesCurveIntensity: 10

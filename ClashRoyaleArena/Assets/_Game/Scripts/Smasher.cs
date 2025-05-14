@@ -3,11 +3,13 @@ using UnityEngine;
 public class Smasher : AWeapon
 {
     [SerializeField] private DamageSource _damageSource;
+    [SerializeField] protected bool _attackIsAOE;
 
     public override void Initialize(UnitData data, TeamManager ownerTeam)
     {
         base.Initialize(data, ownerTeam);
 
+        _attackIsAOE = data.AttackIsAOE;
         _damageSource.DamageAmount = data.AttackDamage;
         _damageSource.DamagePeriod = data.AttackIsAnimationDriven ? 0f : data.AttackPeriod;
         _damageSource.DamageRadius = data.AttackDistance;

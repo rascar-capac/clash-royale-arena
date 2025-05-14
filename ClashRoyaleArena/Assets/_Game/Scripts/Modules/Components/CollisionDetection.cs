@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+[RequireComponent(typeof(Collider))]
 public class CollisionDetection : MonoBehaviour
 {
-    [SerializeField] private Collider _collider;
     [Tooltip("Leave empty to apply no filter.")]
     [SerializeField] private List<string> _detectedTagList;
 
@@ -27,14 +27,6 @@ public class CollisionDetection : MonoBehaviour
         if (_detectedTagList.Count == 0 || _detectedTagList.Contains(collision.collider.tag))
         {
             _onCollisionExited.Invoke(collision);
-        }
-    }
-
-    private void Awake()
-    {
-        if (_collider == null)
-        {
-            Debug.LogWarning("No Collider provided.", this);
         }
     }
 }

@@ -164,7 +164,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "e8abb559eedfb70ea410586acf778899fc9ce23b"
+      "hash": "82f878b6605b1209741f5694d6f044285a4cbfa2"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",

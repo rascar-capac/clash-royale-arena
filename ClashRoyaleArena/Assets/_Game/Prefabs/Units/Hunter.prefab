@@ -45,7 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _autoAttacks: 0
-  _attackIsAOE: 0
   _onAttackOnce:
     m_PersistentCalls:
       m_Calls: []
@@ -59,6 +58,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _damageSourcePrefab: {fileID: 3277646264482236503, guid: 5543022c2e7cc5640966a5c6965d7d58, type: 3}
+  _dustFxPrefab: {fileID: 198146752706458318, guid: a9002ba9ab61fef4cb7818c112fd328a, type: 3}
 --- !u!1001 &694151484671743354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -309,7 +309,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ThrowingAxe
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3277646264482236503, guid: 5543022c2e7cc5640966a5c6965d7d58, type: 3}
+    - {fileID: 4173566255632909734, guid: 5543022c2e7cc5640966a5c6965d7d58, type: 3}
+    - {fileID: 7673214478677839845, guid: 5543022c2e7cc5640966a5c6965d7d58, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

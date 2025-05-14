@@ -31,7 +31,7 @@ public class UnitData : ScriptableObject
     [SerializeField] private float _projectilesDamageRadius;
     [SerializeField] private bool _projectilesAreAOE;
     [SerializeField] private float _projectilesDamagePeriod;
-    [SerializeField] private bool _projectilesAreMagnetic;
+    [SerializeField] private float _projectilesCurveIntensity;
 
     public Unit UnitPrefab => _unitPrefab;
     public int SummoningCost => _summoningCost;
@@ -58,5 +58,5 @@ public class UnitData : ScriptableObject
     public float ProjectilesDamageRadius => _projectilesDamageRadius;
     public bool ProjectilesAreAOE => _projectilesAreAOE;
     public float ProjectilesDamagePeriod => _projectilesDamagePeriod;
-    public bool ProjectilesAreMagnetic => _projectilesAreMagnetic;
+    public float ProjectilesCurveIntensity => _projectilesCurveIntensity;
 }

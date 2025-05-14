@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 1a13d25a2f300e540a7d63b9db170347
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _damageSourcePrefab: {instanceID: 0}
+  - _dustFxPrefab: {fileID: 198146752706458318, guid: a9002ba9ab61fef4cb7818c112fd328a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

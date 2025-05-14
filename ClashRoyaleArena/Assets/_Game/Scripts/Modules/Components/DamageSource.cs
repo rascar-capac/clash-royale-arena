@@ -4,7 +4,7 @@ using Rascar.Toolbox.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
-// divide in multiple components for each way of inflicting damage
+// TODO: divide in multiple components for each way of inflicting damage
 public class DamageSource : MonoBehaviour
 {
     [SerializeField] private float _damageAmount = 1f;
@@ -33,7 +33,7 @@ public class DamageSource : MonoBehaviour
 
     public UnityEvent OnDamageDealt => _onDamageDealt;
 
-    public bool TryDealDamageInstant(GameObject gameObject = null)
+    public bool TryDealDamageInstant(GameObject gameObject)
     {
         if (gameObject == null)
         {
@@ -52,7 +52,12 @@ public class DamageSource : MonoBehaviour
         return false;
     }
 
-    public bool TryStartDealingDamage(GameObject gameObject = null)
+    public void TryDealDamageInstant()
+    {
+        TryDealDamageInstant(null);
+    }
+
+    public bool TryStartDealingDamage(GameObject gameObject)
     {
         if (gameObject == null)
         {
@@ -76,6 +81,11 @@ public class DamageSource : MonoBehaviour
         }
 
         return false;
+    }
+
+    public void TryStartDealingDamage()
+    {
+        TryStartDealingDamage(null);
     }
 
     public bool TryStopDealingDamage(GameObject gameObject = null)
@@ -118,7 +128,7 @@ public class DamageSource : MonoBehaviour
     {
         health = null;
 
-        // use scriptable objects to have a modular system for conditions
+        // TODO: use scriptable objects to have a modular system for conditions
         return (_damageableTargets.Count == 0 || _damageableTargets.Contains(gameObject)) && (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health) && (!gameObject.TryGetComponent(out Unit unit) || unit.OwningTeam != TeamToAvoid);
     }
 
