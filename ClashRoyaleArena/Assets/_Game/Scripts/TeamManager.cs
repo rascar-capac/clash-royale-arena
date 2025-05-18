@@ -4,10 +4,12 @@ using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class TeamManager : MonoBehaviour
 {
     [SerializeField] private List<Collider> _towerList;
+    [SerializeField] private List<Image> _towerGaugeList;
     [SerializeField] private TeamManager _enemyTeam;
     [SerializeField] private Transform _unitContainer;
     [SerializeField] private ParticleSystem _spawnParticles;
@@ -128,6 +130,12 @@ public class TeamManager : MonoBehaviour
             _spawnZoneBounds.size.z * _spawnZone.transform.localScale.z,
             _spawnZoneBounds.size.y * _spawnZone.transform.localScale.y
         );
+
+        foreach (Image towerGauge in _towerGaugeList)
+        {
+            towerGauge.color = _teamColor;
+            towerGauge.GetComponent<ImageFlash>().SetInitialColor();
+        }
 
         foreach (Collider tower in _towerList)
         {

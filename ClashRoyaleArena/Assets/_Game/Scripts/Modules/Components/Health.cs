@@ -79,5 +79,10 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         _health = _initialHealth;
+
+        if (_initialHealth != 0 || _minHealth != 0 || _maxHealth != 0)
+        {
+            OnInitialized.Invoke(GetRatio());
+        }
     }
 }
