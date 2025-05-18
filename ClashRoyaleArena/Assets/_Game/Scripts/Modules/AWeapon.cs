@@ -12,6 +12,9 @@ public abstract class AWeapon : MonoBehaviour
 
     protected bool _isAttacking;
     protected GameObject _target;
+    protected float _attackCooldown;
+
+    private float _cooldownTimer;
 
     public bool IsAttacking => _isAttacking;
 
@@ -20,7 +23,10 @@ public abstract class AWeapon : MonoBehaviour
     public UnityEvent<GameObject> OnAttackStopped => _onAttackStopped;
     public UnityEvent<GameObject> OnEffectTriggered => _onEffectTriggered;
 
-    public virtual void Initialize(UnitData data, TeamManager ownerTeam) { }
+    public virtual void Initialize(UnitData data, TeamManager ownerTeam)
+    {
+        _attackCooldown = data.AttackCooldown;
+    }
 
     public void AttackOnce(GameObject target = null)
     {
@@ -37,7 +43,15 @@ public abstract class AWeapon : MonoBehaviour
 
         _target = target;
         _isAttacking = true;
-        _onAttackStarted.Invoke(_target);
+
+        if (_attackCooldown > 0f)
+        {
+            _cooldownTimer = -1f;
+        }
+        else
+        {
+            _onAttackStarted.Invoke(_target);
+        }
     }
 
     public virtual void StopAttack()
@@ -59,6 +73,20 @@ public abstract class AWeapon : MonoBehaviour
         if (_autoAttacks)
         {
             StartAttack();
+        }
+    }
+
+    private void Update()
+    {
+        if (_isAttacking)
+        {
+            if (_cooldownTimer < 0f)
+            {
+                AttackOnce(_target);
+                _cooldownTimer = _attackCooldown;
+            }
+
+            _cooldownTimer -= Time.deltaTime;
         }
     }
 }

@@ -24,6 +24,7 @@ public class UnitData : ScriptableObject
     [SerializeField] private bool _attackIsAnimationDriven;
     [SerializeField] private AnimatorOverrideController _animatorController;
     [SerializeField] private float _attackPeriod;
+    [SerializeField] private float _attackCooldown;
     [SerializeField] private SerializableDictionary<EEffectType, float> _effectToDurationMap;
     [Header("Projectiles")]
     [SerializeField] private float _projectilesMetersPerSecond;
@@ -51,6 +52,7 @@ public class UnitData : ScriptableObject
     public bool AttackIsAnimationDriven => _attackIsAnimationDriven;
     public AnimatorOverrideController AnimatorController => _animatorController;
     public float AttackPeriod => _attackPeriod;
+    public float AttackCooldown => _attackCooldown;
     public SerializableDictionary<EEffectType, float> EffectToDurationMap => _effectToDurationMap;
 
     public float ProjectilesMetersPerSecond => _projectilesMetersPerSecond;

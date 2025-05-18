@@ -28,13 +28,13 @@ public class UnitAnimatorHandler : MonoBehaviour
     private void Weapon_OnAttackStarted(GameObject _)
     {
         _attackEffectTriggerCount = 0;
-        _animator.SetBool("attacking", true);
+        _animator.SetTrigger("startAttacking");
     }
 
     private void Weapon_OnAttackStopped(GameObject _)
     {
         _attackEffectTriggerCount = 0;
-        _animator.SetBool("attacking", false);
+        _animator.SetTrigger("stopAttacking");
     }
 
     private void Awake()

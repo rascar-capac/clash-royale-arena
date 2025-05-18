@@ -27,7 +27,8 @@ MonoBehaviour:
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
   _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
-  _attackPeriod: 5
+  _attackPeriod: 2
+  _attackCooldown: 3
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 10
