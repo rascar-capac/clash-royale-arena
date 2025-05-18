@@ -21,18 +21,18 @@ MonoBehaviour:
   _metersPerSecond: 1
   _movingSpeedToAnimationRatio: 0.6666667
   _detectionRadius: 30
-  _attackDistance: 20
+  _attackDistance: 30
   _attackDamage: 0
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
   _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
-  _attackPeriod: 2
+  _attackPeriod: 5
   _effectToDurationMap:
     _keyValueList: []
-  _projectilesMetersPerSecond: 5
+  _projectilesMetersPerSecond: 10
   _projectilesDamage: 30
   _projectilesDamageRadius: 4
   _projectilesAreAOE: 1
   _projectilesDamagePeriod: 1
-  _projectilesCurveIntensity: 40
+  _projectilesCurveMultiplier: 1

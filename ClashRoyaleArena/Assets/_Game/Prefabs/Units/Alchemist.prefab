@@ -59,6 +59,12 @@ MonoBehaviour:
       m_Calls: []
   _damageSourcePrefab: {fileID: 2255575448129129305, guid: ff6b7392f583f274584262acffa4b140, type: 3}
   _dustFxPrefab: {fileID: 198146752706458318, guid: a9002ba9ab61fef4cb7818c112fd328a, type: 3}
+  _curveIntensityMinMax:
+    _minValue: 5
+    _maxValue: 40
+  _distanceForCurveMinMax:
+    _minValue: 5
+    _maxValue: 30
 --- !u!1001 &2850788632814406373
 PrefabInstance:
   m_ObjectHideFlags: 0
