@@ -63,6 +63,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4032488940035413627}
   m_SourcePrefab: {fileID: 100100000, guid: 660a347c68e43bb4a8ea384fdfc81905, type: 3}
+--- !u!137 &8084027391385505478 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8895718833390711020, guid: 660a347c68e43bb4a8ea384fdfc81905, type: 3}
+  m_PrefabInstance: {fileID: 811717969872617002}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &8084027391389521442 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 8895718833394952200, guid: 660a347c68e43bb4a8ea384fdfc81905, type: 3}
@@ -296,6 +301,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8070316164280401848, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
+      propertyPath: _renderer
+      value: 
+      objectReference: {fileID: 8084027391385505478}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

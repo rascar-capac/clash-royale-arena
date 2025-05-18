@@ -72,6 +72,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8070316164280401848, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
+      propertyPath: _renderer
+      value: 
+      objectReference: {fileID: 1153188739126416300}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -389,6 +393,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 1153188739130788860}
   _weapon: {fileID: 6067632297060442701}
+--- !u!137 &1153188739126416300 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6942882778096823765, guid: eb376fd09355aee41bc6e4348b3701cb, type: 3}
+  m_PrefabInstance: {fileID: 8096029667045097081}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &1153188739130788860 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6942882778100807045, guid: eb376fd09355aee41bc6e4348b3701cb, type: 3}

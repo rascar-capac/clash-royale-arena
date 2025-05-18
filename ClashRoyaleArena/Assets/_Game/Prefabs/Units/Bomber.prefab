@@ -237,6 +237,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7205782890143642329, guid: ca768c360a78bf94289602d1d92adf7a, type: 3}
   m_PrefabInstance: {fileID: 3102700602810849028}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &5696794723518383997 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7205782890138587257, guid: ca768c360a78bf94289602d1d92adf7a, type: 3}
+  m_PrefabInstance: {fileID: 3102700602810849028}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &5696794723522575157 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 7205782890134613041, guid: ca768c360a78bf94289602d1d92adf7a, type: 3}
@@ -420,6 +425,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8070316164280401848, guid: 7d3adf889ef2ef942a979a51036a1a00, type: 3}
+      propertyPath: _renderer
+      value: 
+      objectReference: {fileID: 5696794723518383997}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
