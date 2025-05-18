@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 6337488120452313038}
     m_Modifications:
     - target: {fileID: 9161599148561551668, guid: 1dce4787efff9c74eb97c1394299d112, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 9161599148561551668, guid: 1dce4787efff9c74eb97c1394299d112, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 9161599148561551668, guid: 1dce4787efff9c74eb97c1394299d112, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 9161599148561551668, guid: 1dce4787efff9c74eb97c1394299d112, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.340104
       objectReference: {fileID: 0}
@@ -50,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9161599148561877826, guid: 1dce4787efff9c74eb97c1394299d112, type: 3}
       propertyPath: m_Name
-      value: Broadsword_01 (1)
+      value: Broadsword_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
