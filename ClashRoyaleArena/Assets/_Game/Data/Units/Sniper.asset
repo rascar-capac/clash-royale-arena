@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba6d87df2fbaf0745a9e7e49825b0415, type: 3}
+  m_Name: Sniper
+  m_EditorClassIdentifier: 
+  _unitPrefab: {fileID: 6388195643548685973, guid: b6e4cab7bd1e8904db4f377e7a3b25b9, type: 3}
+  _summoningCost: 5
+  _unitCount: 3
+  _spawnSpreadRadius: 3
+  _healthAmount: 9
+  _agentTypeIndex: 0
+  _metersPerSecond: 2
+  _movingSpeedToAnimationRatio: 0.6666667
+  _detectionRadius: 50
+  _attackableLayers:
+    serializedVersion: 2
+    m_Bits: 192
+  _attackDistance: 45
+  _attackDamage: 0
+  _attackIsAOE: 0
+  _friendlyAttack: 0
+  _attackIsAnimationDriven: 1
+  _animatorController: {fileID: 22100000, guid: 0ea07183a1f1ee04e880601f9ae4a459, type: 2}
+  _attackPeriod: 5
+  _attackCooldown: 0
+  _effectToDurationMap:
+    _keyValueList:
+    - _key: 1
+      _value: 1
+  _projectilesMetersPerSecond: 100
+  _projectilesDamage: 10
+  _projectilesDamageRadius: 0
+  _projectilesAreAOE: 0
+  _projectilesDamagePeriod: 0
+  _projectilesCurveMultiplier: 0
