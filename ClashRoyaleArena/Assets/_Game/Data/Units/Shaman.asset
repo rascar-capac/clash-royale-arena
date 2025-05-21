@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Shaman
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 1331011328961297206, guid: 739e3e913d3b0eb47bcc878cd4c3e8ea, type: 3}
-  _summoningCost: 2
-  _unitCount: 1
+  _summoningCost: 4
+  _unitCount: 3
   _spawnSpreadRadius: 3
-  _healthAmount: 30
+  _healthAmount: 20
   _agentTypeIndex: 0
   _metersPerSecond: 1
   _movingSpeedToAnimationRatio: 0.6666667
@@ -25,12 +25,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   _attackDistance: 10
-  _attackDamage: 1
+  _attackDamage: 2
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 0
   _animatorController: {fileID: 22100000, guid: 9f3fd4d0c8756e843bc90c37876aee55, type: 2}
-  _attackPeriod: 1
+  _attackPeriod: 0.5
   _attackCooldown: 0
   _effectToDurationMap:
     _keyValueList:

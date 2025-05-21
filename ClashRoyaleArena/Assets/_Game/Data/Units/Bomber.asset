@@ -13,30 +13,30 @@ MonoBehaviour:
   m_Name: Bomber
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 6388195643548685973, guid: c48ed4eece22c404097f88f4931215f4, type: 3}
-  _summoningCost: 2
-  _unitCount: 1
+  _summoningCost: 3
+  _unitCount: 4
   _spawnSpreadRadius: 3
-  _healthAmount: 30
+  _healthAmount: 7
   _agentTypeIndex: 0
-  _metersPerSecond: 1
+  _metersPerSecond: 2
   _movingSpeedToAnimationRatio: 0.6666667
-  _detectionRadius: 30
+  _detectionRadius: 20
   _attackableLayers:
     serializedVersion: 2
     m_Bits: 192
-  _attackDistance: 30
+  _attackDistance: 15
   _attackDamage: 0
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
   _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
-  _attackPeriod: 2
+  _attackPeriod: 1.5
   _attackCooldown: 3
   _effectToDurationMap:
     _keyValueList: []
-  _projectilesMetersPerSecond: 10
-  _projectilesDamage: 30
-  _projectilesDamageRadius: 4
+  _projectilesMetersPerSecond: 20
+  _projectilesDamage: 7
+  _projectilesDamageRadius: 3
   _projectilesAreAOE: 1
-  _projectilesDamagePeriod: 1
+  _projectilesDamagePeriod: 0
   _projectilesCurveMultiplier: 1

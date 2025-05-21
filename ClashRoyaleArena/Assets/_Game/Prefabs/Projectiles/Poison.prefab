@@ -46,9 +46,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a855f1112dff884ea8db8aa976d9e70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damageAmount: 5
+  _damageAmount: 3
   _damageableTargets: []
   _damageableTags: []
+  _damageableLayers:
+    serializedVersion: 2
+    m_Bits: 0
   _startsOnAwake: 1
   _damagePeriod: 1
   _damageRadius: 3
