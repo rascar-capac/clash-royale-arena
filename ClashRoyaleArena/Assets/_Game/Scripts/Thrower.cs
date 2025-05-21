@@ -12,6 +12,7 @@ public class Thrower : AWeapon
     [SerializeField] private FloatRange _curveIntensityMinMax = new(5f, 40f);
     [SerializeField] private FloatRange _distanceForCurveMinMax = new(5f, 30f);
 
+    private LayerMask _projectilesDamageableLayers;
     private float _projectilesDamageRadius;
     private float _projectilesDamage;
     private float _projectilesDamagePeriod;
@@ -31,6 +32,7 @@ public class Thrower : AWeapon
     {
         base.Initialize(data, ownerTeam);
 
+        _projectilesDamageableLayers = data.AttackableLayers;
         _projectilesDamageRadius = data.ProjectilesDamageRadius;
         _projectilesDamage = data.ProjectilesDamage;
         _projectilesDamagePeriod = data.ProjectilesDamagePeriod;
@@ -54,6 +56,7 @@ public class Thrower : AWeapon
     private void SpawnProjectile()
     {
         DamageSource projectile = Instantiate(_damageSourcePrefab, transform.position, Quaternion.identity);
+        projectile.DamageableLayers = _projectilesDamageableLayers;
         projectile.DamageRadius = _projectilesDamageRadius;
         projectile.DamageAmount = _projectilesDamage;
         projectile.DamagePeriod = _projectilesDamagePeriod;

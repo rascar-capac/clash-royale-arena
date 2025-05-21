@@ -5,15 +5,17 @@ using UnityEngine;
 public class TargetSelector : MonoBehaviour
 {
     [SerializeField] private float _detectionRadius = 5f;
+    [SerializeField] private LayerMask _detectedLayers = ~0;
 
     private TeamManager _enemyTeam;
     private Collider[] _colliders;
 
     public float DetectionRadius => _detectionRadius;
 
-    public void Initialize(float detectionRadius, TeamManager enemyTeam)
+    public void Initialize(float detectionRadius, LayerMask detectedLayers, TeamManager enemyTeam)
     {
         _detectionRadius = detectionRadius;
+        _detectedLayers = detectedLayers;
         _enemyTeam = enemyTeam;
     }
 
@@ -21,7 +23,7 @@ public class TargetSelector : MonoBehaviour
     {
         _colliders = new Collider[100];
 
-        if (Physics.OverlapSphereNonAlloc(transform.position, _detectionRadius, _colliders, LayerMask.GetMask("Unit", "Tower")) > 0)
+        if (Physics.OverlapSphereNonAlloc(transform.position, _detectionRadius, _colliders, _detectedLayers) > 0)
         {
             return GetClosest(_colliders.Where(collider => collider != null && _enemyTeam.Units.Any(unit => unit.gameObject == collider.gameObject)), transform.position);
         }

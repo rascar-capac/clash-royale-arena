@@ -188,6 +188,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _detectionRadius: 0
+  _detectedLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!195 &5175613196143369278
 NavMeshAgent:
   m_ObjectHideFlags: 0

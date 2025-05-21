@@ -10,6 +10,7 @@ public class Smasher : AWeapon
         base.Initialize(data, ownerTeam);
 
         _attackIsAOE = data.AttackIsAOE;
+        _damageSource.DamageableLayers = data.AttackableLayers;
         _damageSource.DamageAmount = data.AttackDamage;
         _damageSource.DamagePeriod = data.AttackIsAnimationDriven ? 0f : data.AttackPeriod;
         _damageSource.DamageRadius = data.AttackDistance;

@@ -10,6 +10,7 @@ public class DamageSource : MonoBehaviour
     [SerializeField] private float _damageAmount = 1f;
     [SerializeField] private List<GameObject> _damageableTargets;
     [SerializeField] private List<string> _damageableTags;
+    [SerializeField] private LayerMask _damageableLayers;
     [Space]
     [Tooltip("Enable to deal proximity damage from the start to objects in the specified radius with the specified period.")]
     [SerializeField] private bool _startsOnAwake;
@@ -25,6 +26,7 @@ public class DamageSource : MonoBehaviour
     private Dictionary<Health, float> _proximityDamageTimerMap = new();
     private bool _damageWasAlreadyDealtOnce;
 
+    public LayerMask DamageableLayers { get => _damageableLayers; set => _damageableLayers = value; }
     public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
     public float DamagePeriod { get => _damagePeriod; set => _damagePeriod = value; }
     public float DamageRadius { get => _damageRadius; set => _damageRadius = value; }
@@ -154,7 +156,7 @@ public class DamageSource : MonoBehaviour
     private void DealDamageInArea()
     {
         Collider[] colliders = new Collider[100];
-        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, LayerMask.GetMask("Unit", "Tower"), QueryTriggerInteraction.Collide);
+        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, _damageableLayers, QueryTriggerInteraction.Collide);
 
         foreach (Collider collider in colliders)
         {
@@ -202,7 +204,7 @@ public class DamageSource : MonoBehaviour
         }
 
         Collider[] colliders = new Collider[100];
-        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, LayerMask.GetMask("Unit", "Tower"), QueryTriggerInteraction.Collide);
+        Physics.OverlapSphereNonAlloc(transform.position, _damageRadius, colliders, _damageableLayers, QueryTriggerInteraction.Collide);
 
         //LINQ request that returns the intersection between the current map and the colliders array,
         //so only the elements whose key is also in the colliders
