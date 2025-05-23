@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _current: {fileID: 11400000, guid: 9e717b12defd64a4d9dea609c88c27c1, type: 2}
   _minValue: 0
-  _maxValue: 1
+  _maxValue: 3
   _onValueChanged:
     m_PersistentCalls:
       m_Calls: []
