@@ -12,6 +12,7 @@ public class Projectile : MonoBehaviour
     [SerializeField] private FloatRange _distanceForCurveMinMax = new(5f, 30f);
     [SerializeField] private ParticleSystem _dustFxPrefab;
     [SerializeField] private ParticleSystem _impactFxPrefab;
+    [SerializeField] private bool _impactFxIsOnTheGround;
 
     private Vector3 _controlSplinePoint;
     private Vector3 _initialSplinePoint;
@@ -23,6 +24,8 @@ public class Projectile : MonoBehaviour
     private float _distance;
     private Vector3 _direction;
     private float _elapsedTime;
+    private bool _hasReachedTarget;
+    private ParticleSystem _impactFx;
 
     public void Initialize(UnitData data, TeamManager ownerTeam, GameObject target)
     {
@@ -52,6 +55,11 @@ public class Projectile : MonoBehaviour
 
     private void MoveAlongSpline()
     {
+        if (_hasReachedTarget)
+        {
+            return;
+        }
+
         if (_target == null)
         {
             // TODO: check if update gets called once again after this
@@ -83,13 +91,16 @@ public class Projectile : MonoBehaviour
 
     private void TriggerImpact()
     {
+        _hasReachedTarget = true;
+
         // TODO: check if update gets called once again after this
         if (_impactFxPrefab != null)
         {
-            Instantiate(_impactFxPrefab, transform.position, Quaternion.identity);
+            Vector3 impactFxPosition = _impactFxIsOnTheGround ? transform.position.SetY(0f) : transform.position;
+            _impactFx = Instantiate(_impactFxPrefab, impactFxPosition, Quaternion.identity);
         }
 
-        _damageSource.TryStartDealingDamage(_target);
+        _damageSource.TryStartDealingDamage(_data.ProjectilesAreAOE ? null : _target);
 
         if (_data.ProjectilesLifetime == 0f)
         {
@@ -112,6 +123,7 @@ public class Projectile : MonoBehaviour
         }
 
         Destroy(gameObject);
+        _impactFx.Stop();
     }
 
     private void Update()
