@@ -66,6 +66,27 @@ public abstract class AWeapon : MonoBehaviour
         _target = null;
     }
 
+    private void HandleCooldown()
+    {
+        if (_attackCooldown == 0f)
+        {
+            return;
+        }
+
+        if (!_isAttacking)
+        {
+            return;
+        }
+
+        if (_cooldownTimer < 0f)
+        {
+            AttackOnce(_target);
+            _cooldownTimer = _attackCooldown;
+        }
+
+        _cooldownTimer -= Time.deltaTime;
+    }
+
     public abstract void TriggerEffect();
 
     protected virtual void Awake()
@@ -78,15 +99,6 @@ public abstract class AWeapon : MonoBehaviour
 
     private void Update()
     {
-        if (_isAttacking)
-        {
-            if (_cooldownTimer < 0f)
-            {
-                AttackOnce(_target);
-                _cooldownTimer = _attackCooldown;
-            }
-
-            _cooldownTimer -= Time.deltaTime;
-        }
+        HandleCooldown();
     }
 }
