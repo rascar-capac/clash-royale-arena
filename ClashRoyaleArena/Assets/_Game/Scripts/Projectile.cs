@@ -142,7 +142,9 @@ public class Projectile : MonoBehaviour
         for (int pointIndex = 0; pointIndex <= 20f; pointIndex++)
         {
             float ratio01 = pointIndex / 20f;
-            Vector3 pointPosition = Vector3.Lerp(Vector3.Lerp(_initialSplinePoint, _controlSplinePoint, ratio01), _finalSplinePoint, ratio01);
+            Vector3 initialToControl = Vector3.Lerp(_initialSplinePoint, _controlSplinePoint, ratio01);
+            Vector3 controlToFinal = Vector3.Lerp(_controlSplinePoint, _finalSplinePoint, ratio01);
+            Vector3 pointPosition = Vector3.Lerp(initialToControl, controlToFinal, ratio01);
 
             if (pointIndex > 0)
             {
