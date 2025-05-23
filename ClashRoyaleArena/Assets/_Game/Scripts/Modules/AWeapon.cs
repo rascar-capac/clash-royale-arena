@@ -5,7 +5,7 @@ public abstract class AWeapon : MonoBehaviour
 {
     [SerializeField] private bool _autoAttacks;
 
-    [SerializeField] private UnityEvent<GameObject> _onAttackOnce = new();
+    [SerializeField] private UnityEvent<GameObject> _onAttackTriggered = new();
     [SerializeField] private UnityEvent<GameObject> _onAttackStarted = new();
     [SerializeField] private UnityEvent<GameObject> _onAttackStopped = new();
     [SerializeField] protected UnityEvent<GameObject> _onEffectTriggered = new();
@@ -19,7 +19,7 @@ public abstract class AWeapon : MonoBehaviour
 
     public bool IsAttacking => _isAttacking;
 
-    public UnityEvent<GameObject> OnAttackOnce => _onAttackOnce;
+    public UnityEvent<GameObject> OnAttackTriggered => _onAttackTriggered;
     public UnityEvent<GameObject> OnAttackStarted => _onAttackStarted;
     public UnityEvent<GameObject> OnAttackStopped => _onAttackStopped;
     public UnityEvent<GameObject> OnEffectTriggered => _onEffectTriggered;
@@ -41,10 +41,7 @@ public abstract class AWeapon : MonoBehaviour
         _target = target;
         _isAttacking = true;
 
-        if (!_data.AttackIsAnimationDriven)
-        {
-            _onAttackStarted.Invoke(_target);
-        }
+        _onAttackStarted.Invoke(_target);
     }
 
     public virtual void StopAttack()
@@ -68,7 +65,7 @@ public abstract class AWeapon : MonoBehaviour
 
         if (_isAttacking && _attackTimer < 0f)
         {
-            _onAttackOnce.Invoke(_target);
+            _onAttackTriggered.Invoke(_target);
             _attackTimer = _data.AttackPeriod;
         }
 

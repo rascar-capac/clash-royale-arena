@@ -19,27 +19,27 @@ public class UnitAnimatorHandler : MonoBehaviour
         _weapon.TriggerEffect();
     }
 
-    private void Weapon_OnAttackOnce(GameObject _)
+    private void Weapon_OnAttackTriggered(GameObject _)
     {
         _attackEffectTriggerCount = 0;
-        _animator.SetTrigger("attackOnce");
+        _animator.SetTrigger("triggerAttack");
     }
 
     private void Weapon_OnAttackStarted(GameObject _)
     {
         _attackEffectTriggerCount = 0;
-        _animator.SetTrigger("startAttacking");
+        _animator.SetBool("attacking", true);
     }
 
     private void Weapon_OnAttackStopped(GameObject _)
     {
         _attackEffectTriggerCount = 0;
-        _animator.SetTrigger("stopAttacking");
+        _animator.SetBool("attacking", false);
     }
 
     private void Awake()
     {
-        _weapon.OnAttackOnce.AddListener(Weapon_OnAttackOnce);
+        _weapon.OnAttackTriggered.AddListener(Weapon_OnAttackTriggered);
         _weapon.OnAttackStarted.AddListener(Weapon_OnAttackStarted);
         _weapon.OnAttackStopped.AddListener(Weapon_OnAttackStopped);
     }
