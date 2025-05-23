@@ -33,9 +33,7 @@ MonoBehaviour:
   _attackPeriod: 5
   _attackCooldown: 0
   _effectToDurationMap:
-    _keyValueList:
-    - _key: 1
-      _value: 1
+    _keyValueList: []
   _projectilesMetersPerSecond: 100
   _projectilesDamage: 10
   _projectilesDamageRadius: 0
