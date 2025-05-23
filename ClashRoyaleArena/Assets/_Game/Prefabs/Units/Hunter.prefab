@@ -57,14 +57,7 @@ MonoBehaviour:
   _onEffectTriggered:
     m_PersistentCalls:
       m_Calls: []
-  _damageSourcePrefab: {fileID: 3277646264482236503, guid: 5543022c2e7cc5640966a5c6965d7d58, type: 3}
-  _dustFxPrefab: {fileID: 198146752706458318, guid: a9002ba9ab61fef4cb7818c112fd328a, type: 3}
-  _curveIntensityMinMax:
-    _minValue: 5
-    _maxValue: 40
-  _distanceForCurveMinMax:
-    _minValue: 5
-    _maxValue: 30
+  _projectilePrefab: {fileID: -8465905288401589629, guid: 5543022c2e7cc5640966a5c6965d7d58, type: 3}
 --- !u!1001 &1741057975378061696
 PrefabInstance:
   m_ObjectHideFlags: 0

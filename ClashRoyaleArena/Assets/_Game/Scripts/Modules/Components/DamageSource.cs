@@ -25,15 +25,20 @@ public class DamageSource : MonoBehaviour
     private readonly Dictionary<Health, float> _damageTimerMap = new();
     private Dictionary<Health, float> _proximityDamageTimerMap = new();
     private bool _damageWasAlreadyDealtOnce;
-
-    public LayerMask DamageableLayers { get => _damageableLayers; set => _damageableLayers = value; }
-    public float DamageAmount { get => _damageAmount; set => _damageAmount = value; }
-    public float DamagePeriod { get => _damagePeriod; set => _damagePeriod = value; }
-    public float DamageRadius { get => _damageRadius; set => _damageRadius = value; }
-    public TeamManager TeamToAvoid { get; set; }
-    public SerializableDictionary<EEffectType, float> EffectToDurationMap { get => _effectToDurationMap; set => _effectToDurationMap = value; }
+    private TeamManager _teamToAvoid;
 
     public UnityEvent OnDamageDealt => _onDamageDealt;
+
+    public void Initialize(LayerMask damageableLayers, float damageAmount, float damagePeriod,
+        float damageRadius, TeamManager teamToAvoid, SerializableDictionary<EEffectType, float> effectToDurationMap)
+    {
+        _damageableLayers = damageableLayers;
+        _damageAmount = damageAmount;
+        _damagePeriod = damagePeriod;
+        _damageRadius = damageRadius;
+        _teamToAvoid = teamToAvoid;
+        _effectToDurationMap = effectToDurationMap;
+    }
 
     public bool TryDealDamageInstant(GameObject gameObject)
     {
@@ -131,7 +136,7 @@ public class DamageSource : MonoBehaviour
         health = null;
 
         // TODO: use scriptable objects to have a modular system for conditions
-        return (_damageableTargets.Count == 0 || _damageableTargets.Contains(gameObject)) && (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health) && (!gameObject.TryGetComponent(out Unit unit) || unit.OwningTeam != TeamToAvoid);
+        return (_damageableTargets.Count == 0 || _damageableTargets.Contains(gameObject)) && (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health) && (!gameObject.TryGetComponent(out Unit unit) || unit.OwningTeam != _teamToAvoid);
     }
 
     private void DealDamage(Health health)

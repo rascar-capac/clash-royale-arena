@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2715583387423142136}
+  - component: {fileID: -8465905288401589629}
   - component: {fileID: 3277646264482236503}
-  - component: {fileID: 4173566255632909734}
   - component: {fileID: 7673214478677839845}
   m_Layer: 9
   m_Name: ThrowingAxe
@@ -35,6 +35,28 @@ Transform:
   - {fileID: 7114753473596762314}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-8465905288401589629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5661339385260138706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3753a7d081ab1904aa858c4be5a745dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageSource: {fileID: 3277646264482236503}
+  _visuals: {fileID: 0}
+  _curveIntensityMinMax:
+    _minValue: 5
+    _maxValue: 40
+  _distanceForCurveMinMax:
+    _minValue: 5
+    _maxValue: 30
+  _dustFxPrefab: {fileID: 198146752706458318, guid: a9002ba9ab61fef4cb7818c112fd328a, type: 3}
+  _impactFxPrefab: {fileID: 0}
 --- !u!114 &3277646264482236503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47,44 +69,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a855f1112dff884ea8db8aa976d9e70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damageAmount: 1
+  _damageAmount: 0
   _damageableTargets: []
   _damageableTags: []
-  _startsOnAwake: 1
+  _damageableLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _startsOnAwake: 0
   _damagePeriod: 0
   _damageRadius: 0
   _effectToDurationMap:
     _keyValueList: []
   _onDamageDealt:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4173566255632909734}
-        m_TargetAssemblyTypeName: Death, Assembly-CSharp
-        m_MethodName: Trigger
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &4173566255632909734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5661339385260138706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0e21ba45855e1f4d832285ba2907958, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _delayInSeconds: 0
-  _triggersOnAwake: 0
-  _onDead:
     m_PersistentCalls:
       m_Calls: []
 --- !u!95 &7673214478677839845

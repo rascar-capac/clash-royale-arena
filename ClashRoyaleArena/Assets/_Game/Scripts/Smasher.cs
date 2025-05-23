@@ -10,12 +10,8 @@ public class Smasher : AWeapon
         base.Initialize(data, ownerTeam);
 
         _attackIsAOE = data.AttackIsAOE;
-        _damageSource.DamageableLayers = data.AttackableLayers;
-        _damageSource.DamageAmount = data.AttackDamage;
-        _damageSource.DamagePeriod = data.AttackIsAnimationDriven ? 0f : data.AttackPeriod;
-        _damageSource.DamageRadius = data.AttackDistance;
-        _damageSource.TeamToAvoid = data.FriendlyAttack ? null : ownerTeam;
-        _damageSource.EffectToDurationMap = data.EffectToDurationMap;
+        _damageSource.Initialize(data.AttackableLayers, data.AttackDamage, data.AttackIsAnimationDriven ? 0f : data.AttackPeriod,
+            data.AttackDistance, teamToAvoid: data.FriendlyAttack ? null : ownerTeam, data.EffectToDurationMap);
     }
 
     public override void TriggerEffect()

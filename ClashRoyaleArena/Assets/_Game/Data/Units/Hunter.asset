@@ -38,5 +38,6 @@ MonoBehaviour:
   _projectilesDamage: 15
   _projectilesDamageRadius: 1
   _projectilesAreAOE: 0
-  _projectilesDamagePeriod: 1
+  _projectilesLifetime: 0
+  _projectilesDamagePeriod: 0
   _projectilesCurveMultiplier: 0

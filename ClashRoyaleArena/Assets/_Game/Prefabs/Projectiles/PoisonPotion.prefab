@@ -9,12 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4322883103964901836}
-  - component: {fileID: 3533872207918454504}
-  - component: {fileID: 348213928270317939}
-  - component: {fileID: 8161652406099930002}
-  - component: {fileID: 2219842425059789563}
+  - component: {fileID: 2034507608211171155}
+  - component: {fileID: 3182476444085638266}
   - component: {fileID: 6231891027273365999}
-  - component: {fileID: 2255575448129129305}
   m_Layer: 9
   m_Name: PoisonPotion
   m_TagString: Untagged
@@ -31,14 +28,14 @@ Transform:
   m_GameObject: {fileID: 7858492106491545775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.65, y: 8.78, z: 9.57}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4930959111404008982}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3533872207918454504
+--- !u!114 &2034507608211171155
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -47,96 +44,45 @@ MonoBehaviour:
   m_GameObject: {fileID: 7858492106491545775}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bbc45c5b11790e448b23ea4372be84c, type: 3}
+  m_Script: {fileID: 11500000, guid: 3753a7d081ab1904aa858c4be5a745dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _detectedTagList: []
-  _onOverlapEntered:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 348213928270317939}
-        m_TargetAssemblyTypeName: Death, Assembly-CSharp
-        m_MethodName: Trigger
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  _onOverlapExited:
+  _damageSource: {fileID: 3182476444085638266}
+  _visuals: {fileID: 8987570346307221745}
+  _curveIntensityMinMax:
+    _minValue: 5
+    _maxValue: 40
+  _distanceForCurveMinMax:
+    _minValue: 5
+    _maxValue: 30
+  _dustFxPrefab: {fileID: 198146752706458318, guid: a9002ba9ab61fef4cb7818c112fd328a, type: 3}
+  _impactFxPrefab: {fileID: 19884642, guid: 30b2d291540094d45a6dacd12ebde59e, type: 3}
+--- !u!114 &3182476444085638266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7858492106491545775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a855f1112dff884ea8db8aa976d9e70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageAmount: 0
+  _damageableTargets: []
+  _damageableTags: []
+  _damageableLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _startsOnAwake: 0
+  _damagePeriod: 0
+  _damageRadius: 0
+  _effectToDurationMap:
+    _keyValueList: []
+  _onDamageDealt:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &348213928270317939
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7858492106491545775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0e21ba45855e1f4d832285ba2907958, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _delayInSeconds: 0
-  _triggersOnAwake: 0
-  _onDead:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8161652406099930002}
-        m_TargetAssemblyTypeName: Instantiate, Assembly-CSharp
-        m_MethodName: TriggerNoReturn
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &8161652406099930002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7858492106491545775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c5795275d4193148a9c2b60ab5eed0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _prefab: {fileID: 7485444137111239990, guid: e44836a729929ff4c87204c27912e833, type: 3}
-  _container: {fileID: 0}
-  _positionAnchor: {fileID: 4322883103964901836}
-  _offset: {x: 0, y: 0, z: 0}
---- !u!136 &2219842425059789563
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7858492106491545775}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.31
-  m_Height: 0.79
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!95 &6231891027273365999
 Animator:
   serializedVersion: 7
@@ -159,29 +105,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2255575448129129305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7858492106491545775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a855f1112dff884ea8db8aa976d9e70, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _damageAmount: 0
-  _damageableTargets: []
-  _damageableTags: []
-  _startsOnAwake: 0
-  _damagePeriod: 0
-  _damageRadius: 0
-  _effectToDurationMap:
-    _keyValueList: []
-  _onDamageDealt:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &8987570346307221745
 GameObject:
   m_ObjectHideFlags: 0
