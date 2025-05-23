@@ -3,15 +3,13 @@ using UnityEngine;
 public class Smasher : AWeapon
 {
     [SerializeField] private DamageSource _damageSource;
-    [SerializeField] protected bool _attackIsAOE;
 
     public override void Initialize(UnitData data, TeamManager ownerTeam)
     {
         base.Initialize(data, ownerTeam);
 
-        _attackIsAOE = data.AttackIsAOE;
-        _damageSource.Initialize(data.AttackableLayers, data.AttackDamage, data.AttackIsAnimationDriven ? 0f : data.AttackPeriod,
-            data.AttackDistance, teamToAvoid: data.FriendlyAttack ? null : ownerTeam, data.EffectToDurationMap);
+        _damageSource.Initialize(_data.AttackableLayers, _data.AttackDamage, _data.AttackIsAnimationDriven ? 0f : _data.AttackPeriod,
+            _data.AttackDistance, teamToAvoid: _data.FriendlyAttack ? null : _ownerTeam, _data.EffectToDurationMap);
     }
 
     public override void TriggerEffect()
@@ -21,7 +19,7 @@ public class Smasher : AWeapon
             return;
         }
 
-        if (_damageSource.TryStartDealingDamage(_attackIsAOE ? null : _target))
+        if (_damageSource.TryStartDealingDamage(_data.AttackIsAOE ? null : _target))
         {
             _onEffectTriggered.Invoke(_target);
         }
@@ -34,7 +32,7 @@ public class Smasher : AWeapon
             return;
         }
 
-        _damageSource.TryStopDealingDamage(_attackIsAOE ? null : _target);
+        _damageSource.TryStopDealingDamage(_data.AttackIsAOE ? null : _target);
 
         base.StopAttack();
     }

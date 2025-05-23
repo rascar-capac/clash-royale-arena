@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -32,7 +31,6 @@ public class Unit : MonoBehaviour
 
         _animator.runtimeAnimatorController = Data.AnimatorController;
         _animator.Play(0, -1, Random.value);
-        _animator.SetFloat("attackingSpeedMultiplier", GetAttackingSpeedMultiplier(Data.AttackIsAnimationDriven, Data.AnimatorController, Data.AttackPeriod));
         _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.MovingSpeedToAnimationRatio);
 
         _targetSelector.Initialize(Data.DetectionRadius, Data.AttackableLayers, enemyTeam);
@@ -65,25 +63,6 @@ public class Unit : MonoBehaviour
         _targetAttacker.enabled = !isDummy;
         _collider.enabled = !isDummy;
         _canvas.gameObject.SetActive(!isDummy);
-    }
-
-    private float GetAttackingSpeedMultiplier(bool attackIsAnimationDriven, AnimatorOverrideController animatorController, float attackPeriod)
-    {
-        if (attackIsAnimationDriven)
-        {
-            List<KeyValuePair<AnimationClip, AnimationClip>> overrides = new();
-            animatorController.GetOverrides(overrides);
-
-            foreach ((AnimationClip original, AnimationClip @override) in overrides)
-            {
-                if (original.name == "sword_slash")
-                {
-                    return @override.length / attackPeriod;
-                }
-            }
-        }
-
-        return 1f;
     }
 
     private void Death_OnDead()

@@ -4,15 +4,9 @@ public class Thrower : AWeapon
 {
     [SerializeField] private Projectile _projectilePrefab;
 
-    private UnitData _data;
-    private TeamManager _ownerTeam;
-
     public override void Initialize(UnitData data, TeamManager ownerTeam)
     {
         base.Initialize(data, ownerTeam);
-
-        _data = data;
-        _ownerTeam = ownerTeam;
     }
 
     public override void TriggerEffect()

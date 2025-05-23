@@ -5,6 +5,7 @@ using UnityEngine;
 public class UnitData : ScriptableObject
 {
     [SerializeField] private Unit _unitPrefab;
+    [SerializeField] private AnimatorOverrideController _animatorController;
     [SerializeField] private int _summoningCost;
     [SerializeField] private int _unitCount;
     [SerializeField] private float _spawnSpreadRadius;
@@ -21,23 +22,22 @@ public class UnitData : ScriptableObject
     [SerializeField] private LayerMask _attackableLayers;
     [SerializeField] private float _attackDistance;
     [SerializeField] private float _attackDamage;
+    [SerializeField] private float _attackPeriod;
     [SerializeField] private bool _attackIsAOE;
     [SerializeField] private bool _friendlyAttack;
     [SerializeField] private bool _attackIsAnimationDriven;
-    [SerializeField] private AnimatorOverrideController _animatorController;
-    [SerializeField] private float _attackPeriod;
-    [SerializeField] private float _attackCooldown;
     [SerializeField] private SerializableDictionary<EEffectType, float> _effectToDurationMap;
     [Header("Projectiles")]
     [SerializeField] private float _projectilesMetersPerSecond;
     [SerializeField] private float _projectilesDamage;
-    [SerializeField] private float _projectilesDamageRadius;
-    [SerializeField] private bool _projectilesAreAOE;
-    [SerializeField] private float _projectilesLifetime;
     [SerializeField] private float _projectilesDamagePeriod;
+    [SerializeField] private bool _projectilesAreAOE;
+    [SerializeField] private float _projectilesDamageRadius;
+    [SerializeField] private float _projectilesLifetime;
     [SerializeField] private float _projectilesCurveMultiplier;
 
     public Unit UnitPrefab => _unitPrefab;
+    public AnimatorOverrideController AnimatorController => _animatorController;
     public int SummoningCost => _summoningCost;
     public int UnitCount => _unitCount;
     public float SpawnSpreadRadius => _spawnSpreadRadius;
@@ -51,19 +51,17 @@ public class UnitData : ScriptableObject
     public LayerMask AttackableLayers => _attackableLayers;
     public float AttackDistance => _attackDistance;
     public float AttackDamage => _attackDamage;
+    public float AttackPeriod => _attackPeriod;
     public bool AttackIsAOE => _attackIsAOE;
     public bool FriendlyAttack => _friendlyAttack;
     public bool AttackIsAnimationDriven => _attackIsAnimationDriven;
-    public AnimatorOverrideController AnimatorController => _animatorController;
-    public float AttackPeriod => _attackPeriod;
-    public float AttackCooldown => _attackCooldown;
     public SerializableDictionary<EEffectType, float> EffectToDurationMap => _effectToDurationMap;
 
     public float ProjectilesMetersPerSecond => _projectilesMetersPerSecond;
     public float ProjectilesDamage => _projectilesDamage;
-    public float ProjectilesDamageRadius => _projectilesDamageRadius;
-    public bool ProjectilesAreAOE => _projectilesAreAOE;
-    public float ProjectilesLifetime => _projectilesLifetime;
     public float ProjectilesDamagePeriod => _projectilesDamagePeriod;
+    public bool ProjectilesAreAOE => _projectilesAreAOE;
+    public float ProjectilesDamageRadius => _projectilesDamageRadius;
+    public float ProjectilesLifetime => _projectilesLifetime;
     public float ProjectilesCurveMultiplier => _projectilesCurveMultiplier;
 }

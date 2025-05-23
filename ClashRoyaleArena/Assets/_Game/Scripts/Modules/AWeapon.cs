@@ -12,9 +12,10 @@ public abstract class AWeapon : MonoBehaviour
 
     protected bool _isAttacking;
     protected GameObject _target;
-    protected float _attackCooldown;
+    protected UnitData _data;
+    protected TeamManager _ownerTeam;
 
-    private float _cooldownTimer;
+    private float _attackTimer;
 
     public bool IsAttacking => _isAttacking;
 
@@ -25,13 +26,9 @@ public abstract class AWeapon : MonoBehaviour
 
     public virtual void Initialize(UnitData data, TeamManager ownerTeam)
     {
-        _attackCooldown = data.AttackCooldown;
-    }
-
-    public void AttackOnce(GameObject target = null)
-    {
-        _target = target;
-        _onAttackOnce.Invoke(_target);
+        _data = data;
+        _ownerTeam = ownerTeam;
+        _attackTimer = -1f;
     }
 
     public void StartAttack(GameObject target = null)
@@ -44,11 +41,7 @@ public abstract class AWeapon : MonoBehaviour
         _target = target;
         _isAttacking = true;
 
-        if (_attackCooldown > 0f)
-        {
-            _cooldownTimer = -1f;
-        }
-        else
+        if (!_data.AttackIsAnimationDriven)
         {
             _onAttackStarted.Invoke(_target);
         }
@@ -66,25 +59,20 @@ public abstract class AWeapon : MonoBehaviour
         _target = null;
     }
 
-    private void HandleCooldown()
+    private void HandleAttackTimer()
     {
-        if (_attackCooldown == 0f)
+        if (!_data.AttackIsAnimationDriven)
         {
             return;
         }
 
-        if (!_isAttacking)
+        if (_isAttacking && _attackTimer < 0f)
         {
-            return;
+            _onAttackOnce.Invoke(_target);
+            _attackTimer = _data.AttackPeriod;
         }
 
-        if (_cooldownTimer < 0f)
-        {
-            AttackOnce(_target);
-            _cooldownTimer = _attackCooldown;
-        }
-
-        _cooldownTimer -= Time.deltaTime;
+        _attackTimer -= Time.deltaTime;
     }
 
     public abstract void TriggerEffect();
@@ -99,6 +87,6 @@ public abstract class AWeapon : MonoBehaviour
 
     private void Update()
     {
-        HandleCooldown();
+        HandleAttackTimer();
     }
 }
