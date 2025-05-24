@@ -16,6 +16,11 @@ public class Thrower : AWeapon
             return;
         }
 
+        if (_target == null)
+        {
+            return;
+        }
+
         SpawnProjectile();
     }
 
