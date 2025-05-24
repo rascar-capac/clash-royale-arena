@@ -100,14 +100,14 @@ public class Projectile : MonoBehaviour
             _impactFx = Instantiate(_impactFxPrefab, impactFxPosition, Quaternion.identity);
         }
 
-        _damageSource.TryStartDealingDamage(_data.ProjectilesAreAOE ? null : _target);
-
         if (_data.ProjectilesLifetime == 0f)
         {
+            _damageSource.TryDealDamageInstant(_data.ProjectilesAreAOE ? null : _target);
             Destroy(gameObject);
         }
         else
         {
+            _damageSource.TryStartDealingDamage(_data.ProjectilesAreAOE ? null : _target);
             _visuals.SetActive(false);
             StartCoroutine(DestroyAfterCoroutine(_data.ProjectilesLifetime));
         }

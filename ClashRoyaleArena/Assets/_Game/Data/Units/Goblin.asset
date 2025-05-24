@@ -35,7 +35,8 @@ MonoBehaviour:
     _keyValueList: []
   _projectilesMetersPerSecond: 0
   _projectilesDamage: 0
-  _projectilesDamageRadius: 0
-  _projectilesAreAOE: 0
   _projectilesDamagePeriod: 0
+  _projectilesAreAOE: 0
+  _projectilesDamageRadius: 0
+  _projectilesLifetime: 0
   _projectilesCurveMultiplier: 0
