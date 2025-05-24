@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Knight
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 6388195643548685973, guid: 3a43c9185116d1d4cbd8353cb3c6f136, type: 3}
+  _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
   _summoningCost: 3
   _unitCount: 5
   _spawnSpreadRadius: 5
@@ -26,12 +27,10 @@ MonoBehaviour:
     m_Bits: 192
   _attackDistance: 0.5
   _attackDamage: 5
+  _attackPeriod: 2
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
-  _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
-  _attackPeriod: 2
-  _attackCooldown: 0
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 0

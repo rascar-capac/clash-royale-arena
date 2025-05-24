@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _autoAttacks: 0
-  _onAttackOnce:
+  _onAttackTriggered:
     m_PersistentCalls:
       m_Calls: []
   _onAttackStarted:
@@ -66,6 +66,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 671286894964094469}
     m_Modifications:
+    - target: {fileID: 8171364633821199601, guid: ba721229ff9af0749a483be00710af87, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 22100000, guid: 32499802b86750f4fa7b4f2a4495c881, type: 2}
     - target: {fileID: 8171364633828564533, guid: ba721229ff9af0749a483be00710af87, type: 3}
       propertyPath: m_Name
       value: Soldier_02_Orange
@@ -282,31 +286,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5784066120097423362, guid: e374f31919251914580e835341e02f23, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.40595475
+      value: -0.0746191
       objectReference: {fileID: 0}
     - target: {fileID: 5784066120097423362, guid: e374f31919251914580e835341e02f23, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.63600624
+      value: -0.68611026
       objectReference: {fileID: 0}
     - target: {fileID: 5784066120097423362, guid: e374f31919251914580e835341e02f23, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.5543708
+      value: -0.28271827
       objectReference: {fileID: 0}
     - target: {fileID: 5784066120097423362, guid: e374f31919251914580e835341e02f23, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.3512406
+      value: 0.66614956
       objectReference: {fileID: 0}
     - target: {fileID: 5784066120097423362, guid: e374f31919251914580e835341e02f23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 28.624
       objectReference: {fileID: 0}
     - target: {fileID: 5784066120097423362, guid: e374f31919251914580e835341e02f23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -96.63
       objectReference: {fileID: 0}
     - target: {fileID: 5784066120097423362, guid: e374f31919251914580e835341e02f23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 160.809
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

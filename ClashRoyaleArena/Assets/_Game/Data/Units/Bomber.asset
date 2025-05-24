@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Bomber
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 6388195643548685973, guid: c48ed4eece22c404097f88f4931215f4, type: 3}
+  _animatorController: {fileID: 22100000, guid: 1c75dff6dc3fb7e4aa861ee700751dfc, type: 2}
   _summoningCost: 3
   _unitCount: 4
   _spawnSpreadRadius: 3
@@ -26,12 +27,10 @@ MonoBehaviour:
     m_Bits: 192
   _attackDistance: 15
   _attackDamage: 0
+  _attackPeriod: 1.5
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
-  _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
-  _attackPeriod: 1.5
-  _attackCooldown: 3
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 20

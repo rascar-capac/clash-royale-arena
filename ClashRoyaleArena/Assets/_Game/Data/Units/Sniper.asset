@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Sniper
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 6388195643548685973, guid: b6e4cab7bd1e8904db4f377e7a3b25b9, type: 3}
+  _animatorController: {fileID: 22100000, guid: 0ea07183a1f1ee04e880601f9ae4a459, type: 2}
   _summoningCost: 5
   _unitCount: 3
   _spawnSpreadRadius: 3
@@ -26,12 +27,10 @@ MonoBehaviour:
     m_Bits: 192
   _attackDistance: 45
   _attackDamage: 0
+  _attackPeriod: 10
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
-  _animatorController: {fileID: 22100000, guid: 0ea07183a1f1ee04e880601f9ae4a459, type: 2}
-  _attackPeriod: 5
-  _attackCooldown: 0
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 100

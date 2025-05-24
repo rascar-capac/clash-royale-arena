@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Goblin
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 7892303356189059233, guid: 5bf092647388c904cb62f33ce254133c, type: 3}
+  _animatorController: {fileID: 22100000, guid: 145aa6ebd4621204385f81d2d6feb463, type: 2}
   _summoningCost: 2
   _unitCount: 3
   _spawnSpreadRadius: 3
@@ -26,12 +27,10 @@ MonoBehaviour:
     m_Bits: 192
   _attackDistance: 0.5
   _attackDamage: 15
+  _attackPeriod: 3
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
-  _animatorController: {fileID: 22100000, guid: 145aa6ebd4621204385f81d2d6feb463, type: 2}
-  _attackPeriod: 3
-  _attackCooldown: 0
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 0

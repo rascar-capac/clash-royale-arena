@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Alchemist
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 6388195643548685973, guid: d923752d08817ce499caab4636dd3561, type: 3}
+  _animatorController: {fileID: 22100000, guid: f9874f47309fedd4f9a763273e4de3c2, type: 2}
   _summoningCost: 4
   _unitCount: 3
   _spawnSpreadRadius: 3
@@ -26,12 +27,10 @@ MonoBehaviour:
     m_Bits: 192
   _attackDistance: 20
   _attackDamage: 0
+  _attackPeriod: 3
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
-  _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
-  _attackPeriod: 3
-  _attackCooldown: 0
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 10
