@@ -25,24 +25,21 @@ public class TargetAttacker : MonoBehaviour
         _weapon.Initialize(data, ownerTeam);
     }
 
-    private void CheckDestinationUpdateTime()
+    private void CheckUpdateTime()
     {
         _updateTimer -= Time.deltaTime;
 
         while (_updateTimer < 0f)
         {
+            UpdateTarget();
+            AttackTargetIfCloseEnough();
             UpdateDestination();
         }
     }
 
-    private void UpdateDestination()
+    private void UpdateTarget()
     {
-        _updateTimer += _destinationUpdatePeriod;
-
-        if (_weapon.IsAttacking)
-        {
-            return;
-        }
+        _updateTimer += _destinationUpdatePeriod; //mettre en haut
 
         _target = _targetSelector.FindTarget();
         _targetIsUnit = _target != null;
@@ -51,12 +48,40 @@ public class TargetAttacker : MonoBehaviour
         {
             _target = TargetSelector.GetClosest(_enemyTeam.TowerList, transform.position);
         }
+    }
 
-        if (_target != null)
+    private void AttackTargetIfCloseEnough()
+    {
+        bool target_is_close_enough = _target != null && (_target.transform.position - transform.position).magnitude - _navMeshAgent.radius - GetTargetPivotToClosestPoint().magnitude < _attackDistance + _tolerance;
+
+        if (target_is_close_enough)
         {
-            Vector3 destination = FindNearestAttackSpot();
-            _navMeshAgent.SetDestination(destination);
+            if (!_weapon.IsAttacking || _weapon.Target != _target.gameObject)
+            {
+                _weapon.StartAttack(_target.gameObject);
+                _navMeshAgent.ResetPath();
+            }
         }
+        else
+        {
+            _weapon.StopAttack();
+        }
+    }
+
+    private void UpdateDestination()
+    {
+        if (_weapon.IsAttacking)
+        {
+            return;
+        }
+
+        if (_target == null)
+        {
+            return;
+        }
+
+        Vector3 destination = FindNearestAttackSpot();
+        _navMeshAgent.SetDestination(destination);
     }
 
     private Vector3 FindNearestAttackSpot()
@@ -76,34 +101,27 @@ public class TargetAttacker : MonoBehaviour
         return targetPivotToClosestPoint;
     }
 
-    private void AttackTargetIfCloseEnough()
+    private void UpdateAttackDirection()
     {
-        bool target_is_close_enough = _target != null && (_target.transform.position - transform.position).magnitude - _navMeshAgent.radius - GetTargetPivotToClosestPoint().magnitude < _attackDistance + _tolerance;
-
-        if (target_is_close_enough)
+        if (!_weapon.IsAttacking)
         {
-            Attack();
-            _navMeshAgent.ResetPath();
+            return;
         }
-        else
-        {
-            _weapon.StopAttack();
-        }
-    }
 
-    private void Attack()
-    {
+        if (_target == null)
+        {
+            return;
+        }
+
         Vector3 direction = (_target.transform.position - transform.position).normalized;
         direction.y = 0;
         transform.rotation = MathUtils.SmoothDamp(transform.rotation, Quaternion.LookRotation(direction), ref _deriv, _rotationCorrectionDuration);
-
-        _weapon.StartAttack(_target.gameObject);
     }
 
     private void Update()
     {
-        AttackTargetIfCloseEnough();
-        CheckDestinationUpdateTime();
+        CheckUpdateTime();
+        UpdateAttackDirection();
     }
 
     private void OnDrawGizmosSelected()

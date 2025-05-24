@@ -18,6 +18,7 @@ public abstract class AWeapon : MonoBehaviour
     private float _attackTimer;
 
     public bool IsAttacking => _isAttacking;
+    public GameObject Target => _target;
 
     public UnityEvent<GameObject> OnAttackTriggered => _onAttackTriggered;
     public UnityEvent<GameObject> OnAttackStarted => _onAttackStarted;
