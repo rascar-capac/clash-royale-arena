@@ -228,7 +228,7 @@ MonoBehaviour:
   _navMeshAgent: {fileID: 5175613196143369278}
   _targetSelector: {fileID: 4746575528368067361}
   _weapon: {fileID: 0}
-  _destinationUpdatePeriod: 0.1
+  _updatePeriod: 0.3
   _attackDistance: 0
   _tolerance: 0.1
   _rotationCorrectionDuration: 0.5

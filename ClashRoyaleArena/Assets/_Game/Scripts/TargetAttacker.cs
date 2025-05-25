@@ -7,7 +7,7 @@ public class TargetAttacker : MonoBehaviour
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private TargetSelector _targetSelector;
     [SerializeField] private AWeapon _weapon;
-    [SerializeField] private float _destinationUpdatePeriod = 0.1f;
+    [SerializeField] private float _updatePeriod = 0.1f;
     [SerializeField] private float _attackDistance = 0.5f;
     [SerializeField] private float _tolerance = 0.1f;
     [SerializeField] private float _rotationCorrectionDuration = 0.5f;
@@ -34,13 +34,13 @@ public class TargetAttacker : MonoBehaviour
             UpdateTarget();
             AttackTargetIfCloseEnough();
             UpdateDestination();
+
+            _updateTimer += _updatePeriod;
         }
     }
 
     private void UpdateTarget()
     {
-        _updateTimer += _destinationUpdatePeriod; //mettre en haut
-
         _target = _targetSelector.FindTarget();
         _targetIsUnit = _target != null;
 
