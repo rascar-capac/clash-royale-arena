@@ -104,7 +104,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4876736659436222082}
   - component: {fileID: 1322417750195131922}
-  - component: {fileID: 4746575528368067361}
   - component: {fileID: 5175613196143369278}
   - component: {fileID: 5193002191823359736}
   - component: {fileID: 7030640099112417917}
@@ -137,6 +136,7 @@ Transform:
   m_Children:
   - {fileID: 6325321976209933585}
   - {fileID: 4295994099110502250}
+  - {fileID: 8697084770891932136}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1322417750195131922
@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0bd5265fbfc53842b0a8e84a8bbea2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _targetSelector: {fileID: 4746575528368067361}
+  _targetSelector: {fileID: 6231339031035877053}
   _navMeshAgent: {fileID: 5175613196143369278}
   _targetAttacker: {fileID: 5193002191823359736}
   _collider: {fileID: 367737042512037444}
@@ -175,22 +175,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &4746575528368067361
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1585198796277986005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c85fd5d5337e2b49933c5e4f4ee40a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _detectionRadius: 0
-  _detectedLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!195 &5175613196143369278
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -226,7 +210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _navMeshAgent: {fileID: 5175613196143369278}
-  _targetSelector: {fileID: 4746575528368067361}
+  _targetSelector: {fileID: 6231339031035877053}
   _weapon: {fileID: 0}
   _updatePeriod: 0.3
   _attackDistance: 0
@@ -714,3 +698,74 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _compensatesAllParents: 1
+--- !u!1 &7723925787244260519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8697084770891932136}
+  - component: {fileID: 6231339031035877053}
+  - component: {fileID: 1094183858592493470}
+  m_Layer: 10
+  m_Name: TargetSelector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8697084770891932136
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7723925787244260519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4876736659436222082}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6231339031035877053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7723925787244260519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c85fd5d5337e2b49933c5e4f4ee40a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _detectionRadius: 0
+  _detectedLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _sphereCollider: {fileID: 1094183858592493470}
+--- !u!135 &1094183858592493470
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7723925787244260519}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 192
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.00001
+  m_Center: {x: 0, y: 0, z: 0}
