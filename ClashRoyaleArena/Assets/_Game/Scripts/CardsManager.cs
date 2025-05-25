@@ -54,9 +54,9 @@ public class CardsManager : MonoBehaviour
 
     public bool TryDraw()
     {
-        if (Deck.CanPop() && Hand.CanAdd())
+        if (Hand.CanAdd())
         {
-            Hand.Add(Deck.Pop());
+            Hand.Add(Deck.PickNextCard());
 
             return true;
         }
@@ -68,7 +68,9 @@ public class CardsManager : MonoBehaviour
     {
         _summoningPointsManager.Spend(data.SummoningCost);
         _playerTeam.SpawnUnitGroupInArena(data, position);
+        UnitData cardPlayed = Hand.Content[index];
         Hand.Remove(index);
+        Deck.Add(cardPlayed);
         TryDraw();
     }
 

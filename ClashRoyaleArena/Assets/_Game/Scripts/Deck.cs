@@ -3,38 +3,34 @@ using UnityEngine;
 
 public class Deck
 {
-    public List<UnitData> Content { get; }
+    private readonly List<UnitData> _content;
+    private UnitData _nextCard;
 
     public Deck(List<UnitData> content)
     {
-        Content = content;
-        Shuffle();
+        _content = content;
+        _nextCard = GetRandom();
     }
 
-    public UnitData Pop()
+    public UnitData PickNextCard()
     {
-        if (CanPop())
-        {
-            UnitData data = Content[^1];
-            Content.RemoveAt(Content.Count - 1);
+        UnitData pickedCard = _nextCard;
+        _content.Remove(pickedCard);
+        _nextCard = GetRandom();
 
-            return data;
-        }
-
-        return null;
+        return pickedCard;
     }
 
-    public bool CanPop()
+    public void Add(UnitData data)
     {
-        return Content.Count > 0;
+        _content.Add(data);
     }
 
-    private void Shuffle()
+    private UnitData GetRandom()
     {
-        for (int dataIndex = 0; dataIndex < Content.Count; dataIndex++)
-        {
-            int index = Random.Range(dataIndex, Content.Count);
-            (Content[dataIndex], Content[index]) = (Content[index], Content[dataIndex]);
-        }
+        int randomIndex = Random.Range(0, _content.Count);
+        UnitData data = _content[randomIndex];
+
+        return data;
     }
 }
