@@ -25,7 +25,7 @@ public class TargetSelector : MonoBehaviour
 
         if (Physics.OverlapSphereNonAlloc(transform.position, _detectionRadius, _colliders, _detectedLayers) > 0)
         {
-            return GetClosest(_colliders.Where(collider => collider != null && _enemyTeam.Units.Any(unit => unit.gameObject == collider.gameObject)), transform.position);
+            return GetClosest(_colliders.Where(collider => collider != null && collider.TryGetComponent(out Unit unit) && unit.OwningTeam == _enemyTeam), transform.position);
         }
 
         return null;
