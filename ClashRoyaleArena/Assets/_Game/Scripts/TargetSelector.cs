@@ -6,10 +6,9 @@ public class TargetSelector : MonoBehaviour
 {
     [SerializeField] private float _detectionRadius = 5f;
     [SerializeField] private LayerMask _detectedLayers = ~0;
-    [SerializeField] private SphereCollider _sphereCollider;
 
     private TeamManager _enemyTeam;
-    private readonly List<Collider> _enemyUnitsInRange = new();
+    private Collider[] _colliders;
 
     public float DetectionRadius => _detectionRadius;
 
@@ -18,12 +17,18 @@ public class TargetSelector : MonoBehaviour
         _detectionRadius = detectionRadius;
         _detectedLayers = detectedLayers;
         _enemyTeam = enemyTeam;
-        _sphereCollider.radius = _detectionRadius;
     }
 
     public Collider FindTarget()
     {
-        return GetClosest(_enemyUnitsInRange, transform.position);
+        _colliders = new Collider[100];
+
+        if (Physics.OverlapSphereNonAlloc(transform.position, _detectionRadius, _colliders, _detectedLayers) > 0)
+        {
+            return GetClosest(_colliders.Where(collider => collider != null && collider.TryGetComponent(out Unit unit) && unit.OwningTeam == _enemyTeam), transform.position);
+        }
+
+        return null;
     }
 
     public static Collider GetClosest(IEnumerable<Collider> colliders, Vector3 origin)
@@ -43,29 +48,5 @@ public class TargetSelector : MonoBehaviour
         }
 
         return closest;
-    }
-
-    private void OnTriggerEnter(Collider collider)
-    {
-        if (collider.TryGetComponent(out Unit unit) && unit.OwningTeam == _enemyTeam)
-        {
-            _enemyUnitsInRange.Add(collider);
-            unit.OnDead.AddListener(Unit_OnDead);
-        }
-    }
-
-    private void OnTriggerExit(Collider collider)
-    {
-        if (collider.TryGetComponent(out Unit unit) && unit.OwningTeam == _enemyTeam)
-        {
-            _enemyUnitsInRange.Remove(collider);
-            unit.OnDead.RemoveListener(Unit_OnDead);
-        }
-    }
-
-    private void Unit_OnDead(Unit unit)
-    {
-        _enemyUnitsInRange.Remove(unit.GetComponent<Collider>());
-        unit.OnDead.RemoveListener(Unit_OnDead);
     }
 }
