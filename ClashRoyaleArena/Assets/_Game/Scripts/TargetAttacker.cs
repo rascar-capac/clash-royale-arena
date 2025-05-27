@@ -95,6 +95,13 @@ public class TargetAttacker : MonoBehaviour
 
     private Vector3 FindNearestAttackSpot()
     {
+        Vector3 targetPivotToClosestPoint = GetTargetPivotToClosestPoint();
+
+        if ((transform.position - _target.transform.position).sqrMagnitude < Mathf.Pow(_navMeshAgent.radius + _attackDistance, 2) + targetPivotToClosestPoint.sqrMagnitude)
+        {
+            return transform.position;
+        }
+
         Vector3 direction = (transform.position - _target.transform.position).normalized;
         direction.y = 0;
 
