@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class Unit : MonoBehaviour
 {
+    [SerializeField] private UnitData _data;
     [SerializeField] private TargetSelector _targetSelector;
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private TargetAttacker _targetAttacker;
@@ -17,7 +18,7 @@ public class Unit : MonoBehaviour
 
     [SerializeField] private UnityEvent _onInitialized = new();
 
-    public UnitData Data { get; private set; }
+    public UnitData Data => _data;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public TeamManager OwningTeam { get; private set; }
 
@@ -26,32 +27,42 @@ public class Unit : MonoBehaviour
 
     public void Initialize(UnitData data, TeamManager owningTeam, TeamManager enemyTeam)
     {
-        Data = data;
+        if (_data == null)
+        {
+            _data = data;
+        }
+
         OwningTeam = owningTeam;
 
-        _animator.runtimeAnimatorController = Data.AnimatorController;
-        _animator.Play(0, -1, Random.value);
-        _animator.SetFloat("walkingSpeedMultiplier", Data.MetersPerSecond * Data.MovingSpeedToAnimationRatio);
+        if (_animator != null)
+        {
+            _animator.runtimeAnimatorController = _data.AnimatorController;
+            _animator.Play(0, -1, Random.value);
+            _animator.SetFloat("walkingSpeedMultiplier", _data.MetersPerSecond * _data.MovingSpeedToAnimationRatio);
+        }
 
-        _targetSelector.Initialize(Data.DetectionRadius, Data.AttackableLayers, enemyTeam);
+        _targetSelector.Initialize(_data.DetectionRadius, _data.AttackableLayers, enemyTeam);
 
-        NavMeshBuildSettings navMeshSettings = NavMesh.GetSettingsByIndex(Data.AgentTypeIndex);
+        NavMeshBuildSettings navMeshSettings = NavMesh.GetSettingsByIndex(_data.AgentTypeIndex);
         _navMeshAgent.agentTypeID = navMeshSettings.agentTypeID;
-        _navMeshAgent.speed = Data.MetersPerSecond;
+        _navMeshAgent.speed = _data.MetersPerSecond;
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(Data, owningTeam, enemyTeam);
+        _targetAttacker.Initialize(_data, owningTeam, enemyTeam);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;
         _collider.center = _collider.height * 0.5f * Vector3.up;
 
-        _health.Initialize(Data.HealthAmount);
+        if (_health != null)
+        {
+            _health.Initialize(_data.HealthAmount);
+        }
 
         _gaugeImage.color = owningTeam.TeamColor;
 
-        gameObject.name = Data.name;
+        gameObject.name = _data.name;
 
         _onInitialized.Invoke();
     }
@@ -72,6 +83,9 @@ public class Unit : MonoBehaviour
 
     private void Awake()
     {
-        _death.OnDead.AddListener(Death_OnDead);
+        if (_death != null)
+        {
+            _death.OnDead.AddListener(Death_OnDead);
+        }
     }
 }

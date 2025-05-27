@@ -22,7 +22,11 @@ public class TargetAttacker : MonoBehaviour
     {
         _attackDistance = data.AttackDistance;
         _enemyTeam = enemyTeam;
-        _weapon.Initialize(data, ownerTeam);
+
+        if (_weapon != null)
+        {
+            _weapon.Initialize(data, ownerTeam);
+        }
     }
 
     private void CheckUpdateTime()
@@ -52,6 +56,11 @@ public class TargetAttacker : MonoBehaviour
 
     private void AttackTargetIfCloseEnough()
     {
+        if (_weapon == null)
+        {
+            return;
+        }
+
         bool target_is_close_enough = _target != null && (_target.transform.position - transform.position).magnitude - _navMeshAgent.radius - GetTargetPivotToClosestPoint().magnitude < _attackDistance + _tolerance;
 
         if (target_is_close_enough)
@@ -70,7 +79,7 @@ public class TargetAttacker : MonoBehaviour
 
     private void UpdateDestination()
     {
-        if (_weapon.IsAttacking)
+        if (_weapon != null && _weapon.IsAttacking)
         {
             return;
         }
@@ -103,7 +112,7 @@ public class TargetAttacker : MonoBehaviour
 
     private void UpdateAttackDirection()
     {
-        if (!_weapon.IsAttacking)
+        if (_weapon != null && !_weapon.IsAttacking)
         {
             return;
         }
