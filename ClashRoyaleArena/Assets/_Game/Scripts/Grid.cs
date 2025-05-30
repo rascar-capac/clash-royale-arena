@@ -6,7 +6,7 @@ public class Grid
     private readonly int _widthCount;
     private readonly int _heightCount;
     private readonly int _cellSize;
-    private readonly Dictionary<TeamManager, List<Unit>>[,] _cells;
+    private readonly Dictionary<TeamManager, LinkedList<Unit>>[,] _cells;
 
     // public int WidthCount => _widthCount;
     // public int HeightCount => _heightCount;
@@ -18,7 +18,7 @@ public class Grid
         _widthCount = widthCount;
         _heightCount = heightCount;
         _cellSize = cellSize;
-        _cells = new Dictionary<TeamManager, List<Unit>>[_widthCount, _heightCount];
+        _cells = new Dictionary<TeamManager, LinkedList<Unit>>[_widthCount, _heightCount];
 
         Clear(teams);
     }
@@ -44,7 +44,7 @@ public class Grid
         int cellX = (int)(unit.transform.position.x / _cellSize);
         int cellY = (int)(unit.transform.position.z / _cellSize);
 
-        _cells[cellX, cellY][unit.OwningTeam].Add(unit);
+        _cells[cellX, cellY][unit.OwningTeam].AddFirst(unit);
 
         unit.CellCoordinates = (cellX, cellY);
     }
