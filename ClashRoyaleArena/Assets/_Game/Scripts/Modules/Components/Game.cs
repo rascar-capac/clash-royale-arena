@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 public class Game : Singleton<Game>
 {
     [SerializeField] private List<AGameEndCondition> _gameEndConditionList;
+    [SerializeField] private TeamManager[] _teams;
+    [SerializeField] private float _updatePeriod = 0.3f;
 
     [SerializeField] private UnityEvent _onGameStarted = new();
     [SerializeField] private UnityEvent<bool> _onGameEnded = new();
@@ -45,11 +47,18 @@ public class Game : Singleton<Game>
 
         _onGameStarted.Invoke();
         // TODO: improve
-        _grid = new(5, 11, 10, FindObjectsByType<TeamManager>(FindObjectsSortMode.None));
+        _grid = new(5, 11, 10, FindObjectsByType<TeamManager>(FindObjectsSortMode.None), _updatePeriod);
     }
 
     private void Update()
     {
         _onGameTicked.Invoke();
+
+        foreach (TeamManager team in _teams)
+        {
+            team.UpdateUnitCells();
+        }
+
+        _grid.Update();
     }
 }
