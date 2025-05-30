@@ -200,7 +200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _autoAttacks: 0
-  _onAttackOnce:
+  _onAttackTriggered:
     m_PersistentCalls:
       m_Calls: []
   _onAttackStarted:
@@ -213,7 +213,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _damageSource: {fileID: 8811081162819530060}
-  _attackIsAOE: 0
 --- !u!114 &8811081162819530060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,6 +228,9 @@ MonoBehaviour:
   _damageAmount: 1
   _damageableTargets: []
   _damageableTags: []
+  _damageableLayers:
+    serializedVersion: 2
+    m_Bits: 192
   _startsOnAwake: 0
   _damagePeriod: 0
   _damageRadius: 0

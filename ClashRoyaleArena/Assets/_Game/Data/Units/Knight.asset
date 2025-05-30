@@ -22,9 +22,7 @@ MonoBehaviour:
   _metersPerSecond: 1.5
   _movingSpeedToAnimationRatio: 0.6666667
   _detectionRadius: 5
-  _attackableLayers:
-    serializedVersion: 2
-    m_Bits: 192
+  _rushesTower: 0
   _attackDistance: 0.5
   _attackDamage: 5
   _attackPeriod: 2

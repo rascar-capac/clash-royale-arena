@@ -105,6 +105,8 @@ public class TeamManager : MonoBehaviour
 
         Instantiate(_spawnParticles, unit.transform.position, Quaternion.identity);
 
+        Game.Instance.Grid.Add(unit);
+
         return unit;
     }
 

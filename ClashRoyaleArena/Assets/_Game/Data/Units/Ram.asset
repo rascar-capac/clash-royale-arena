@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ram
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 1331011328961297206, guid: c36e660a9407727499c311f2be458da3, type: 3}
+  _animatorController: {fileID: 22100000, guid: 0540094eb7dbfcb4b84928ed4412321f, type: 2}
   _summoningCost: 2
   _unitCount: 1
   _spawnSpreadRadius: 3
@@ -21,23 +22,19 @@ MonoBehaviour:
   _metersPerSecond: 1
   _movingSpeedToAnimationRatio: 0.6666667
   _detectionRadius: 15
-  _attackableLayers:
-    serializedVersion: 2
-    m_Bits: 128
+  _rushesTower: 1
   _attackDistance: 10
   _attackDamage: 1
+  _attackPeriod: 1
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 0
-  _animatorController: {fileID: 22100000, guid: 0540094eb7dbfcb4b84928ed4412321f, type: 2}
-  _attackPeriod: 1
-  _attackCooldown: 0
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 0
   _projectilesDamage: 0
-  _projectilesDamageRadius: 0
-  _projectilesAreAOE: 0
-  _projectilesLifetime: 0
   _projectilesDamagePeriod: 0
+  _projectilesAreAOE: 0
+  _projectilesDamageRadius: 0
+  _projectilesLifetime: 0
   _projectilesCurveMultiplier: 0

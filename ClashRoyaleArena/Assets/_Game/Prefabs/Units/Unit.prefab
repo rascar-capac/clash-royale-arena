@@ -151,6 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0bd5265fbfc53842b0a8e84a8bbea2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _data: {fileID: 0}
   _targetSelector: {fileID: 4746575528368067361}
   _navMeshAgent: {fileID: 5175613196143369278}
   _targetAttacker: {fileID: 5193002191823359736}
@@ -188,9 +189,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _detectionRadius: 0
-  _detectedLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!195 &5175613196143369278
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -299,6 +297,7 @@ MonoBehaviour:
   _minHealth: 0
   _maxHealth: 20
   _effectsHandler: {fileID: 2177068691079288807}
+  _collider: {fileID: 367737042512037444}
   _onInitialized:
     m_PersistentCalls:
       m_Calls:

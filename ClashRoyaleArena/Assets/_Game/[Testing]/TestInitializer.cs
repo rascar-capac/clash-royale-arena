@@ -5,7 +5,7 @@ public class TestInitializer : MonoBehaviour
     [SerializeField] private TeamManager _owningTeam;
     [SerializeField] private TeamManager _enemyTeam;
 
-    private void Awake()
+    private void Start()
     {
         Unit[] units = GetComponentsInChildren<Unit>();
 
@@ -13,6 +13,7 @@ public class TestInitializer : MonoBehaviour
         {
             unit.Initialize(null, _owningTeam, _enemyTeam);
             unit.SetAsDummy(false);
+            Game.Instance.Grid.Add(unit);
         }
     }
 }

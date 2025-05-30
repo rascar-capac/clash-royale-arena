@@ -1,15 +1,20 @@
 using System.Collections.Generic;
+using Rascar.Toolbox;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-public class Game : MonoBehaviour
+public class Game : Singleton<Game>
 {
     [SerializeField] private List<AGameEndCondition> _gameEndConditionList;
 
     [SerializeField] private UnityEvent _onGameStarted = new();
     [SerializeField] private UnityEvent<bool> _onGameEnded = new();
     [SerializeField] private UnityEvent _onGameTicked = new();
+
+    private Grid _grid;
+
+    public Grid Grid => _grid;
 
     public UnityEvent OnGameStarted => _onGameStarted;
     public UnityEvent<bool> OnGameEnded => _onGameEnded;
@@ -31,7 +36,7 @@ public class Game : MonoBehaviour
         EndGame(gameIsWon);
     }
 
-    private void Awake()
+    protected override void Awake()
     {
         foreach (AGameEndCondition condition in _gameEndConditionList)
         {
@@ -39,6 +44,8 @@ public class Game : MonoBehaviour
         }
 
         _onGameStarted.Invoke();
+        // TODO: improve
+        _grid = new(5, 11, 10);
     }
 
     private void Update()

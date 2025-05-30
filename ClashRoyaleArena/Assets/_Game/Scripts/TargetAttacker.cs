@@ -13,15 +13,17 @@ public class TargetAttacker : MonoBehaviour
     [SerializeField] private float _rotationCorrectionDuration = 0.5f;
 
     private TeamManager _enemyTeam;
+    private Unit _unit;
     private float _updateTimer;
     private Collider _target;
     private bool _targetIsUnit;
     private Quaternion _deriv = default;
 
-    public void Initialize(UnitData data, TeamManager ownerTeam, TeamManager enemyTeam)
+    public void Initialize(UnitData data, TeamManager ownerTeam, TeamManager enemyTeam, Unit unit)
     {
         _attackDistance = data.AttackDistance;
         _enemyTeam = enemyTeam;
+        _unit = unit;
 
         if (_weapon != null)
         {
@@ -35,6 +37,7 @@ public class TargetAttacker : MonoBehaviour
 
         while (_updateTimer < 0f)
         {
+            UpdateGridCell();
             UpdateTarget();
             AttackTargetIfCloseEnough();
             UpdateDestination();
@@ -43,15 +46,15 @@ public class TargetAttacker : MonoBehaviour
         }
     }
 
+    private void UpdateGridCell()
+    {
+        Game.Instance.Grid.Move(_unit);
+    }
+
     private void UpdateTarget()
     {
+        //targetIsUnit not assigned anymore
         _target = _targetSelector.FindTarget();
-        _targetIsUnit = _target != null;
-
-        if (!_targetIsUnit)
-        {
-            _target = TargetSelector.GetClosest(_enemyTeam.TowerList, transform.position);
-        }
     }
 
     private void AttackTargetIfCloseEnough()

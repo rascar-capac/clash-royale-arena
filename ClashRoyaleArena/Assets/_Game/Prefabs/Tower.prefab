@@ -130,6 +130,7 @@ MonoBehaviour:
   _minHealth: 0
   _maxHealth: 100
   _effectsHandler: {fileID: 8333843950439544442}
+  _collider: {fileID: 8628864186513874218}
   _onInitialized:
     m_PersistentCalls:
       m_Calls:

@@ -29,7 +29,7 @@ public class Projectile : MonoBehaviour
 
     public void Initialize(UnitData data, TeamManager ownerTeam, GameObject target)
     {
-        _damageSource.Initialize(data.AttackableLayers, data.ProjectilesDamage,
+        _damageSource.Initialize(data.ProjectilesDamage,
             data.ProjectilesDamagePeriod, data.ProjectilesDamageRadius, teamToAvoid: data.FriendlyAttack ? null : ownerTeam, data.EffectToDurationMap);
 
         if (!data.ProjectilesAreAOE)

@@ -19,7 +19,7 @@ public class UnitData : ScriptableObject
     [Header("Attack")]
     [SerializeField] private float _detectionRadius;
     // TODO: replace with proper strategy enum
-    [SerializeField] private LayerMask _attackableLayers;
+    [SerializeField] private bool _rushesTower;
     [SerializeField] private float _attackDistance;
     [SerializeField] private float _attackDamage;
     [SerializeField] private float _attackPeriod;
@@ -48,7 +48,7 @@ public class UnitData : ScriptableObject
     public float MovingSpeedToAnimationRatio => _movingSpeedToAnimationRatio;
 
     public float DetectionRadius => _detectionRadius;
-    public LayerMask AttackableLayers => _attackableLayers;
+    public bool RushesTower => _rushesTower;
     public float AttackDistance => _attackDistance;
     public float AttackDamage => _attackDamage;
     public float AttackPeriod => _attackPeriod;

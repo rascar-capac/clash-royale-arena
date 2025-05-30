@@ -58,6 +58,7 @@ MonoBehaviour:
     _maxValue: 30
   _dustFxPrefab: {fileID: 198146752706458318, guid: a9002ba9ab61fef4cb7818c112fd328a, type: 3}
   _impactFxPrefab: {fileID: 198146752706458318, guid: 3c37df613828bd847b4630323b9ccd83, type: 3}
+  _impactFxIsOnTheGround: 0
 --- !u!114 &8808148261476284844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75,7 +76,7 @@ MonoBehaviour:
   _damageableTags: []
   _damageableLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 192
   _startsOnAwake: 0
   _damagePeriod: 0
   _damageRadius: 0

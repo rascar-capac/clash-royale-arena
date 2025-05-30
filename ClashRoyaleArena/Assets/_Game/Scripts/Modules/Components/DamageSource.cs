@@ -29,10 +29,9 @@ public class DamageSource : MonoBehaviour
 
     public UnityEvent OnDamageDealt => _onDamageDealt;
 
-    public void Initialize(LayerMask damageableLayers, float damageAmount, float damagePeriod,
+    public void Initialize(float damageAmount, float damagePeriod,
         float damageRadius, TeamManager teamToAvoid, SerializableDictionary<EEffectType, float> effectToDurationMap)
     {
-        _damageableLayers = damageableLayers;
         _damageAmount = damageAmount;
         _damagePeriod = damagePeriod;
         _damageRadius = damageRadius;

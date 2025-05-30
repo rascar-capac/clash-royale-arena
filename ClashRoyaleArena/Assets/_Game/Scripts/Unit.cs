@@ -18,8 +18,12 @@ public class Unit : MonoBehaviour
 
     [SerializeField] private UnityEvent _onInitialized = new();
 
+    private (int, int) _cellCoordinates;
+
     public UnitData Data => _data;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
+    public Collider Collider => _collider;
+    public (int x, int y) CellCoordinates { get => _cellCoordinates; set => _cellCoordinates = value; }
     public TeamManager OwningTeam { get; private set; }
 
     public UnityEvent OnInitialized => _onInitialized;
@@ -41,7 +45,7 @@ public class Unit : MonoBehaviour
             _animator.SetFloat("walkingSpeedMultiplier", _data.MetersPerSecond * _data.MovingSpeedToAnimationRatio);
         }
 
-        _targetSelector.Initialize(_data.DetectionRadius, _data.AttackableLayers, enemyTeam);
+        _targetSelector.Initialize(_data.DetectionRadius, _data.RushesTower, enemyTeam, this);
 
         NavMeshBuildSettings navMeshSettings = NavMesh.GetSettingsByIndex(_data.AgentTypeIndex);
         _navMeshAgent.agentTypeID = navMeshSettings.agentTypeID;
@@ -49,7 +53,7 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(_data, owningTeam, enemyTeam);
+        _targetAttacker.Initialize(_data, owningTeam, enemyTeam, this);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;

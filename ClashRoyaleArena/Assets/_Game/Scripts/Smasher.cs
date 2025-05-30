@@ -8,7 +8,7 @@ public class Smasher : AWeapon
     {
         base.Initialize(data, ownerTeam);
 
-        _damageSource.Initialize(_data.AttackableLayers, _data.AttackDamage, _data.AttackIsAnimationDriven ? 0f : _data.AttackPeriod,
+        _damageSource.Initialize(_data.AttackDamage, _data.AttackIsAnimationDriven ? 0f : _data.AttackPeriod,
             _data.AttackDistance, teamToAvoid: _data.FriendlyAttack ? null : _ownerTeam, _data.EffectToDurationMap);
     }
 
