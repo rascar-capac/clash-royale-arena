@@ -25,7 +25,6 @@ public class Unit : MonoBehaviour
     public Collider Collider => _collider;
     public (int x, int y) CellCoordinates { get => _cellCoordinates; set => _cellCoordinates = value; }
     public TeamManager OwningTeam { get; private set; }
-    public TargetAttacker TargetAttacker => _targetAttacker;
 
     public UnityEvent OnInitialized => _onInitialized;
     public UnityEvent<Unit> OnDead { get; } = new();
@@ -54,7 +53,7 @@ public class Unit : MonoBehaviour
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;
 
-        _targetAttacker.Initialize(_data, owningTeam);
+        _targetAttacker.Initialize(_data, owningTeam, enemyTeam, this);
 
         _collider.radius = navMeshSettings.agentRadius;
         _collider.height = navMeshSettings.agentHeight;

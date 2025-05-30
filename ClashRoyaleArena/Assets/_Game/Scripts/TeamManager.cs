@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -20,21 +21,12 @@ public class TeamManager : MonoBehaviour
     private List<UnitGroup> _unitGroupList = new();
     private Bounds _spawnZoneBounds;
 
+    public IEnumerable<UnitGroup> UnitGroups => _unitGroupList;
+    public IEnumerable<Unit> Units => UnitGroups.SelectMany(group => group.UnitList);
     public IEnumerable<Collider> TowerList => _towerList;
     public Color TeamColor => _teamColor;
 
     public UnityEvent OnAllTowersDestroyed { get; } = new();
-
-    public void UpdateUnitCells()
-    {
-        foreach (UnitGroup group in _unitGroupList)
-        {
-            foreach (Unit unit in group.UnitList)
-            {
-                Game.Instance.Grid.Move(unit);
-            }
-        }
-    }
 
     public void SpawnUnitGroupInArena(UnitData data, Vector3 position)
     {

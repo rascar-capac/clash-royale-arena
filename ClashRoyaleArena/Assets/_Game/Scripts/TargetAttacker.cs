@@ -7,17 +7,23 @@ public class TargetAttacker : MonoBehaviour
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private TargetSelector _targetSelector;
     [SerializeField] private AWeapon _weapon;
+    [SerializeField] private float _updatePeriod = 0.1f;
     [SerializeField] private float _attackDistance = 0.5f;
     [SerializeField] private float _tolerance = 0.1f;
     [SerializeField] private float _rotationCorrectionDuration = 0.5f;
 
+    private TeamManager _enemyTeam;
+    private Unit _unit;
+    private float _updateTimer;
     private Collider _target;
     private bool _targetIsUnit;
     private Quaternion _deriv = default;
 
-    public void Initialize(UnitData data, TeamManager ownerTeam)
+    public void Initialize(UnitData data, TeamManager ownerTeam, TeamManager enemyTeam, Unit unit)
     {
         _attackDistance = data.AttackDistance;
+        _enemyTeam = enemyTeam;
+        _unit = unit;
 
         if (_weapon != null)
         {
@@ -25,12 +31,30 @@ public class TargetAttacker : MonoBehaviour
         }
     }
 
-    public void UpdateTarget()
+    private void CheckUpdateTime()
+    {
+        _updateTimer -= Time.deltaTime;
+
+        while (_updateTimer < 0f)
+        {
+            UpdateGridCell();
+            UpdateTarget();
+            AttackTargetIfCloseEnough();
+            UpdateDestination();
+
+            _updateTimer += _updatePeriod;
+        }
+    }
+
+    private void UpdateGridCell()
+    {
+        Game.Instance.Grid.Move(_unit);
+    }
+
+    private void UpdateTarget()
     {
         //targetIsUnit not assigned anymore
         _target = _targetSelector.FindTarget();
-        AttackTargetIfCloseEnough();
-        UpdateDestination();
     }
 
     private void AttackTargetIfCloseEnough()
@@ -96,7 +120,7 @@ public class TargetAttacker : MonoBehaviour
         return targetPivotToClosestPoint;
     }
 
-    public void UpdateAttackDirection()
+    private void UpdateAttackDirection()
     {
         if (_weapon != null && !_weapon.IsAttacking)
         {
@@ -111,6 +135,12 @@ public class TargetAttacker : MonoBehaviour
         Vector3 direction = (_target.transform.position - transform.position).normalized;
         direction.y = 0;
         transform.rotation = MathUtils.SmoothDamp(transform.rotation, Quaternion.LookRotation(direction), ref _deriv, _rotationCorrectionDuration);
+    }
+
+    private void Update()
+    {
+        CheckUpdateTime();
+        UpdateAttackDirection();
     }
 
     private void OnDrawGizmosSelected()
