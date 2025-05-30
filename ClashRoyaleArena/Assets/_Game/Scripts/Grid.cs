@@ -6,30 +6,35 @@ public class Grid
     private readonly int _widthCount;
     private readonly int _heightCount;
     private readonly int _cellSize;
-    private readonly List<Unit>[,] _cells;
+    private readonly Dictionary<TeamManager, List<Unit>>[,] _cells;
 
     // public int WidthCount => _widthCount;
     // public int HeightCount => _heightCount;
     // public int CellSize => _cellSize;
     // public List<Unit>[,] Cells => _cells;
 
-    public Grid(int widthCount, int heightCount, int cellSize)
+    public Grid(int widthCount, int heightCount, int cellSize, TeamManager[] teams)
     {
         _widthCount = widthCount;
         _heightCount = heightCount;
         _cellSize = cellSize;
-        _cells = new List<Unit>[_widthCount, _heightCount];
+        _cells = new Dictionary<TeamManager, List<Unit>>[_widthCount, _heightCount];
 
-        Clear();
+        Clear(teams);
     }
 
-    public void Clear()
+    public void Clear(TeamManager[] teams)
     {
         for (int x = 0; x < _widthCount; x++)
         {
             for (int y = 0; y < _heightCount; y++)
             {
                 _cells[x, y] = new();
+
+                foreach (TeamManager team in teams)
+                {
+                    _cells[x, y].Add(team, new());
+                }
             }
         }
     }
@@ -39,7 +44,7 @@ public class Grid
         int cellX = (int)(unit.transform.position.x / _cellSize);
         int cellY = (int)(unit.transform.position.z / _cellSize);
 
-        _cells[cellX, cellY].Add(unit);
+        _cells[cellX, cellY][unit.OwningTeam].Add(unit);
 
         unit.CellCoordinates = (cellX, cellY);
     }
@@ -54,7 +59,7 @@ public class Grid
             return;
         }
 
-        _cells[unit.CellCoordinates.x, unit.CellCoordinates.y].Remove(unit);
+        _cells[unit.CellCoordinates.x, unit.CellCoordinates.y][unit.OwningTeam].Remove(unit);
 
         Add(unit);
     }
@@ -73,10 +78,9 @@ public class Grid
                 if (nearbyCellX > -1 && nearbyCellX < _widthCount
                     && nearbyCellY > -1 && nearbyCellY < _heightCount)
                 {
-                    foreach (Unit unit in _cells[nearbyCellX, nearbyCellY])
+                    foreach (Unit unit in _cells[nearbyCellX, nearbyCellY][enemyTeam])
                     {
-                        if ((unit.transform.position - unitPosition).sqrMagnitude < Mathf.Pow(detectionRadius, 2f)
-                            && unit.OwningTeam == enemyTeam)
+                        if ((unit.transform.position - unitPosition).sqrMagnitude < Mathf.Pow(detectionRadius, 2f))
                         {
                             adjacentEnemies.Add(unit);
                         }

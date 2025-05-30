@@ -45,7 +45,7 @@ public class Game : Singleton<Game>
 
         _onGameStarted.Invoke();
         // TODO: improve
-        _grid = new(5, 11, 10);
+        _grid = new(5, 11, 10, FindObjectsByType<TeamManager>(FindObjectsSortMode.None));
     }
 
     private void Update()
