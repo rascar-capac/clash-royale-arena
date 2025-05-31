@@ -8,7 +8,7 @@ public class TargetSelector : MonoBehaviour
     private bool _rushesTower;
     private TeamManager _enemyTeam;
     private Unit _unit;
-    private readonly List<Collider> _candidates = new();
+    private readonly List<Health> _candidates = new();
 
     public float DetectionRadius => _detectionRadius;
 
@@ -20,7 +20,7 @@ public class TargetSelector : MonoBehaviour
         _unit = unit;
     }
 
-    public Collider FindTarget()
+    public Health FindTarget()
     {
         _candidates.Clear();
 
@@ -34,19 +34,19 @@ public class TargetSelector : MonoBehaviour
         return GetClosest(_candidates, transform.position);
     }
 
-    private static Collider GetClosest(IEnumerable<Collider> colliders, Vector3 origin)
+    private static Health GetClosest(IEnumerable<Health> targets, Vector3 origin)
     {
         float minSqrDistance = float.MaxValue;
-        Collider closest = null;
+        Health closest = null;
 
-        foreach (Collider collider in colliders)
+        foreach (Health health in targets)
         {
-            float sqrDistance = (collider.transform.position - origin).sqrMagnitude;
+            float sqrDistance = (health.transform.position - origin).sqrMagnitude;
 
             if (sqrDistance < minSqrDistance)
             {
                 minSqrDistance = sqrDistance;
-                closest = collider;
+                closest = health;
             }
         }
 

@@ -19,19 +19,19 @@ public class UnitAnimatorHandler : MonoBehaviour
         _weapon.TriggerEffect();
     }
 
-    private void Weapon_OnAttackTriggered(GameObject _)
+    private void Weapon_OnAttackTriggered(Health _)
     {
         _attackEffectTriggerCount = 0;
         _animator.SetTrigger("triggerAttack");
     }
 
-    private void Weapon_OnAttackStarted(GameObject _)
+    private void Weapon_OnAttackStarted(Health _)
     {
         _attackEffectTriggerCount = 0;
         _animator.SetBool("attacking", true);
     }
 
-    private void Weapon_OnAttackStopped(GameObject _)
+    private void Weapon_OnAttackStopped(Health _)
     {
         _attackEffectTriggerCount = 0;
         _animator.SetBool("attacking", false);

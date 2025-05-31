@@ -8,7 +8,7 @@ using UnityEngine.Events;
 public class DamageSource : MonoBehaviour
 {
     [SerializeField] private float _damageAmount = 1f;
-    [SerializeField] private List<GameObject> _damageableTargets;
+    [SerializeField] private List<Health> _damageableTargets;
     [SerializeField] private List<string> _damageableTags;
     [SerializeField] private LayerMask _damageableLayers;
     [Space]
@@ -39,18 +39,18 @@ public class DamageSource : MonoBehaviour
         _effectToDurationMap = effectToDurationMap;
     }
 
-    public bool TryDealDamageInstant(GameObject gameObject)
+    public bool TryDealDamageInstant(Health target)
     {
-        if (gameObject == null)
+        if (target == null)
         {
             DealDamageInArea();
 
             return true;
         }
 
-        if (GameObjectHasDamageableHealth(gameObject, out Health health))
+        if (GameObjectHasDamageableHealth(target))
         {
-            DealDamage(health);
+            DealDamage(target);
 
             return true;
         }
@@ -63,7 +63,7 @@ public class DamageSource : MonoBehaviour
         TryDealDamageInstant(null);
     }
 
-    public bool TryStartDealingDamage(GameObject gameObject)
+    public bool TryStartDealingDamage(Health target)
     {
         if (gameObject == null)
         {
@@ -72,15 +72,15 @@ public class DamageSource : MonoBehaviour
             return true;
         }
 
-        if (GameObjectHasDamageableHealth(gameObject, out Health health))
+        if (GameObjectHasDamageableHealth(target))
         {
             if (_damagePeriod == 0f)
             {
-                DealDamage(health);
+                DealDamage(target);
             }
             else
             {
-                _damageTimerMap.Add(health, 0f);
+                _damageTimerMap.Add(target, 0f);
             }
 
             return true;
@@ -94,18 +94,18 @@ public class DamageSource : MonoBehaviour
         TryStartDealingDamage(null);
     }
 
-    public bool TryStopDealingDamage(GameObject gameObject = null)
+    public bool TryStopDealingDamage(Health target = null)
     {
-        if (gameObject == null)
+        if (target == null)
         {
             _proximityDamageIsActive = false;
 
             return true;
         }
 
-        if (GameObjectHasDamageableHealth(gameObject, out Health health))
+        if (GameObjectHasDamageableHealth(target))
         {
-            _damageTimerMap.Remove(health);
+            _damageTimerMap.Remove(target);
 
             return true;
         }
@@ -113,29 +113,27 @@ public class DamageSource : MonoBehaviour
         return false;
     }
 
-    public void SetDamageableTargets(List<GameObject> targets)
+    public void SetDamageableTargets(List<Health> targets)
     {
         _damageableTargets.Clear();
         _damageableTargets.AddRange(targets);
     }
 
-    public void SetDamageableTarget(GameObject target)
+    public void SetDamageableTarget(Health target)
     {
         _damageableTargets.Clear();
         _damageableTargets.Add(target);
     }
 
-    public void AddDamageableTarget(GameObject target)
+    public void AddDamageableTarget(Health target)
     {
         _damageableTargets.Add(target);
     }
 
-    private bool GameObjectHasDamageableHealth(GameObject gameObject, out Health health)
+    private bool GameObjectHasDamageableHealth(Health target)
     {
-        health = null;
-
         // TODO: use scriptable objects to have a modular system for conditions
-        return (_damageableTargets.Count == 0 || _damageableTargets.Contains(gameObject)) && (_damageableTags.Count == 0 || _damageableTags.Contains(gameObject.tag)) && gameObject.TryGetComponent(out health) && (!gameObject.TryGetComponent(out Unit unit) || unit.OwningTeam != _teamToAvoid);
+        return (_damageableTargets.Count == 0 || _damageableTargets.Contains(target)) && (_damageableTags.Count == 0 || _damageableTags.Contains(target.tag)) && target.OwningTeam != _teamToAvoid;
     }
 
     private void DealDamage(Health health)
@@ -169,12 +167,12 @@ public class DamageSource : MonoBehaviour
                 continue;
             }
 
-            if (!GameObjectHasDamageableHealth(collider.gameObject, out Health health))
+            if (collider.TryGetComponent(out Health target) && !GameObjectHasDamageableHealth(target))
             {
                 continue;
             }
 
-            DealDamage(health);
+            DealDamage(target);
         }
     }
 
@@ -182,15 +180,15 @@ public class DamageSource : MonoBehaviour
     {
         List<Health> targets = _damageTimerMap.Keys.ToList();
 
-        foreach (Health health in targets)
+        foreach (Health target in targets)
         {
-            _damageTimerMap[health] -= Time.deltaTime;
+            _damageTimerMap[target] -= Time.deltaTime;
 
             // we use a while to compensate potentially skipped spawns due to frame drops
-            while (_damageTimerMap[health] < 0f)
+            while (_damageTimerMap[target] < 0f)
             {
-                DealDamage(health);
-                _damageTimerMap[health] += _damagePeriod;
+                DealDamage(target);
+                _damageTimerMap[target] += _damagePeriod;
             }
         }
     }
@@ -223,28 +221,28 @@ public class DamageSource : MonoBehaviour
                 continue;
             }
 
-            if (!GameObjectHasDamageableHealth(collider.gameObject, out Health health))
+            if (collider.TryGetComponent(out Health target) && !GameObjectHasDamageableHealth(target))
             {
                 continue;
             }
 
-            if (!_proximityDamageTimerMap.ContainsKey(health))
+            if (!_proximityDamageTimerMap.ContainsKey(target))
             {
-                _proximityDamageTimerMap.Add(health, 0f);
+                _proximityDamageTimerMap.Add(target, 0f);
             }
 
-            _proximityDamageTimerMap[health] -= Time.deltaTime;
+            _proximityDamageTimerMap[target] -= Time.deltaTime;
 
             if (_damagePeriod == 0f)
             {
-                DealDamage(health);
+                DealDamage(target);
             }
             else
             {
-                while (_proximityDamageTimerMap[health] < 0f)
+                while (_proximityDamageTimerMap[target] < 0f)
                 {
-                    DealDamage(health);
-                    _proximityDamageTimerMap[health] += _damagePeriod;
+                    DealDamage(target);
+                    _proximityDamageTimerMap[target] += _damagePeriod;
                 }
             }
         }

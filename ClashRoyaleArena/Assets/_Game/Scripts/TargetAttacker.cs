@@ -14,7 +14,7 @@ public class TargetAttacker : MonoBehaviour
 
     private Unit _unit;
     private float _updateTimer;
-    private Collider _target;
+    private Health _target;
     private bool _targetIsUnit;
     private Quaternion _deriv = default;
 
@@ -68,7 +68,7 @@ public class TargetAttacker : MonoBehaviour
         {
             if (!_weapon.IsAttacking || _weapon.Target != _target.gameObject)
             {
-                _weapon.StartAttack(_target.gameObject);
+                _weapon.StartAttack(_target);
                 _navMeshAgent.ResetPath();
             }
         }
@@ -111,7 +111,7 @@ public class TargetAttacker : MonoBehaviour
 
     private Vector3 GetTargetPivotToClosestPoint()
     {
-        Vector3 targetClosestPoint = _target.ClosestPoint(transform.position);
+        Vector3 targetClosestPoint = _target.Collider.ClosestPoint(transform.position);
         Vector3 targetPivotToClosestPoint = targetClosestPoint - _target.transform.position;
         targetPivotToClosestPoint.y = 0;
 

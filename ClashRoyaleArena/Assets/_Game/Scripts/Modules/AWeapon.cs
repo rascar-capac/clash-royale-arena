@@ -5,25 +5,25 @@ public abstract class AWeapon : MonoBehaviour
 {
     [SerializeField] private bool _autoAttacks;
 
-    [SerializeField] private UnityEvent<GameObject> _onAttackTriggered = new();
-    [SerializeField] private UnityEvent<GameObject> _onAttackStarted = new();
-    [SerializeField] private UnityEvent<GameObject> _onAttackStopped = new();
-    [SerializeField] protected UnityEvent<GameObject> _onEffectTriggered = new();
+    [SerializeField] private UnityEvent<Health> _onAttackTriggered = new();
+    [SerializeField] private UnityEvent<Health> _onAttackStarted = new();
+    [SerializeField] private UnityEvent<Health> _onAttackStopped = new();
+    [SerializeField] protected UnityEvent<Health> _onEffectTriggered = new();
 
     protected bool _isAttacking;
-    protected GameObject _target;
+    protected Health _target;
     protected UnitData _data;
     protected TeamManager _ownerTeam;
 
     private float _attackTimer;
 
     public bool IsAttacking => _isAttacking;
-    public GameObject Target => _target;
+    public Health Target => _target;
 
-    public UnityEvent<GameObject> OnAttackTriggered => _onAttackTriggered;
-    public UnityEvent<GameObject> OnAttackStarted => _onAttackStarted;
-    public UnityEvent<GameObject> OnAttackStopped => _onAttackStopped;
-    public UnityEvent<GameObject> OnEffectTriggered => _onEffectTriggered;
+    public UnityEvent<Health> OnAttackTriggered => _onAttackTriggered;
+    public UnityEvent<Health> OnAttackStarted => _onAttackStarted;
+    public UnityEvent<Health> OnAttackStopped => _onAttackStopped;
+    public UnityEvent<Health> OnEffectTriggered => _onEffectTriggered;
 
     public virtual void Initialize(UnitData data, TeamManager ownerTeam)
     {
@@ -32,7 +32,7 @@ public abstract class AWeapon : MonoBehaviour
         _attackTimer = -1f;
     }
 
-    public void StartAttack(GameObject target = null)
+    public void StartAttack(Health target = null)
     {
         if (_isAttacking && target == _target)
         {

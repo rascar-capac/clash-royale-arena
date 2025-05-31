@@ -22,7 +22,7 @@ public class Unit : MonoBehaviour
 
     public UnitData Data => _data;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
-    public Collider Collider => _collider;
+    public Health Health => _health;
     public (int x, int y) CellCoordinates { get => _cellCoordinates; set => _cellCoordinates = value; }
     public TeamManager OwningTeam { get; private set; }
 
@@ -61,7 +61,7 @@ public class Unit : MonoBehaviour
 
         if (_health != null)
         {
-            _health.Initialize(_data.HealthAmount);
+            _health.Initialize(OwningTeam, _data.HealthAmount);
         }
 
         _gaugeImage.color = owningTeam.TeamColor;

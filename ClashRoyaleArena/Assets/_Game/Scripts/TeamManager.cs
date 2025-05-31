@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class TeamManager : MonoBehaviour
 {
-    [SerializeField] private List<Collider> _towerList;
+    [SerializeField] private List<Health> _towerList;
     [SerializeField] private List<Image> _towerGaugeList;
     [SerializeField] private TeamManager _enemyTeam;
     [SerializeField] private Transform _unitContainer;
@@ -23,7 +23,7 @@ public class TeamManager : MonoBehaviour
 
     public IEnumerable<UnitGroup> UnitGroups => _unitGroupList;
     public IEnumerable<Unit> Units => UnitGroups.SelectMany(group => group.UnitList);
-    public IEnumerable<Collider> TowerList => _towerList;
+    public IEnumerable<Health> TowerList => _towerList;
     public Color TeamColor => _teamColor;
 
     public UnityEvent OnAllTowersDestroyed { get; } = new();
@@ -139,7 +139,7 @@ public class TeamManager : MonoBehaviour
             towerGauge.GetComponent<ImageFlash>().SetInitialColor();
         }
 
-        foreach (Collider tower in _towerList)
+        foreach (Health tower in _towerList)
         {
             //find better
             tower.GetComponent<Death>().OnDead.AddListener(() =>

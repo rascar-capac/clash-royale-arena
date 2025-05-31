@@ -626,11 +626,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4686411780831293891, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
   m_PrefabInstance: {fileID: 56467959}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &56467962 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 8628864186513874218, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
-  m_PrefabInstance: {fileID: 56467959}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &62825224
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1177,8 +1172,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _towerList:
-  - {fileID: 6916598842809755453}
-  - {fileID: 1227629251}
+  - {fileID: 6916598842809755458}
+  - {fileID: 1743940647}
   _towerGaugeList:
   - {fileID: 292263054}
   - {fileID: 1520423842}
@@ -1321,6 +1316,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 491958, guid: 9e2131326fc97464987f58ebcb08832a, type: 3}
   m_PrefabInstance: {fileID: 3595988002730921447}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &189173587 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8920116066023791383, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
+  m_PrefabInstance: {fileID: 56467959}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ce227213d86884587e72a16c9d6d39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &194360824
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3018,7 +3024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _deckContent:
-  - {fileID: 11400000, guid: 03410bbe6df43aa428b7627650a52dbb, type: 2}
+  - {fileID: 11400000, guid: f782c937ff1c3a64aa78bc49f33435a3, type: 2}
   _cardPicker: {fileID: 25588749}
   _playerTeam: {fileID: 127396838}
   _handSize: 3
@@ -9375,11 +9381,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4686411780831293891, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
   m_PrefabInstance: {fileID: 1227629248}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &1227629251 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 8628864186513874218, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
-  m_PrefabInstance: {fileID: 1227629248}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1227921750
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14872,6 +14873,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 429762, guid: 5409c9ff5a9c7b045a9809d71ccdcab8, type: 3}
   m_PrefabInstance: {fileID: 902919890}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1743940647 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8920116066023791383, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
+  m_PrefabInstance: {fileID: 1227629248}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ce227213d86884587e72a16c9d6d39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1748804397
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16520,8 +16532,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _towerList:
-  - {fileID: 56467962}
-  - {fileID: 2066694933}
+  - {fileID: 189173587}
+  - {fileID: 2066694938}
   _towerGaugeList:
   - {fileID: 1306407755}
   - {fileID: 1152813714}
@@ -16865,10 +16877,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _deckContent:
-  - {fileID: 11400000, guid: 65c9271ec9c7b964a8de921525a63160, type: 2}
-  - {fileID: 11400000, guid: 02a2745bf42914b4082bc54adad7792e, type: 2}
+  - {fileID: 11400000, guid: f782c937ff1c3a64aa78bc49f33435a3, type: 2}
   _aiTeam: {fileID: 1907762232}
-  _cardPlayedPeriod: 10
+  _cardPlayedPeriod: 1000
 --- !u!4 &1932064877
 Transform:
   m_ObjectHideFlags: 0
@@ -18132,11 +18143,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4686411780831293891, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
   m_PrefabInstance: {fileID: 2066694930}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &2066694933 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 8628864186513874218, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
+--- !u!114 &2066694938 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8920116066023791383, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
   m_PrefabInstance: {fileID: 2066694930}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ce227213d86884587e72a16c9d6d39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2067397678
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19496,11 +19513,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4686411780831293891, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
   m_PrefabInstance: {fileID: 6916598842809755450}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &6916598842809755453 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 8628864186513874218, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
+--- !u!114 &6916598842809755458 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8920116066023791383, guid: bc3ab93fa73a4cb4e8873ca56926b383, type: 3}
   m_PrefabInstance: {fileID: 6916598842809755450}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ce227213d86884587e72a16c9d6d39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7574321595292169372
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -19,7 +19,12 @@ public class HitScanShooter : AWeapon
         {
             GameObject hitObject = hitInfo.collider.gameObject;
 
-            DealDamage(hitObject);
+            if (!hitObject.TryGetComponent(out Health target))
+            {
+                return;
+            }
+
+            DealDamage(target);
 
             SpawnBulletTrail(hitInfo.point);
             SpawnCollisionFx(hitInfo);
@@ -28,14 +33,14 @@ public class HitScanShooter : AWeapon
         }
     }
 
-    private void DealDamage(GameObject gameObject)
+    private void DealDamage(Health target)
     {
         if (_damageSource == null)
         {
             return;
         }
 
-        _damageSource.TryDealDamageInstant(gameObject);
+        _damageSource.TryDealDamageInstant(target);
     }
 
     private void SpawnBulletTrail(Vector3 hitPoint)

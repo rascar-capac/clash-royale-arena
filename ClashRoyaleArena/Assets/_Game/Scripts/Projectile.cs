@@ -19,7 +19,7 @@ public class Projectile : MonoBehaviour
     private Vector3 _finalSplinePoint;
     private float _trajectoryDuration;
     private UnitData _data;
-    private GameObject _target;
+    private Health _target;
     private float _curveIntensity;
     private float _distance;
     private Vector3 _direction;
@@ -27,7 +27,7 @@ public class Projectile : MonoBehaviour
     private bool _hasReachedTarget;
     private ParticleSystem _impactFx;
 
-    public void Initialize(UnitData data, TeamManager ownerTeam, GameObject target)
+    public void Initialize(UnitData data, TeamManager ownerTeam, Health target)
     {
         _damageSource.Initialize(data.ProjectilesDamage,
             data.ProjectilesDamagePeriod, data.ProjectilesDamageRadius, teamToAvoid: data.FriendlyAttack ? null : ownerTeam, data.EffectToDurationMap);
