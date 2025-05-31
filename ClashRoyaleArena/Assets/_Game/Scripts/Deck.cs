@@ -24,10 +24,25 @@ public class Deck
     public void Add(UnitData data)
     {
         _content.Add(data);
+
+        if (!CanPick())
+        {
+            _nextCard = GetRandom();
+        }
+    }
+
+    public bool CanPick()
+    {
+        return _nextCard != null;
     }
 
     private UnitData GetRandom()
     {
+        if (_content.Count == 0)
+        {
+            return null;
+        }
+
         int randomIndex = Random.Range(0, _content.Count);
         UnitData data = _content[randomIndex];
 

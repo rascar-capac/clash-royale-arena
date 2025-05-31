@@ -54,7 +54,7 @@ public class CardsManager : MonoBehaviour
 
     public bool TryDraw()
     {
-        if (Hand.CanAdd())
+        if (Deck.CanPick() && Hand.CanAdd())
         {
             Hand.Add(Deck.PickNextCard());
 
