@@ -12,17 +12,15 @@ public class TargetAttacker : MonoBehaviour
     [SerializeField] private float _tolerance = 0.1f;
     [SerializeField] private float _rotationCorrectionDuration = 0.5f;
 
-    private TeamManager _enemyTeam;
     private Unit _unit;
     private float _updateTimer;
     private Collider _target;
     private bool _targetIsUnit;
     private Quaternion _deriv = default;
 
-    public void Initialize(UnitData data, TeamManager ownerTeam, TeamManager enemyTeam, Unit unit)
+    public void Initialize(UnitData data, TeamManager ownerTeam, Unit unit)
     {
         _attackDistance = data.AttackDistance;
-        _enemyTeam = enemyTeam;
         _unit = unit;
 
         if (_weapon != null)

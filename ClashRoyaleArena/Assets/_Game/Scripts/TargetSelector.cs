@@ -9,7 +9,6 @@ public class TargetSelector : MonoBehaviour
     private TeamManager _enemyTeam;
     private Unit _unit;
     private readonly List<Collider> _candidates = new();
-    private readonly List<Unit> _unitCandidates = new();
 
     public float DetectionRadius => _detectionRadius;
 
@@ -24,18 +23,13 @@ public class TargetSelector : MonoBehaviour
     public Collider FindTarget()
     {
         _candidates.Clear();
-        _candidates.AddRange(_enemyTeam.TowerList);
-        _unitCandidates.Clear();
 
         if (!_rushesTower)
         {
-            Game.Instance.Grid.GetAdjacentEnemies(_unit.transform.position, _unit.CellCoordinates, _detectionRadius, _enemyTeam, _unitCandidates);
-
-            foreach (Unit candidate in _unitCandidates)
-            {
-                _candidates.Add(candidate.Collider);
-            }
+            Game.Instance.Grid.GetAdjacentEnemies(_unit.transform.position, _unit.CellCoordinates, _detectionRadius, _enemyTeam, _candidates);
         }
+
+        _candidates.AddRange(_enemyTeam.TowerList);
 
         return GetClosest(_candidates, transform.position);
     }
