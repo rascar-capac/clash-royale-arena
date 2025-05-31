@@ -47,6 +47,8 @@ public class Grid
         _cells[cellX, cellY][unit.OwningTeam].AddFirst(unit);
 
         unit.CellCoordinates = (cellX, cellY);
+
+        unit.OnDead.AddListener(Unit_OnDead);
     }
 
     public void Move(Unit unit)
@@ -60,8 +62,8 @@ public class Grid
         }
 
         _cells[unit.CellCoordinates.x, unit.CellCoordinates.y][unit.OwningTeam].Remove(unit);
-
-        Add(unit);
+        _cells[cellX, cellY][unit.OwningTeam].AddFirst(unit);
+        unit.CellCoordinates = (cellX, cellY);
     }
 
     public void GetAdjacentEnemies(Vector3 unitPosition, (int x, int y) cell, float detectionRadius, TeamManager enemyTeam, List<Collider> adjacentEnemies)
@@ -88,5 +90,10 @@ public class Grid
                 }
             }
         }
+    }
+
+    private void Unit_OnDead(Unit unit)
+    {
+        _cells[unit.CellCoordinates.x, unit.CellCoordinates.y][unit.OwningTeam].Remove(unit);
     }
 }
