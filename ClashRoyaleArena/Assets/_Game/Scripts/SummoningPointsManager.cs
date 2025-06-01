@@ -5,16 +5,27 @@ public class SummoningPointsManager : MonoBehaviour
 {
     [SerializeField] private FloatInRange _regenerationAsset;
     [SerializeField] private FloatInRange _pointsAsset;
+    [SerializeField] private bool _freeMode;
 
     public UnityEvent<int> OnPointsCountChanged { get; } = new();
 
     public bool HasEnough(int cost)
     {
+        if (_freeMode)
+        {
+            return true;
+        }
+
         return cost <= _pointsAsset.Value;
     }
 
     public void Spend(int cost)
     {
+        if (_freeMode)
+        {
+            return;
+        }
+
         _pointsAsset.Value -= cost;
     }
 

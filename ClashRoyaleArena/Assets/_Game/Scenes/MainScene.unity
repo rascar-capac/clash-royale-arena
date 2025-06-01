@@ -3059,6 +3059,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _regenerationAsset: {fileID: 11400000, guid: d0cb5e0f789e7334fb78400864aa5af1, type: 2}
   _pointsAsset: {fileID: 11400000, guid: 0d261e848ff30a34b8bf0f56ce754dd4, type: 2}
+  _freeMode: 1
 --- !u!4 &448435748 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 491958, guid: 9e2131326fc97464987f58ebcb08832a, type: 3}
