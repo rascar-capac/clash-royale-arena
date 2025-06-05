@@ -66,7 +66,7 @@ public class TargetAttacker : MonoBehaviour
 
         if (target_is_close_enough)
         {
-            if (!_weapon.IsAttacking || _weapon.Target != _target.gameObject)
+            if (!_weapon.IsAttacking || _weapon.Target != _target)
             {
                 _weapon.StartAttack(_target);
                 _navMeshAgent.ResetPath();
