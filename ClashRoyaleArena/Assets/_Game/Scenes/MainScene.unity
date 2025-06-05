@@ -3057,7 +3057,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _deckContent:
+  - {fileID: 11400000, guid: 7d18a2673204b1049b73afb5d00940d0, type: 2}
+  - {fileID: 11400000, guid: 03410bbe6df43aa428b7627650a52dbb, type: 2}
+  - {fileID: 11400000, guid: 02a2745bf42914b4082bc54adad7792e, type: 2}
+  - {fileID: 11400000, guid: b735bc6f4bc7978429645b9516f4811a, type: 2}
+  - {fileID: 11400000, guid: c5f6ae652ddef5b4b8a612cd4372cb09, type: 2}
   - {fileID: 11400000, guid: f782c937ff1c3a64aa78bc49f33435a3, type: 2}
+  - {fileID: 11400000, guid: cc0fd24afc6f58844a914beda16571ea, type: 2}
   _cardPicker: {fileID: 25588749}
   _playerTeam: {fileID: 127396838}
   _handSize: 3
@@ -3092,7 +3098,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _regenerationAsset: {fileID: 11400000, guid: d0cb5e0f789e7334fb78400864aa5af1, type: 2}
   _pointsAsset: {fileID: 11400000, guid: 0d261e848ff30a34b8bf0f56ce754dd4, type: 2}
-  _freeMode: 1
+  _freeMode: 0
 --- !u!4 &448435748 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 491958, guid: 9e2131326fc97464987f58ebcb08832a, type: 3}
@@ -16911,9 +16917,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _deckContent:
+  - {fileID: 11400000, guid: 7d18a2673204b1049b73afb5d00940d0, type: 2}
+  - {fileID: 11400000, guid: 03410bbe6df43aa428b7627650a52dbb, type: 2}
+  - {fileID: 11400000, guid: 02a2745bf42914b4082bc54adad7792e, type: 2}
+  - {fileID: 11400000, guid: b735bc6f4bc7978429645b9516f4811a, type: 2}
+  - {fileID: 11400000, guid: c5f6ae652ddef5b4b8a612cd4372cb09, type: 2}
   - {fileID: 11400000, guid: f782c937ff1c3a64aa78bc49f33435a3, type: 2}
+  - {fileID: 11400000, guid: cc0fd24afc6f58844a914beda16571ea, type: 2}
   _aiTeam: {fileID: 1907762232}
-  _cardPlayedPeriod: 1000
+  _cardPlayedPeriod: 5
 --- !u!4 &1932064877
 Transform:
   m_ObjectHideFlags: 0

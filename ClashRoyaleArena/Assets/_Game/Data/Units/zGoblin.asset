@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba6d87df2fbaf0745a9e7e49825b0415, type: 3}
+  m_Name: zGoblin
+  m_EditorClassIdentifier: 
+  _unitPrefab: {fileID: 7892303356189059233, guid: 5bf092647388c904cb62f33ce254133c, type: 3}
+  _animatorController: {fileID: 22100000, guid: 145aa6ebd4621204385f81d2d6feb463, type: 2}
+  _summoningCost: 2
+  _unitCount: 9
+  _spawnSpreadRadius: 3
+  _healthAmount: 30
+  _agentTypeIndex: 0
+  _metersPerSecond: 1
+  _movingSpeedToAnimationRatio: 0.6666667
+  _detectionRadius: 5
+  _rushesTower: 0
+  _attackDistance: 0.5
+  _attackDamage: 15
+  _attackPeriod: 3
+  _attackIsAOE: 0
+  _friendlyAttack: 0
+  _attackIsAnimationDriven: 1
+  _effectToDurationMap:
+    _keyValueList: []
+  _projectilesMetersPerSecond: 0
+  _projectilesDamage: 0
+  _projectilesDamagePeriod: 0
+  _projectilesAreAOE: 0
+  _projectilesDamageRadius: 0
+  _projectilesLifetime: 0
+  _projectilesCurveMultiplier: 0

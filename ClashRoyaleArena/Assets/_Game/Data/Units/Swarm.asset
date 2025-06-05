@@ -13,31 +13,28 @@ MonoBehaviour:
   m_Name: Swarm
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 6388195643548685973, guid: 659b47960c9688244bac0f86c36f6e20, type: 3}
+  _animatorController: {fileID: 22100000, guid: b89da2152a14a8a4fa8a34fb43f6c834, type: 2}
   _summoningCost: 2
-  _unitCount: 10
-  _spawnSpreadRadius: 3
+  _unitCount: 30
+  _spawnSpreadRadius: 5
   _healthAmount: 5
   _agentTypeIndex: 2
   _metersPerSecond: 3
   _movingSpeedToAnimationRatio: 0.6666667
   _detectionRadius: 10
-  _attackableLayers:
-    serializedVersion: 2
-    m_Bits: 192
+  _rushesTower: 0
   _attackDistance: 0.3
   _attackDamage: 1
+  _attackPeriod: 1.5
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 1
-  _animatorController: {fileID: 22100000, guid: b89da2152a14a8a4fa8a34fb43f6c834, type: 2}
-  _attackPeriod: 1.5
-  _attackCooldown: 0
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 0
   _projectilesDamage: 0
-  _projectilesDamageRadius: 0
-  _projectilesAreAOE: 0
-  _projectilesLifetime: 0
   _projectilesDamagePeriod: 0
+  _projectilesAreAOE: 0
+  _projectilesDamageRadius: 0
+  _projectilesLifetime: 0
   _projectilesCurveMultiplier: 0

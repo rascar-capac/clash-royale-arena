@@ -15,16 +15,14 @@ MonoBehaviour:
   _unitPrefab: {fileID: 6388195643548685973, guid: 35f5f8df19cf9254e8483e187de0d8d5, type: 3}
   _animatorController: {fileID: 22100000, guid: 32499802b86750f4fa7b4f2a4495c881, type: 2}
   _summoningCost: 2
-  _unitCount: 3
+  _unitCount: 9
   _spawnSpreadRadius: 3
   _healthAmount: 30
   _agentTypeIndex: 0
   _metersPerSecond: 1
   _movingSpeedToAnimationRatio: 0.6666667
-  _detectionRadius: 30
-  _attackableLayers:
-    serializedVersion: 2
-    m_Bits: 192
+  _detectionRadius: 20
+  _rushesTower: 0
   _attackDistance: 20
   _attackDamage: 0
   _attackPeriod: 3
@@ -34,9 +32,9 @@ MonoBehaviour:
   _effectToDurationMap:
     _keyValueList: []
   _projectilesMetersPerSecond: 30
-  _projectilesDamage: 15
+  _projectilesDamage: 6
   _projectilesDamagePeriod: 0
   _projectilesAreAOE: 0
-  _projectilesDamageRadius: 1
+  _projectilesDamageRadius: 0
   _projectilesLifetime: 0
-  _projectilesCurveMultiplier: 0
+  _projectilesCurveMultiplier: 0.2

@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _unitPrefab: {fileID: 1331011328961297206, guid: c36e660a9407727499c311f2be458da3, type: 3}
   _animatorController: {fileID: 22100000, guid: 0540094eb7dbfcb4b84928ed4412321f, type: 2}
-  _summoningCost: 2
+  _summoningCost: 5
   _unitCount: 1
-  _spawnSpreadRadius: 3
-  _healthAmount: 30
+  _spawnSpreadRadius: 1
+  _healthAmount: 100
   _agentTypeIndex: 1
-  _metersPerSecond: 1
+  _metersPerSecond: 0.7
   _movingSpeedToAnimationRatio: 0.6666667
-  _detectionRadius: 15
+  _detectionRadius: 0
   _rushesTower: 1
-  _attackDistance: 10
-  _attackDamage: 1
-  _attackPeriod: 1
+  _attackDistance: 0.3
+  _attackDamage: 20
+  _attackPeriod: 7
   _attackIsAOE: 0
   _friendlyAttack: 0
   _attackIsAnimationDriven: 0

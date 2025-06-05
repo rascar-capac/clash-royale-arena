@@ -15,7 +15,7 @@ MonoBehaviour:
   _unitPrefab: {fileID: 6388195643548685973, guid: 3a43c9185116d1d4cbd8353cb3c6f136, type: 3}
   _animatorController: {fileID: 22100000, guid: 0e246ddf06156524f9ed27bdaf700b18, type: 2}
   _summoningCost: 3
-  _unitCount: 5
+  _unitCount: 15
   _spawnSpreadRadius: 5
   _healthAmount: 15
   _agentTypeIndex: 0
