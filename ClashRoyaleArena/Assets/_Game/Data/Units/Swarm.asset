@@ -17,7 +17,7 @@ MonoBehaviour:
   _unitCount: 10
   _spawnSpreadRadius: 3
   _healthAmount: 5
-  _agentTypeIndex: 0
+  _agentTypeIndex: 2
   _metersPerSecond: 3
   _movingSpeedToAnimationRatio: 0.6666667
   _detectionRadius: 10
@@ -28,7 +28,7 @@ MonoBehaviour:
   _attackDamage: 1
   _attackIsAOE: 0
   _friendlyAttack: 0
-  _attackIsAnimationDriven: 0
+  _attackIsAnimationDriven: 1
   _animatorController: {fileID: 22100000, guid: b89da2152a14a8a4fa8a34fb43f6c834, type: 2}
   _attackPeriod: 1.5
   _attackCooldown: 0
