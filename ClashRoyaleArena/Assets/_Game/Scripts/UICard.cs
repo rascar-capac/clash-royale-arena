@@ -72,7 +72,7 @@ public class UICard : MonoBehaviour
     private void PlaceUnitAtCardVisualsAnchor()
     {
         _unit.transform.SetParent(_visualsAnchor, false);
-        _unit.transform.localPosition = -_unit.NavMeshAgent.height * 0.5f * Vector3.up;
+        _unit.transform.localPosition = new Vector3(0f, -_unit.NavMeshAgent.height * 0.5f, -_unit.NavMeshAgent.radius);
     }
 
     private void Hand_OnCardAdded(UnitData data, int cardIndex)
