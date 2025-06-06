@@ -52,6 +52,7 @@ public class UnitData : ScriptableObject
     public float AttackDistance => _attackDistance;
     public float AttackDamage => _attackDamage;
     public float AttackPeriod => _attackPeriod;
+    public float AttackDamagePerSecond => _attackDamage / _attackPeriod;
     public bool AttackIsAOE => _attackIsAOE;
     public bool FriendlyAttack => _friendlyAttack;
     public bool AttackIsAnimationDriven => _attackIsAnimationDriven;
@@ -59,6 +60,7 @@ public class UnitData : ScriptableObject
 
     public float ProjectilesMetersPerSecond => _projectilesMetersPerSecond;
     public float ProjectilesDamage => _projectilesDamage;
+    public float ProjectilesDamagePerSecond => _projectilesDamage / (_projectilesDamagePeriod != 0f ? _projectilesDamagePeriod : _attackPeriod);
     public float ProjectilesDamagePeriod => _projectilesDamagePeriod;
     public bool ProjectilesAreAOE => _projectilesAreAOE;
     public float ProjectilesDamageRadius => _projectilesDamageRadius;
