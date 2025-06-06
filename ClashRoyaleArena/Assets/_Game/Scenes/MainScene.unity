@@ -4326,14 +4326,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 6677257518981621363, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: m_Texture
-      value: 
-      objectReference: {fileID: 8400000, guid: d1aca31dea9a3ae42b568ee7b472898a, type: 2}
-    - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: _data
-      value: 
-      objectReference: {fileID: 11400000, guid: 02a2745bf42914b4082bc54adad7792e, type: 2}
     - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
       propertyPath: _playerTeam
       value: 
@@ -4346,10 +4338,6 @@ PrefabInstance:
       propertyPath: _visualsAnchor
       value: 
       objectReference: {fileID: 1195041787}
-    - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: _handVisualAnchor
-      value: 
-      objectReference: {fileID: 2063704524}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13820,14 +13808,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 6677257518981621363, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: m_Texture
-      value: 
-      objectReference: {fileID: 8400000, guid: ce3417e2e1c632e4db129a3375b4a2c0, type: 2}
-    - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: _data
-      value: 
-      objectReference: {fileID: 11400000, guid: 02a2745bf42914b4082bc54adad7792e, type: 2}
     - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
       propertyPath: _playerTeam
       value: 
@@ -13840,10 +13820,6 @@ PrefabInstance:
       propertyPath: _visualsAnchor
       value: 
       objectReference: {fileID: 565422714}
-    - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: _handVisualAnchor
-      value: 
-      objectReference: {fileID: 2063704524}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19399,14 +19375,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card
       objectReference: {fileID: 0}
-    - target: {fileID: 6677257518981621363, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: m_Texture
-      value: 
-      objectReference: {fileID: 8400000, guid: 91d76afeed9e8d94b8a6faa588343c9f, type: 2}
-    - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: _data
-      value: 
-      objectReference: {fileID: 11400000, guid: 02a2745bf42914b4082bc54adad7792e, type: 2}
     - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
       propertyPath: _playerTeam
       value: 
@@ -19417,10 +19385,6 @@ PrefabInstance:
       objectReference: {fileID: 442171557}
     - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
       propertyPath: _visualsAnchor
-      value: 
-      objectReference: {fileID: 2063704524}
-    - target: {fileID: 8517096696984985063, guid: 561d9c7ced48d4c408783897e74718e5, type: 3}
-      propertyPath: _handVisualAnchor
       value: 
       objectReference: {fileID: 2063704524}
     m_RemovedComponents: []
