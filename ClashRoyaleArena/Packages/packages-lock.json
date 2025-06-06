@@ -170,7 +170,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "381d80c364eb51594c48da425aab35cabc35e94c"
+      "hash": "849018a06adc635ae3d685b34b6d1ae1ab9761c5"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
