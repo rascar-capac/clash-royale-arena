@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5193676578644702851}
   - component: {fileID: 5489363180298429942}
   - component: {fileID: 275437446492376374}
+  - component: {fileID: 5956310484452636930}
   m_Layer: 5
   m_Name: CardStat
   m_TagString: Untagged
@@ -152,6 +153,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 2
   m_VerticalFit: 2
+--- !u!114 &5956310484452636930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3311399988891872629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ee14587f3311634ba8b004ed3f42593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _title: 
+  _subtitle: 
+  _content: Summoning cost
+  _placementOverride:
+    _enabled: 0
+    _value:
+      _targetOverride: {fileID: 0}
+      _placementType: 0
+      _padding: 0
+      _offset: {x: 0, y: 0}
 --- !u!1 &4287917056214550496
 GameObject:
   m_ObjectHideFlags: 0

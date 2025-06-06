@@ -10,7 +10,13 @@ public class UICard : MonoBehaviour
     [SerializeField] private TMP_Text _name;
     [SerializeField] private Image _summoningCostImage;
     [SerializeField] private Image _attackTypeImage;
+    [SerializeField] private TooltipTrigger _attackTypeTooltip;
+    [SerializeField] private string _meleeAttackText;
+    [SerializeField] private string _rangeAttackText;
     [SerializeField] private Image _targetTypeImage;
+    [SerializeField] private TooltipTrigger _targetTypeTooltip;
+    [SerializeField] private string _targetAttackText;
+    [SerializeField] private string _aoeAttackText;
     [SerializeField] private TMP_Text _summoningCost;
     [SerializeField] private Color _notSummonableColor;
     [SerializeField] private TMP_Text _damage;
@@ -24,10 +30,9 @@ public class UICard : MonoBehaviour
     [SerializeField] private TeamManager _playerTeam;
     [SerializeField] private CardsManager _cardsManager;
     [SerializeField] private Sprite _meleeAttackIcon;
-    [SerializeField] private Sprite _distanceAttackIcon;
+    [SerializeField] private Sprite _rangeAttackIcon;
     [SerializeField] private Sprite _targetAttackIcon;
     [SerializeField] private Sprite _aoeAttackIcon;
-    [SerializeField] private Sprite _lastingAOEAttackIcon;
 
     private Color _initialSummoningCostColor;
     private Unit _unit;
@@ -59,19 +64,21 @@ public class UICard : MonoBehaviour
             PlaceUnitAtCardVisualsAnchor();
             _unitIsInCard = true;
 
-            bool attackIsDistant = data.AttackDistance > 5f;
+            bool attackIsRange = data.AttackDistance > 5f;
             bool attackIsLastingAOE = data.ProjectilesLifetime > 0f;
             bool attackIsAOE = data.AttackIsAOE || data.ProjectilesAreAOE;
 
             _name.text = data.name;
             _summoningCost.text = data.SummoningCost.ToString();
-            _attackTypeImage.sprite = attackIsDistant ? _distanceAttackIcon : _meleeAttackIcon;
-            _targetTypeImage.sprite = attackIsAOE ? _aoeAttackIcon : attackIsLastingAOE ? _lastingAOEAttackIcon : _targetAttackIcon;
+            _attackTypeImage.sprite = attackIsRange ? _rangeAttackIcon : _meleeAttackIcon;
+            _attackTypeTooltip.SetContent(attackIsRange ? _rangeAttackText : _meleeAttackText);
+            _targetTypeImage.sprite = attackIsAOE ? _aoeAttackIcon : _targetAttackIcon;
+            _targetTypeTooltip.SetContent(attackIsAOE ? _aoeAttackText : _targetAttackText);
             _damage.text = (data.ProjectilesDamagePerSecond > 0f ? data.ProjectilesDamagePerSecond : data.AttackDamagePerSecond).ToString("0.#");
-            _distance.gameObject.SetActive(attackIsDistant);
+            _distance.gameObject.SetActive(attackIsRange);
             _distance.text = data.AttackDistance.ToString("0.#");
             _radius.gameObject.SetActive(attackIsAOE);
-            _radius.text = (attackIsDistant ? data.ProjectilesDamageRadius : data.AttackDistance).ToString("0.#");
+            _radius.text = (attackIsRange ? data.ProjectilesDamageRadius : data.AttackDistance).ToString("0.#");
             _duration.gameObject.SetActive(attackIsLastingAOE);
             _duration.text = data.ProjectilesLifetime.ToString("0.#");
             _speed.text = data.MetersPerSecond.ToString("0.#");

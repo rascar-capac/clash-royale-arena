@@ -348,6 +348,7 @@ GameObject:
   - component: {fileID: 9196363870915734235}
   - component: {fileID: 5915387102498727383}
   - component: {fileID: 8566762934075707530}
+  - component: {fileID: 7243831280779964323}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -412,6 +413,28 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7243831280779964323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4618639536590218028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ee14587f3311634ba8b004ed3f42593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _title: 
+  _subtitle: 
+  _content: 
+  _placementOverride:
+    _enabled: 0
+    _value:
+      _targetOverride: {fileID: 0}
+      _placementType: 0
+      _padding: 0
+      _offset: {x: 0, y: 0}
 --- !u!1 &5172873601306217806
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,7 +500,13 @@ MonoBehaviour:
   _name: {fileID: 6725325385629908405}
   _summoningCostImage: {fileID: 6347241874793166051}
   _attackTypeImage: {fileID: 8566762934075707530}
+  _attackTypeTooltip: {fileID: 7243831280779964323}
+  _meleeAttackText: Melee attack
+  _rangeAttackText: Range attack
   _targetTypeImage: {fileID: 5950350290099681224}
+  _targetTypeTooltip: {fileID: 59996813909987528}
+  _targetAttackText: Targetting attack
+  _aoeAttackText: AOE attack
   _summoningCost: {fileID: 6791755529216532141}
   _notSummonableColor: {r: 0.30980393, g: 0.28235295, b: 0.34117648, a: 1}
   _damage: {fileID: 6098620441556957798}
@@ -491,10 +520,9 @@ MonoBehaviour:
   _playerTeam: {fileID: 0}
   _cardsManager: {fileID: 0}
   _meleeAttackIcon: {fileID: 21300000, guid: 2f6c4336f78b95246932c814906bb51a, type: 3}
-  _distanceAttackIcon: {fileID: 21300000, guid: 73ec265e21f7bbb4bb815aa9fed17b52, type: 3}
+  _rangeAttackIcon: {fileID: 21300000, guid: 73ec265e21f7bbb4bb815aa9fed17b52, type: 3}
   _targetAttackIcon: {fileID: 21300000, guid: f0e2faa7ef249d54b8f7e6ff29dc65bd, type: 3}
   _aoeAttackIcon: {fileID: 21300000, guid: 0ccc27892f82257419966700260f4205, type: 3}
-  _lastingAOEAttackIcon: {fileID: 21300000, guid: 2aff6b384246e5a42b2fd5c43940e0ad, type: 3}
 --- !u!114 &4116951387875973295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -784,6 +812,7 @@ GameObject:
   - component: {fileID: 2765632097925787723}
   - component: {fileID: 5034789538787083623}
   - component: {fileID: 5950350290099681224}
+  - component: {fileID: 59996813909987528}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -848,6 +877,28 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &59996813909987528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7022370544680088929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ee14587f3311634ba8b004ed3f42593, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _title: 
+  _subtitle: 
+  _content: 
+  _placementOverride:
+    _enabled: 0
+    _value:
+      _targetOverride: {fileID: 0}
+      _placementType: 0
+      _padding: 0
+      _offset: {x: 0, y: 0}
 --- !u!1 &7477688830331973925
 GameObject:
   m_ObjectHideFlags: 0
@@ -1223,6 +1274,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5956310484452636930, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
+      propertyPath: _content
+      value: Attack damage
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 275437446492376374, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
     m_RemovedGameObjects: []
@@ -1345,6 +1400,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5956310484452636930, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
+      propertyPath: _content
+      value: AOE radius
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 275437446492376374, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
     m_RemovedGameObjects: []
@@ -1378,6 +1437,10 @@ PrefabInstance:
     - target: {fileID: 4399877283353215800, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
       propertyPath: m_Name
       value: Speed
+      objectReference: {fileID: 0}
+    - target: {fileID: 4779134487328872271, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
+      propertyPath: _content
+      value: Movement speed
       objectReference: {fileID: 0}
     - target: {fileID: 6521511773747978741, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
       propertyPath: m_Sprite
@@ -1616,6 +1679,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5956310484452636930, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
+      propertyPath: _content
+      value: AOE duration
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 275437446492376374, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
     m_RemovedGameObjects: []
@@ -1649,6 +1716,10 @@ PrefabInstance:
     - target: {fileID: 4399877283353215800, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
       propertyPath: m_Name
       value: UnitCount
+      objectReference: {fileID: 0}
+    - target: {fileID: 4779134487328872271, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
+      propertyPath: _content
+      value: Unit count
       objectReference: {fileID: 0}
     - target: {fileID: 6521511773747978741, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
       propertyPath: m_Sprite
@@ -1785,6 +1856,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4399877283353215800, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
       propertyPath: m_Name
+      value: Health
+      objectReference: {fileID: 0}
+    - target: {fileID: 4779134487328872271, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
+      propertyPath: _content
       value: Health
       objectReference: {fileID: 0}
     - target: {fileID: 6521511773747978741, guid: 3bf2e3ae662777e438f89ab73366e3d8, type: 3}
@@ -2019,6 +2094,10 @@ PrefabInstance:
     - target: {fileID: 5713563057237131525, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5956310484452636930, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
+      propertyPath: _content
+      value: Attack distance
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 275437446492376374, guid: 8ed74ab2697106547b65aae42e7034de, type: 3}
