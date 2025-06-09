@@ -75,14 +75,14 @@ public class TooltipManager : Singleton<TooltipManager>
         }
     }
 
-    private void TooltipTrigger_OnDisabled(TooltipTrigger tooltip_trigger)
+    private void TooltipTrigger_OnDisabled(TooltipTrigger tooltipTrigger)
     {
         RegisterTargetExited();
     }
 
-    private void TooltipTrigger_OnUpdated(TooltipTrigger tooltip_trigger)
+    private void TooltipTrigger_OnUpdated(TooltipTrigger tooltipTrigger)
     {
-        if (tooltip_trigger != _currentTooltipTrigger)
+        if (tooltipTrigger != _currentTooltipTrigger)
         {
             return;
         }

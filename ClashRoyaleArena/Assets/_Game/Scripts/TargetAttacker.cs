@@ -62,9 +62,9 @@ public class TargetAttacker : MonoBehaviour
             return;
         }
 
-        bool target_is_close_enough = _target != null && (_target.transform.position - transform.position).magnitude - _navMeshAgent.radius - GetTargetPivotToClosestPoint().magnitude < _attackDistance + _tolerance;
+        bool targetIsCloseEnough = _target != null && (_target.transform.position - transform.position).magnitude - _navMeshAgent.radius - GetTargetPivotToClosestPoint().magnitude < _attackDistance + _tolerance;
 
-        if (target_is_close_enough)
+        if (targetIsCloseEnough)
         {
             if (!_weapon.IsAttacking || _weapon.Target != _target)
             {

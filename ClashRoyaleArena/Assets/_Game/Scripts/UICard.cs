@@ -103,10 +103,10 @@ public class UICard : MonoBehaviour
             return;
         }
 
-        bool is_playable = _cardsManager.SummoningPointsManager.HasEnough(_unit.Data.SummoningCost);
-        SetInteractable(is_playable);
-        _canvasGroup.alpha = is_playable ? 1f : _notSummonableAlpha;
-        _summoningCost.color = is_playable ? _initialSummoningCostColor : _notSummonableColor;
+        bool isPlayable = _cardsManager.SummoningPointsManager.HasEnough(_unit.Data.SummoningCost);
+        SetInteractable(isPlayable);
+        _canvasGroup.alpha = isPlayable ? 1f : _notSummonableAlpha;
+        _summoningCost.color = isPlayable ? _initialSummoningCostColor : _notSummonableColor;
         _summoningCostImage.color = _summoningCost.color;
     }
 

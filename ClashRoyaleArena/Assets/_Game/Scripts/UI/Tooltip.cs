@@ -43,7 +43,7 @@ public class Tooltip : MonoBehaviour
     public async UniTask<Tween> WaitAndShowAsync(TooltipTrigger tooltipTrigger)
     {
         _cancellationTokenSource = new CancellationTokenSource();
-        TooltipData tooltip_data = TooltipManager.Instance.TooltipData;
+        TooltipData tooltipData = TooltipManager.Instance.TooltipData;
 
         try
         {
@@ -51,14 +51,12 @@ public class Tooltip : MonoBehaviour
 
             IsShown = true;
 
-            if (!gameObject.activeSelf
-                || !_delayIsCompleted
-                )
+            if (!gameObject.activeSelf || !_delayIsCompleted)
             {
-                await UniTask.Delay((int)(tooltip_data.DelayBeforeDisplay * 1000), cancellationToken: _cancellationTokenSource.Token);
+                await UniTask.Delay((int)(tooltipData.DelayBeforeDisplay * 1000), cancellationToken: _cancellationTokenSource.Token);
             }
 
-            _fadeTween = await ShowAsync(tooltipTrigger, tooltip_data);
+            _fadeTween = await ShowAsync(tooltipTrigger, tooltipData);
         }
         catch (OperationCanceledException) { }
 
@@ -125,13 +123,13 @@ public class Tooltip : MonoBehaviour
     private void UpdateContent(TooltipInfo tooltipInfo)
     {
 #if UNITY_LOCALIZATION_INSTALLED
-        if (tooltip_info.IsLocalized)
+        if (tooltipInfo.IsLocalized)
         {
-            UpdateLocalizedContent(tooltip_info.LocalizedContent, tooltip_info.LocalizedTitle, tooltip_info.LocalizedSubtitle);
+            UpdateLocalizedContent(tooltipInfo.LocalizedContent, tooltipInfo.LocalizedTitle, tooltipInfo.LocalizedSubtitle);
         }
         else
         {
-            UpdateTextContent(tooltip_info.Content, tooltip_info.Title, tooltip_info.Subtitle);
+            UpdateTextContent(tooltipInfo.Content, tooltipInfo.Title, tooltipInfo.Subtitle);
         }
 #else
         UpdateTextContent(tooltipInfo.Content, tooltipInfo.Title, tooltipInfo.Subtitle);

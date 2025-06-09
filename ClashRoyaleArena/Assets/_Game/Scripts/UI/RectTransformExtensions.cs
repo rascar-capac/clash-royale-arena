@@ -73,9 +73,9 @@ public static class RectTransformExtensions
                     return GetManualOverflowCorrection(overflow);
                 }
 
-                if (TryAvoidOverflowWithMirroring(placementInfo, overflow, out UIPlacementAroundTargetInfo mirrored_placement_info))
+                if (TryAvoidOverflowWithMirroring(placementInfo, overflow, out UIPlacementAroundTargetInfo mirroredPlacementInfo))
                 {
-                    return GetTranslationToPlacement(transform, mirrored_placement_info, target, context);
+                    return GetTranslationToPlacement(transform, mirroredPlacementInfo, target, context);
                 }
 
                 return Vector2.zero;

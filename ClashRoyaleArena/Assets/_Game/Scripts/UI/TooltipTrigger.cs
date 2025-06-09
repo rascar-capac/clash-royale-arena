@@ -18,7 +18,6 @@ public class TooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [SerializeField] private string _content;
 #endif
 
-
     [Tooltip("Overflow correction will be disabled if you override the default placement.")]
     [SerializeField] private Optional<UIPlacementAroundTargetInfo> _placementOverride;
 
