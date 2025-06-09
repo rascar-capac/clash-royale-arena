@@ -49,6 +49,7 @@ public class Unit : MonoBehaviour
 
         NavMeshBuildSettings navMeshSettings = NavMesh.GetSettingsByIndex(_data.AgentTypeIndex);
         _navMeshAgent.agentTypeID = navMeshSettings.agentTypeID;
+        _navMeshAgent.avoidancePriority = _data.Priority;
         _navMeshAgent.speed = _data.MetersPerSecond;
         _navMeshAgent.radius = navMeshSettings.agentRadius;
         _navMeshAgent.height = navMeshSettings.agentHeight;

@@ -19,6 +19,7 @@ MonoBehaviour:
   _spawnSpreadRadius: 4
   _healthAmount: 7
   _agentTypeIndex: 0
+  _priority: 30
   _metersPerSecond: 2
   _movingSpeedToAnimationRatio: 0.6666667
   _detectionRadius: 15

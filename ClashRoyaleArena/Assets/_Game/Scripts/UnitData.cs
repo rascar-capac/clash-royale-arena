@@ -13,6 +13,7 @@ public class UnitData : ScriptableObject
     [Space]
     [Header("Mobility")]
     [SerializeField] private int _agentTypeIndex;
+    [SerializeField] private int _priority;
     [SerializeField] private float _metersPerSecond;
     [SerializeField] private float _movingSpeedToAnimationRatio;
     [Space]
@@ -44,6 +45,7 @@ public class UnitData : ScriptableObject
     public float HealthAmount => _healthAmount;
 
     public int AgentTypeIndex => _agentTypeIndex;
+    public int Priority => _priority;
     public float MetersPerSecond => _metersPerSecond;
     public float MovingSpeedToAnimationRatio => _movingSpeedToAnimationRatio;
 
