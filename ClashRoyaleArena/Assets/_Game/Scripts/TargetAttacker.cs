@@ -52,7 +52,18 @@ public class TargetAttacker : MonoBehaviour
     private void UpdateTarget()
     {
         //targetIsUnit not assigned anymore
+
+        if (_target != null)
+        {
+            _target.AttackersCount--;
+        }
+
         _target = _targetSelector.FindTarget();
+
+        if (_target != null)
+        {
+            _target.AttackersCount++;
+        }
     }
 
     private void AttackTargetIfCloseEnough()

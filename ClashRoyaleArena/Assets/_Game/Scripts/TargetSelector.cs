@@ -6,16 +6,18 @@ public class TargetSelector : MonoBehaviour
     [SerializeField] private float _detectionRadius = 5f;
 
     private bool _rushesTower;
+    private int _maxAttackersPerTarget;
     private TeamManager _enemyTeam;
     private Unit _unit;
     private readonly List<Health> _candidates = new();
 
     public float DetectionRadius => _detectionRadius;
 
-    public void Initialize(float detectionRadius, bool rushesTower, TeamManager enemyTeam, Unit unit)
+    public void Initialize(float detectionRadius, bool rushesTower, int maxAttackersPerTarget, TeamManager enemyTeam, Unit unit)
     {
         _detectionRadius = detectionRadius;
         _rushesTower = rushesTower;
+        _maxAttackersPerTarget = maxAttackersPerTarget;
         _enemyTeam = enemyTeam;
         _unit = unit;
     }
@@ -26,7 +28,7 @@ public class TargetSelector : MonoBehaviour
 
         if (!_rushesTower)
         {
-            Game.Instance.Grid.GetAdjacentEnemies(_unit.transform.position, _unit.CellCoordinates, _detectionRadius, _enemyTeam, _candidates);
+            Game.Instance.Grid.GetAdjacentEnemies(_unit.transform.position, _unit.CellCoordinates, _detectionRadius, _maxAttackersPerTarget, _enemyTeam, _candidates);
         }
 
         _candidates.AddRange(_enemyTeam.TowerList);
@@ -34,19 +36,19 @@ public class TargetSelector : MonoBehaviour
         return GetClosest(_candidates, transform.position);
     }
 
-    private static Health GetClosest(IEnumerable<Health> targets, Vector3 origin)
+    private Health GetClosest(IEnumerable<Health> targets, Vector3 origin)
     {
         float minSqrDistance = float.MaxValue;
         Health closest = null;
 
-        foreach (Health health in targets)
+        foreach (Health target in targets)
         {
-            float sqrDistance = (health.transform.position - origin).sqrMagnitude;
+            float sqrDistance = (target.transform.position - origin).sqrMagnitude;
 
             if (sqrDistance < minSqrDistance)
             {
                 minSqrDistance = sqrDistance;
-                closest = health;
+                closest = target;
             }
         }
 

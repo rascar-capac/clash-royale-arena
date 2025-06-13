@@ -66,7 +66,7 @@ public class Grid
         unit.CellCoordinates = (cellX, cellY);
     }
 
-    public void GetAdjacentEnemies(Vector3 unitPosition, (int x, int y) cell, float detectionRadius, TeamManager enemyTeam, List<Health> adjacentEnemies)
+    public void GetAdjacentEnemies(Vector3 unitPosition, (int x, int y) cell, float detectionRadius, int maxAttackersPerTarget, TeamManager enemyTeam, List<Health> adjacentEnemies)
     {
         int depth = 1 + (int)((detectionRadius - 0.001f) / _cellSize);
 
@@ -82,7 +82,8 @@ public class Grid
                 {
                     foreach (Unit unit in _cells[nearbyCellX, nearbyCellY][enemyTeam])
                     {
-                        if ((unit.transform.position - unitPosition).sqrMagnitude < Mathf.Pow(detectionRadius, 2f))
+                        if ((unit.transform.position - unitPosition).sqrMagnitude < Mathf.Pow(detectionRadius, 2f)
+                            && unit.Health.AttackersCount < maxAttackersPerTarget)
                         {
                             adjacentEnemies.Add(unit.Health);
                         }

@@ -32,6 +32,7 @@ MonoBehaviour:
   _attackIsAnimationDriven: 1
   _effectToDurationMap:
     _keyValueList: []
+  _maxAttackersPerTarget: 2
   _projectilesMetersPerSecond: 20
   _projectilesDamage: 7
   _projectilesDamagePeriod: 0

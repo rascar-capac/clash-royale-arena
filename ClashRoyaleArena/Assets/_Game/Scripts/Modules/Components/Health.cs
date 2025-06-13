@@ -18,10 +18,12 @@ public class Health : MonoBehaviour
 
     private float _health;
     private TeamManager _owningTeam;
+    private int _attackersCount;
 
     public bool IsAtMin => _healthAsset != null ? _healthAsset.Value == _healthAsset.MinValue : _health == _minHealth;
     public Collider Collider => _collider;
     public TeamManager OwningTeam => _owningTeam;
+    public int AttackersCount { get => _attackersCount; set => _attackersCount = value; }
 
     public UnityEvent<float> OnInitialized => _onInitialized;
     public UnityEvent<float> OnHurt => _onHurt;

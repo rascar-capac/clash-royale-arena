@@ -34,6 +34,7 @@ MonoBehaviour:
     _keyValueList:
     - _key: 1
       _value: 1
+  _maxAttackersPerTarget: 2
   _projectilesMetersPerSecond: 0
   _projectilesDamage: 0
   _projectilesDamagePeriod: 0

@@ -28,6 +28,7 @@ public class UnitData : ScriptableObject
     [SerializeField] private bool _friendlyAttack;
     [SerializeField] private bool _attackIsAnimationDriven;
     [SerializeField] private SerializableDictionary<EEffectType, float> _effectToDurationMap;
+    [SerializeField] private int _maxAttackersPerTarget = 1;
     [Header("Projectiles")]
     [SerializeField] private float _projectilesMetersPerSecond;
     [SerializeField] private float _projectilesDamage;
@@ -59,6 +60,7 @@ public class UnitData : ScriptableObject
     public bool FriendlyAttack => _friendlyAttack;
     public bool AttackIsAnimationDriven => _attackIsAnimationDriven;
     public SerializableDictionary<EEffectType, float> EffectToDurationMap => _effectToDurationMap;
+    public int MaxAttackersPerTarget => _maxAttackersPerTarget;
 
     public float ProjectilesMetersPerSecond => _projectilesMetersPerSecond;
     public float ProjectilesDamage => _projectilesDamage;

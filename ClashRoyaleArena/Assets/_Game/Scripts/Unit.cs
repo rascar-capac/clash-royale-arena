@@ -45,7 +45,7 @@ public class Unit : MonoBehaviour
             _animator.SetFloat("walkingSpeedMultiplier", _data.MetersPerSecond * _data.MovingSpeedToAnimationRatio);
         }
 
-        _targetSelector.Initialize(_data.DetectionRadius, _data.RushesTower, enemyTeam, this);
+        _targetSelector.Initialize(_data.DetectionRadius, _data.RushesTower, _data.MaxAttackersPerTarget, enemyTeam, this);
 
         NavMeshBuildSettings navMeshSettings = NavMesh.GetSettingsByIndex(_data.AgentTypeIndex);
         _navMeshAgent.agentTypeID = navMeshSettings.agentTypeID;
