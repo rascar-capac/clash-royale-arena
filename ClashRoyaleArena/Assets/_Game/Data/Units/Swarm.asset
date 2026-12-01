@@ -17,7 +17,7 @@ MonoBehaviour:
   _summoningCost: 2
   _unitCount: 30
   _spawnSpreadRadius: 5
-  _healthAmount: 5
+  _healthAmount: 4
   _agentTypeIndex: 2
   _priority: 50
   _metersPerSecond: 3

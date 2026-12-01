@@ -22,6 +22,7 @@ public class TargetAttacker : MonoBehaviour
     {
         _attackDistance = data.AttackDistance;
         _unit = unit;
+        _unit.OnDead.AddListener(Unit_OnDead);
 
         if (_weapon != null)
         {
@@ -144,6 +145,14 @@ public class TargetAttacker : MonoBehaviour
         Vector3 direction = (_target.transform.position - transform.position).normalized;
         direction.y = 0;
         transform.rotation = MathUtils.SmoothDamp(transform.rotation, Quaternion.LookRotation(direction), ref _deriv, _rotationCorrectionDuration);
+    }
+
+    private void Unit_OnDead(Unit unit)
+    {
+        if (_target != null)
+        {
+            _target.AttackersCount--;
+        }
     }
 
     private void Update()

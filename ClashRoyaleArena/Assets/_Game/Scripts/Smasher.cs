@@ -27,7 +27,7 @@ public class Smasher : AWeapon
 
     public override void StopAttack()
     {
-        if (!IsAttacking)
+        if (!_isAttacking)
         {
             return;
         }
