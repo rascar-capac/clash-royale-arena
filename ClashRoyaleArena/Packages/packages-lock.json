@@ -161,11 +161,10 @@
       }
     },
     "me.rascar.toolbox": {
-      "version": "https://github.com/rascar-capac/Toolbox.git",
+      "version": "file:Toolbox",
       "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "849018a06adc635ae3d685b34b6d1ae1ab9761c5"
+      "source": "embedded",
+      "dependencies": {}
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
